@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261122-3">
-<script src="../assets/common.js?v=20261122-3"></script>
-<script src="../assets/data.js?v=20261122-3"></script>
+<link rel="stylesheet" href="../assets/style.css?v=20261220">
+<script src="../assets/common.js?v=20261220"></script>
+<script src="../assets/data.js?v=20261220"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="../assets/topic.js?v=20261122-3"></script>
+<script src="../assets/topic.js?v=20261220"></script>
 </head>
 <body data-topic="ml-du-doan-dau-tim">
 <main id="lessons">
@@ -614,6 +614,92 @@ bậc 14 | sai số trên train 0.001 | <span class="hl">sai số trên test 27.
     </div>
   </section>
 
+  <section class="lesson" id="quiz-1" data-kind="quiz" data-part="1 · Introduction" data-title="Quiz: Introduction" data-minutes="7" data-practice="0" data-updated="2026-12-20" data-done="false" data-summary="7 câu trắc nghiệm ôn khái niệm ML, quy trình chuẩn, vai trò ML engineer và 14 biến của dataset.">
+<div class="quiz">
+<div class="q">
+  <p class="q-text">Project có 303 hồ sơ, mỗi hồ sơ gồm 13 chỉ số và cột <code>target</code> nhận 0 hoặc 1. Bài toán này thuộc loại machine learning nào?</p>
+  <ul class="q-opts">
+    <li>Supervised learning, loại regression, vì model đầu tiên là Logistic Regression.</li>
+    <li data-correct>Supervised learning, loại binary classification, vì có nhãn và chỉ có hai nhóm.</li>
+    <li>Unsupervised learning, loại clustering, vì cần gom bệnh nhân thành hai nhóm.</li>
+    <li>Supervised learning, loại multi-label, vì mỗi bệnh nhân có nhiều chỉ số.</li>
+  </ul>
+  <div class="q-why"><p>Cả 303 dòng đều có sẵn đáp án nên là supervised; <code>target</code> chỉ có hai class 0 và 1 nên là binary classification. Chữ “regression” trong Logistic Regression rất dễ gây nhầm: tên đó có từ lịch sử thống kê, còn bản chất nó là thuật toán classification. Clustering chỉ dùng khi dữ liệu không có đáp án.</p><p class="q-ref">Ôn lại: <a href="#tong-quan-ml">Tổng quan machine learning: khái niệm, quy trình, vai trò</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text">Trong feature engineering, cột <code>cp</code> (kiểu đau ngực, giá trị 0, 1, 2, 3) được biến thành ba cột 0/1 (one-hot). Vì sao không để nguyên một cột số cho model học?</p>
+  <ul class="q-opts">
+    <li>Vì <code>cp</code> có outlier, tách cột giúp giảm ảnh hưởng của giá trị lạ.</li>
+    <li>Vì <code>cp</code> có đuôi dài, tách cột giúp phân phối cân đối hơn.</li>
+    <li>Vì cột có số lớn lấn át cột có số nhỏ, cần đưa về cùng thang đo.</li>
+    <li data-correct>Vì <code>cp</code> là mã nhóm; để nguyên, model hiểu nhầm mã thành thứ tự.</li>
+  </ul>
+  <div class="q-why"><p>Đây là việc encoding: thuật toán chỉ hiểu số, và nếu để nguyên nó sẽ coi mã nhóm là thứ tự, như thể <code>cp = 3</code> là “đau gấp ba” <code>cp = 1</code>. Thật ra <code>cp</code> chỉ là mã của bốn kiểu đau ngực. Lý do “cùng thang đo” nghe hợp lý nhưng đó là việc của scale (tuổi, huyết áp, nhịp tim), không phải lý do để mã hóa.</p><p class="q-ref">Ôn lại: <a href="#tong-quan-ml">Tổng quan machine learning: khái niệm, quy trình, vai trò</a></p></div>
+</div>
+
+<div class="q">
+  <div class="q-text"><p>Thí nghiệm khớp đa thức bậc 1, 4, 14 trên 15 điểm train, rồi đo trên 25 điểm chưa thấy, in ra:</p>
+  <pre><code>bậc  1 | sai số trên train 0.212 | sai số trên test 0.475
+bậc  4 | sai số trên train 0.016 | sai số trên test 0.117
+bậc 14 | sai số trên train 0.001 | sai số trên test 27.529</code></pre>
+  <p>Nên chọn model nào?</p></div>
+  <ul class="q-opts">
+    <li data-correct>Bậc 4, vì sai số trên test (dữ liệu chưa thấy) nhỏ nhất.</li>
+    <li>Bậc 14, vì sai số trên train gần bằng 0, khớp dữ liệu tốt nhất.</li>
+    <li>Bậc 1, vì model đơn giản nhất thì luôn tổng quát tốt nhất.</li>
+    <li>Bậc 14, vì model phức tạp nhất học được nhiều quy luật nhất.</li>
+  </ul>
+  <div class="q-why"><p>Mục tiêu là generalization, nên chỉ sai số trên dữ liệu chưa thấy mới có ý nghĩa, và bậc 4 thấp nhất (0.117). Bậc 14 có sai số train 0.001 vì uốn qua từng điểm, học thuộc cả nhiễu, nên trên test vọt lên 27.529: overfitting, tức variance cao. Bậc 1 sai nhiều ở cả train lẫn test: underfitting, nên đơn giản quá cũng không phải lúc nào cũng tốt.</p><p class="q-ref">Ôn lại: <a href="#tong-quan-ml">Tổng quan machine learning: khái niệm, quy trình, vai trò</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text">Bạn train một model và thấy điểm trên train cao hơn hẳn điểm trên validation. Theo bias–variance tradeoff, model đang gặp chuyện gì và nên chữa thế nào?</p>
+  <ul class="q-opts">
+    <li>Bias cao (underfitting): chọn model mạnh hơn hoặc thêm feature.</li>
+    <li>Bias cao (overfitting): giảm regularization để model học kỹ hơn.</li>
+    <li data-correct>Variance cao (overfitting): đơn giản hóa model, tăng regularization.</li>
+    <li>Variance cao (underfitting): thêm feature, tăng độ phức tạp model.</li>
+  </ul>
+  <div class="q-why"><p>Train cao hơn hẳn validation là dấu hiệu overfitting, giống bạn A học vẹt đề cương. Model quá nhạy với dữ liệu train chính là variance cao; chữa bằng model đơn giản hơn, regularization, bớt feature hoặc thêm dữ liệu. “Model mạnh hơn, thêm feature” là cách chữa underfitting, khi cả hai điểm đều thấp và gần nhau; áp vào đây chỉ làm học vẹt nặng hơn.</p><p class="q-ref">Ôn lại: <a href="#tong-quan-ml">Tổng quan machine learning: khái niệm, quy trình, vai trò</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text">Model đã chạy thật ở bệnh viện. Vài tháng sau, bệnh viện có nhóm bệnh nhân trẻ hơn hẳn lúc train, và model đoán kém dần mà không báo lỗi gì. Hiện tượng này tên là gì, và ai thường lo phần này?</p>
+  <ul class="q-opts">
+    <li>Overfitting; data scientist chọn lại thuật toán đơn giản hơn trong notebook.</li>
+    <li data-correct>Data drift; ML engineer/MLOps giám sát chất lượng và tự động train lại.</li>
+    <li>Data leakage; data engineer chia lại train/test trong pipeline dữ liệu.</li>
+    <li>Concept drift; data analyst làm dashboard để giải thích vì sao model sai.</li>
+  </ul>
+  <div class="q-why"><p>Dữ liệu đầu vào lúc chạy thật lệch so với lúc train (nhóm bệnh nhân trẻ hơn) chính là data drift. Concept drift thì khác: chính quan hệ giữa feature và target thay đổi, như thủ đoạn gian lận mới. Drift làm model xuống cấp mà không báo lỗi, nên cần bước giám sát và train lại, nơi ML engineer và MLOps làm việc nhiều nhất.</p><p class="q-ref">Ôn lại: <a href="#tong-quan-ml">Tổng quan machine learning: khái niệm, quy trình, vai trò</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text">Khi phát biểu bài toán, metric của project là tỷ lệ đoán đúng trên bệnh nhân model chưa từng thấy, <b>và số ca bỏ sót</b>. Vì sao phải đếm riêng số ca bỏ sót?</p>
+  <ul class="q-opts">
+    <li data-correct>Vì bỏ sót người có nguy cơ nguy hiểm hơn báo nhầm người khỏe.</li>
+    <li>Vì tỷ lệ đoán đúng chỉ đo trên train, còn ca bỏ sót đo trên test.</li>
+    <li>Vì 303 dòng quá ít để tỷ lệ đoán đúng có ý nghĩa thống kê.</li>
+    <li>Vì số ca bỏ sót cho biết model có đang bị overfitting hay không.</li>
+  </ul>
+  <div class="q-why"><p>Câu “sai thì hậu quả gì?” trong bốn câu phát biểu bài toán là để chọn metric: hai kiểu sai thường không ngang giá, nên phải chọn metric theo kiểu sai đắt hơn. Tỷ lệ đoán đúng gộp chung hai kiểu sai, nên con số đẹp vẫn có thể che việc bỏ sót người bệnh. Cả hai thước đo đều tính trên bệnh nhân model chưa thấy, không có chuyện một cái đo trên train.</p><p class="q-ref">Ôn lại: <a href="#gioi-thieu">Bài toán của project và cách khóa học tổ chức</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text">Data dictionary ghi <code>thal</code> chỉ nhận 1, 2, 3, nhưng trong file có cả giá trị 0. Ở bước nhận diện biến (chưa phân tích dữ liệu), nên làm gì?</p>
+  <ul class="q-opts">
+    <li>Xóa ngay các dòng có <code>thal = 0</code> vì chắc chắn là dữ liệu lỗi.</li>
+    <li>Tin vào file, sửa data dictionary thành <code>thal</code> nhận 0–3.</li>
+    <li data-correct>Ghi lại là điểm nghi ngờ, kiểm chứng bằng dữ liệu khi phân tích.</li>
+    <li>Để nguyên, vì <code>thal</code> là mã nhóm nên giá trị nào model cũng học được.</li>
+  </ul>
+  <div class="q-why"><p>Bước cuối của quy trình nhận diện biến là ghi lại chỗ tài liệu không rõ hoặc mâu thuẫn để kiểm chứng sau (bài 8 xử lý <code>thal = 0</code>). Mô tả dữ liệu do người viết nên có thể sai: coi nó là giả thuyết, không phải sự thật; nhưng tin ngay vào file hay xóa ngay đều là kết luận vội khi chưa xem dữ liệu. Còn để nguyên thì nguy hiểm, vì model luôn trả về một con số kể cả khi dữ liệu vô nghĩa.</p><p class="q-ref">Ôn lại: <a href="#bien-trong-dataset">Nhận diện 14 biến trong dataset</a></p></div>
+</div>
+</div>
+  </section>
+
+
 
   <section class="lesson" id="nap-du-lieu" data-part="2 · First Organization" data-title="Thư viện, nạp dữ liệu và phân tích ban đầu" data-minutes="12" data-practice="30" data-updated="2026-11-22" data-done="false" data-summary="Cài môi trường, import thư viện, đọc heart.csv bằng pandas, đổi tên cột, xem shape và info.">
     <div class="callout note" data-title="Cần nhớ">
@@ -788,6 +874,62 @@ memory usage: 33.3 KB</pre></div>
       <details><summary>Index của DataFrame là gì?</summary><p>Nhãn của từng dòng, mặc định là số thứ tự 0, 1, 2… do pandas tự gắn, không có trong file CSV.</p></details>
     </div>
   </section>
+
+  <section class="lesson" id="quiz-2" data-kind="quiz" data-part="2 · First Organization" data-title="Quiz: First Organization" data-minutes="5" data-practice="0" data-updated="2026-12-20" data-done="false" data-summary="5 câu trắc nghiệm ôn nạp dữ liệu và những gì cần nhìn trong lần phân tích đầu tiên.">
+<div class="quiz">
+<div class="q">
+  <p class="q-text">Vừa chạy <code>df = pd.read_csv("heart.csv")</code>. Vì sao lệnh tiếp theo nên là <code>df.head()</code>?</p>
+  <ul class="q-opts">
+    <li>Để pandas nạp toàn bộ file vào bộ nhớ trước khi chạy các lệnh khác.</li>
+    <li data-correct>Để chắc file được đọc đúng: đúng dấu phân cách, đúng dòng tiêu đề.</li>
+    <li>Để đếm số ô trống của từng cột trước khi bắt đầu phân tích dữ liệu.</li>
+    <li>Để biết chính xác bảng có bao nhiêu dòng và bao nhiêu cột dữ liệu.</li>
+  </ul>
+  <div class="q-why"><p>Đọc CSV có thể sai mà không báo lỗi: sai dấu phân cách thì cả dòng dồn vào một cột, file không có dòng tiêu đề thì dòng dữ liệu đầu tiên bị lấy làm tên cột. Nhìn năm dòng là thấy ngay. Đếm dòng/cột là việc của <code>df.shape</code>, còn số ô có giá trị thì xem bằng <code>df.info()</code>.</p><p class="q-ref">Ôn lại: <a href="#nap-du-lieu">Thư viện, nạp dữ liệu và phân tích ban đầu</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Khóa học đổi tên cột bằng <code>df.columns = new_columns</code>. Điều nào đúng về lệnh này?</p>
+  <ul class="q-opts">
+    <li>Chỉ đổi tên những cột có trong list, các cột còn lại giữ nguyên tên cũ.</li>
+    <li>Pandas tự ghép tên mới với tên cũ theo thứ tự bảng chữ cái của cột.</li>
+    <li>Lệnh tạo ra một DataFrame mới, còn <code>df</code> gốc vẫn giữ tên cột cũ.</li>
+    <li data-correct>Đổi toàn bộ tên cột theo thứ tự, nên list phải có đúng 14 phần tử.</li>
+  </ul>
+  <div class="q-why"><p>Gán một list vào <code>df.columns</code> là thay cả danh sách tên theo vị trí: phần tử đầu cho cột đầu, cứ thế tới cột thứ 14. Nó không “đổi từng cột có trong list” nên thiếu hay thừa phần tử đều không được. Đổi ngay từ đầu vì tên cột sẽ xuất hiện trong mọi dòng code và biểu đồ phía sau.</p><p class="q-ref">Ôn lại: <a href="#nap-du-lieu">Thư viện, nạp dữ liệu và phân tích ban đầu</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text"><code>print("Shape of Dataset:", df.shape)</code> in ra <code>(303, 14)</code>. Đọc thế nào cho đúng?</p>
+  <ul class="q-opts">
+    <li data-correct>303 dòng (bệnh nhân) và 14 cột: 13 feature và 1 cột target.</li>
+    <li>303 cột dữ liệu và 14 dòng, mỗi dòng ứng với một biến của bệnh nhân.</li>
+    <li>303 dòng và 14 cột, cả 14 cột đều là feature dùng để dự đoán.</li>
+    <li>303 ô có giá trị và 14 ô trống nằm rải rác trong toàn bộ bảng.</li>
+  </ul>
+  <div class="q-why"><p><code>shape</code> trả về (số dòng, số cột): mỗi dòng là một bệnh nhân. Bẫy hay gặp là quên rằng 14 cột đã gồm cả cột đáp án <code>target</code>, nên chỉ có 13 feature. Với ML, 303 dòng là rất nhỏ, điều này sẽ ảnh hưởng tới cách đánh giá model sau này.</p><p class="q-ref">Ôn lại: <a href="#nap-du-lieu">Thư viện, nạp dữ liệu và phân tích ban đầu</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Trong <code>df.info()</code>, cột nào cũng có Non-Null Count là <code>303 non-null</code>; Dtype có 13 cột <code>int64</code> và 1 cột <code>float64</code> (<code>oldpeak</code>). Kết luận nào đúng ở thời điểm này?</p>
+  <ul class="q-opts">
+    <li>Mỗi cột có 303 giá trị khác nhau, nên không có cột nào là mã nhóm.</li>
+    <li>Có 13 cột phân loại (<code>int64</code>) và chỉ 1 cột số đo thật sự là <code>oldpeak</code>.</li>
+    <li data-correct>Mọi cột đều là số, và có vẻ không có ô trống nào trong bảng.</li>
+    <li>Dữ liệu đã sạch hoàn toàn, có thể đưa thẳng vào model để train.</li>
+  </ul>
+  <div class="q-why"><p>Non-Null Count là số ô có giá trị trong cột; bằng đúng số dòng 303 thì cột không có ô trống. Chữ “có vẻ” quan trọng: các phần sau sẽ kiểm tra kỹ hơn và thấy kết luận này chưa đủ. Còn <code>int64</code> chỉ là cách lưu: <code>age</code>, <code>chol</code> cũng là int64 nhưng là số đo, nên không thể suy ra “int64 = phân loại”.</p><p class="q-ref">Ôn lại: <a href="#nap-du-lieu">Thư viện, nạp dữ liệu và phân tích ban đầu</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Cột <code>cp</code> có kiểu <code>int64</code> và nhận các giá trị 0, 1, 2, 3. Cách hiểu nào đúng?</p>
+  <ul class="q-opts">
+    <li><code>cp = 3</code> nghĩa là mức đau ngực nặng gấp ba lần so với người có <code>cp = 1</code>.</li>
+    <li data-correct>Là mã của bốn kiểu đau ngực; <code>int64</code> chỉ nói cách lưu, không nói ý nghĩa.</li>
+    <li>Vì là <code>int64</code> nên <code>cp</code> là số đo được, tính trung bình được giống như cột <code>age</code>.</li>
+    <li>Phải đổi <code>cp</code> sang kiểu chuỗi ngay thì model mới đọc được cột này.</li>
+  </ul>
+  <div class="q-why"><p>0, 1, 2, 3 chỉ là mã của bốn kiểu đau ngực, không phải “đau gấp 3 lần”; <code>sex</code> cũng vậy (0, 1 là mã nữ/nam). Vì pandas coi mọi cột là số, mình phải tự xác định cột nào là mã nhóm. Không cần đổi sang chuỗi: dữ liệu toàn số là điều tiện lợi, vì thuật toán ML chỉ làm việc với số.</p><p class="q-ref">Ôn lại: <a href="#nap-du-lieu">Thư viện, nạp dữ liệu và phân tích ban đầu</a></p></div>
+</div>
+</div>
+  </section>
+
 
 
   <section class="lesson" id="gia-tri-thieu" data-part="3 · Preparation for EDA" data-title="Giá trị thiếu và giá trị khác nhau" data-minutes="10" data-practice="15" data-updated="2026-11-22" data-done="false" data-summary="Đếm ô trống bằng isnull, đếm số giá trị khác nhau của mỗi cột, và vì sao hai phép kiểm tra này đi trước mọi phân tích.">
@@ -1040,6 +1182,62 @@ oldpeak    0.0    6.2    1.0     0.8        3.1</pre></div>
       <details><summary>Vì sao chol được nghi là có outlier chỉ từ bảng describe()?</summary><p>Q3 là 274,5 nhưng max là 564: giá trị lớn nhất cách rất xa phần lớn dữ liệu, và mean thấp hơn điểm giữa gần 100 đơn vị.</p></details>
     </div>
   </section>
+
+  <section class="lesson" id="quiz-3" data-kind="quiz" data-part="3 · Preparation for EDA" data-title="Quiz: Preparation for EDA" data-minutes="5" data-practice="0" data-updated="2026-12-20" data-done="false" data-summary="5 câu trắc nghiệm ôn giá trị thiếu, giá trị khác nhau, tách biến số và biến phân loại.">
+<div class="quiz">
+<div class="q">
+  <p class="q-text"><code>df.isnull().sum()</code> trả về 0 cho cả 14 cột. Kết luận nào chính xác nhất?</p>
+  <ul class="q-opts">
+    <li>Dữ liệu đầy đủ và hợp lệ, có thể bỏ qua hoàn toàn bước kiểm tra giá trị thiếu.</li>
+    <li>Không có NaN nên mọi giá trị đều nằm đúng khoảng mà tài liệu mô tả.</li>
+    <li data-correct>Không có ô bỏ trống, nhưng giá trị thiếu có thể bị ghi bằng mã như 0 hay −1.</li>
+    <li>Mọi cột đều có đủ 303 giá trị khác nhau, không có giá trị nào bị trùng.</li>
+  </ul>
+  <div class="q-why"><p><code>isnull()</code> chỉ nhận ra NaN. Nếu ai đó ghi 0 hoặc −1 thay cho ô trống thì với pandas đó vẫn là con số hợp lệ, nên lệnh đếm ra 0. Vì vậy “0 ô trống” không đồng nghĩa với “mọi giá trị đều hợp lệ”: còn phải so giá trị với định nghĩa của cột.</p><p class="q-ref">Ôn lại: <a href="#gia-tri-thieu">Giá trị thiếu và giá trị khác nhau</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text"><code>df.nunique()</code> cho thấy <code>thal</code> có 4 giá trị khác nhau, <code>ca</code> có 5, trong khi data dictionary ghi <code>thal</code> có 3 giá trị, <code>ca</code> có 4. Nên hiểu thế nào?</p>
+  <ul class="q-opts">
+    <li data-correct>Đây là điểm nghi ngờ: có giá trị ngoài định nghĩa, cần xem kỹ hai cột này.</li>
+    <li>Hai cột có nhiều giá trị nên phải xếp vào nhóm biến số, không phải phân loại.</li>
+    <li>Tài liệu đã cũ, cứ tin số đếm của <code>nunique()</code> và bỏ qua data dictionary.</li>
+    <li><code>nunique()</code> đếm cả ô NaN như một giá trị riêng, nên số đếm bị dư thêm một.</li>
+  </ul>
+  <div class="q-why"><p>So cardinality với data dictionary là một trong ba công dụng của <code>nunique()</code>: mỗi cột dư đúng một giá trị là bằng chứng có giá trị lạ cần điều tra. 4–5 giá trị vẫn là mã nhóm (cột có 2–5 giá trị gần như chắc chắn là phân loại). Cũng không phải do NaN, vì <code>isnull().sum()</code> vừa cho thấy không có ô trống nào.</p><p class="q-ref">Ôn lại: <a href="#gia-tri-thieu">Giá trị thiếu và giá trị khác nhau</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Muốn xếp một cột vào nhóm numeric hay categorical, câu hỏi nhanh nào cho kết quả đúng nhất?</p>
+  <ul class="q-opts">
+    <li>Cột này có kiểu <code>int64</code> hay <code>float64</code> trong kết quả của <code>df.info()</code>?</li>
+    <li>Cột này có chứa ô trống nào khi chạy <code>df.isnull().sum()</code> không?</li>
+    <li>Cột này có nhiều hơn 2 giá trị khác nhau trong bảng hay không?</li>
+    <li data-correct>Lấy trung bình cột này thì ra một con số có nghĩa hay không?</li>
+  </ul>
+  <div class="q-why"><p>Tuổi trung bình 54 có nghĩa, nên <code>age</code> là numeric; kiểu đau ngực trung bình 0,97 thì vô nghĩa, nên <code>cp</code> là categorical. Kiểu dữ liệu không quyết định được vì cả hai đều là int64. Đếm “hơn 2 giá trị” cũng sai: <code>cp</code> có 4 giá trị mà vẫn là mã nhóm.</p><p class="q-ref">Ôn lại: <a href="#loai-bien">Tách biến số, biến phân loại và đọc thống kê</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Bảng <code>describe()</code> của <code>chol</code>: mean 246,26 · median 240 · Q3 274,5 · max 564. Bạn rút ra điều gì?</p>
+  <ul class="q-opts">
+    <li>Phân phối gần đối xứng, vì mean và median chỉ chênh nhau khoảng 6 đơn vị.</li>
+    <li data-correct>Lệch phải, đuôi dài phía giá trị cao và gần như chắc chắn có outlier.</li>
+    <li>Lệch trái, vì phần lớn bệnh nhân có cholesterol cao hơn trung bình.</li>
+    <li>Chưa nói được gì, vì <code>describe()</code> không cho biết hình dạng phân phối.</li>
+  </ul>
+  <div class="q-why"><p>Mean lớn hơn median là dấu hiệu lệch phải. Tín hiệu mạnh hơn là max 564 cách rất xa Q3 274,5: 75% bệnh nhân dưới 275 mà có người tới 564, tức đuôi phải rất dài. Con số <code>skew()</code> của <code>chol</code> là <code>1.143</code> xác nhận điều này, nên đừng chỉ nhìn khoảng chênh nhỏ giữa mean và median rồi kết luận “đối xứng”.</p><p class="q-ref">Ôn lại: <a href="#loai-bien">Tách biến số, biến phân loại và đọc thống kê</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text"><code>df[numeric_var].skew()</code> cho <code>thalach</code> = <code>-0.537</code>, và mean 149,65 nhỏ hơn median 153. Phân phối của <code>thalach</code> (nhịp tim tối đa) trông thế nào?</p>
+  <ul class="q-opts">
+    <li data-correct>Lệch trái nhẹ: dữ liệu dồn về phía cao, đuôi kéo về phía giá trị thấp.</li>
+    <li>Lệch phải nhẹ: vài người có nhịp tim rất cao đã kéo mean lên trên median.</li>
+    <li>Đối xứng, vì skewness âm nghĩa là cột không có độ lệch nào đáng kể.</li>
+    <li>Lệch phải mạnh như <code>oldpeak</code>, vì skew khác 0 nghĩa là có đuôi bên phải.</li>
+  </ul>
+  <div class="q-why"><p>Skewness âm là lệch trái; mean nhỏ hơn median vì vài giá trị rất thấp (min 71) kéo mean xuống, trong khi phần lớn bệnh nhân dồn về phía cao. Đừng nhầm với lệch phải: đó là trường hợp skew dương như <code>oldpeak</code> (<code>1.270</code>) và <code>chol</code> (<code>1.143</code>), mean lớn hơn median.</p><p class="q-ref">Ôn lại: <a href="#loai-bien">Tách biến số, biến phân loại và đọc thống kê</a></p></div>
+</div>
+</div>
+  </section>
+
 
 
   <section class="lesson" id="bien-so" data-part="4 · EDA: Uni-variate" data-title="Biến số: histogram và đường mật độ" data-minutes="12" data-practice="20" data-updated="2026-11-22" data-done="false" data-summary="Vẽ phân phối của 5 biến số, đọc tâm, độ rải, hình dạng và giá trị lạ; các bước chuẩn để vẽ một biểu đồ matplotlib.">
@@ -1314,6 +1512,72 @@ thal
       <details><summary>Class imbalance là gì?</summary><p>Hai nhóm của target lệch nhau nhiều về số lượng. Khi đó một model luôn đoán nhóm đông sẽ có accuracy cao mà không học được gì, nên cần chỉ số khác như recall, precision.</p></details>
     </div>
   </section>
+
+  <section class="lesson" id="quiz-4" data-kind="quiz" data-part="4 · EDA: Uni-variate" data-title="Quiz: EDA: Uni-variate" data-minutes="6" data-practice="0" data-updated="2026-12-20" data-done="false" data-summary="6 câu trắc nghiệm ôn đọc histogram, đường mật độ và pie chart của từng biến.">
+<div class="quiz">
+<div class="q">
+  <p class="q-text">Vẽ <code>sns.histplot(df["age"], bins=..., kde=True)</code> cho 303 bệnh nhân. Chọn số bin thế nào?</p>
+  <ul class="q-opts">
+    <li>Càng nhiều càng tốt, ví dụ 100, vì hình sẽ chi tiết và chính xác hơn nhiều.</li>
+    <li>Càng ít càng tốt, ví dụ 5, vì hình gọn và dễ đọc ra hình dạng hơn.</li>
+    <li>Đặt bằng số dòng (303) để mỗi bệnh nhân nằm ở một bin riêng biệt.</li>
+    <li data-correct>Khoảng 15–25: ít quá thì gộp mất chi tiết, nhiều quá thì hình lởm chởm.</li>
+  </ul>
+  <div class="q-why"><p>Histogram chia trục giá trị thành các bin rồi đếm số dòng mỗi bin. Quá ít bin (5) thì mọi chi tiết bị gộp mất; quá nhiều (100, chưa nói 303) thì mỗi bin chỉ còn vài người nên hình lởm chởm. Với vài trăm dòng, 15–25 bin là hợp lý; bài dùng <code>bins=20</code>.</p><p class="q-ref">Ôn lại: <a href="#bien-so">Biến số: histogram và đường mật độ</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Histogram của <code>chol</code> cho thấy 5 người trên 380, một người tới 564. Ở bước EDA đơn biến, nên làm gì?</p>
+  <ul class="q-opts">
+    <li>Xóa ngay các dòng này, vì cholesterol 564 chắc chắn là lỗi nhập liệu.</li>
+    <li data-correct>Ghi nhận cột nào, phía nào, bao nhiêu giá trị; để việc xử lý cho sau.</li>
+    <li>Thay các giá trị này bằng mean của cột để histogram trông cân đối hơn.</li>
+    <li>Bỏ hẳn cột <code>chol</code>, vì cột có outlier chắc chắn sẽ làm hỏng model.</li>
+  </ul>
+  <div class="q-why"><p>Outlier không hẳn là giá trị sai: cholesterol 564 có thể là số đo thật của một người có bệnh lý hiếm. Ở bước EDA chỉ ghi nhận; quyết định xóa, kẹp hay giữ để tới phần Preparation for Modelling, khi đã biết model nào sẽ dùng. Xóa vội vừa mất dữ liệu (303 dòng là rất ít) vừa có thể bỏ mất thông tin thật.</p><p class="q-ref">Ôn lại: <a href="#bien-so">Biến số: histogram và đường mật độ</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text"><code>df["thal"].value_counts()</code> ra 2: 166 · 3: 117 · 1: 18 · 0: 2, trong khi tài liệu ghi <code>thal</code> chỉ nhận 1, 2, 3. Vì sao <code>isnull()</code> trước đó không báo thiếu, và bước sửa đầu tiên là gì?</p>
+  <ul class="q-opts">
+    <li><code>isnull()</code> bỏ qua cột phân loại; sửa bằng cách xóa hẳn cột <code>thal</code> khỏi bảng.</li>
+    <li>Hai dòng này là outlier thật; giữ nguyên vì 0 cũng là một mã nhóm hợp lệ.</li>
+    <li data-correct>Với pandas, 0 là số hợp lệ; đổi về NaN bằng <code>df["thal"].replace(0, np.nan)</code>.</li>
+    <li>File CSV bị đọc sai dấu phân cách; phải chạy lại <code>read_csv</code> với một tham số khác.</li>
+  </ul>
+  <div class="q-why"><p>Hai bệnh nhân (dòng 48 và 281) không có kết quả xét nghiệm và ai đó đã ghi 0 thay cho ô trống. <code>isnull()</code> chỉ thấy NaN, còn 0 là con số hợp lệ nên lọt qua. Đổi 0 thành NaN xong, <code>isnull().sum()</code> mới báo đúng: <code>thal</code> thiếu 2 giá trị. Giữ nguyên là sai vì 0 không nằm trong định nghĩa 1–3.</p><p class="q-ref">Ôn lại: <a href="#bien-phan-loai">Biến phân loại: pie chart và dữ liệu thiếu bị giấu</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Sau khi đổi 0 thành NaN, cột <code>thal</code> thiếu 2 giá trị. Cách điền nào hợp lý?</p>
+  <ul class="q-opts">
+    <li data-correct>Điền mode là 2 (nhóm đông nhất), vì đây là một cột phân loại.</li>
+    <li>Điền mean của cột, vì mean dùng toàn bộ dữ liệu nên chính xác hơn.</li>
+    <li>Điền median của cột, vì median không bị giá trị cực đoan kéo lệch.</li>
+    <li>Xóa hai dòng đó, vì xóa luôn an toàn hơn so với tự điền giá trị.</li>
+  </ul>
+  <div class="q-why"><p>1, 2, 3 trong <code>thal</code> chỉ là mã nhóm, nên “trung bình” hay “trung vị” của mã không có nghĩa; mean/median là cách cho cột số (median khi cột lệch). Mode là nhóm phổ biến nhất: nhóm 2 tăng từ 166 lên 168. Xóa dòng chỉ hợp khi dữ liệu nhiều; với 303 dòng thì mỗi dòng đều quý.</p><p class="q-ref">Ôn lại: <a href="#bien-phan-loai">Biến phân loại: pie chart và dữ liệu thiếu bị giấu</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Chạy dòng của khóa học <code>df["thal"].fillna(2, inplace = True)</code> trên pandas 3, nhưng bảng <code>df</code> vẫn còn 2 ô NaN ở <code>thal</code>. Vì sao?</p>
+  <ul class="q-opts">
+    <li><code>fillna()</code> chỉ điền giá trị kiểu float, còn 2 là số nguyên nên bị bỏ qua.</li>
+    <li>Phải chạy thêm <code>astype(int)</code> thì giá trị vừa điền mới được ghi vào bảng.</li>
+    <li><code>fillna()</code> chỉ điền được ô trống ở cột số đo, không dùng được cho cột phân loại.</li>
+    <li data-correct><code>df["thal"]</code> là bản tách rời; phải gán lại <code>df["thal"] = df["thal"].fillna(2)</code>.</li>
+  </ul>
+  <div class="q-why"><p>Từ pandas 3, <code>df["thal"]</code> trả về một bản tách rời, nên sửa “tại chỗ” trên nó không ảnh hưởng bảng gốc; cách đúng là gán kết quả lại vào cột. <code>astype(int)</code> là bước sau và có lý do khác: khi có NaN pandas tự chuyển cột sang số thực, nên điền xong mới đổi về số nguyên.</p><p class="q-ref">Ôn lại: <a href="#bien-phan-loai">Biến phân loại: pie chart và dữ liệu thiếu bị giấu</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text"><code>df["target"].value_counts()</code> ra 1: 165 · 0: 138. Điều này có ý nghĩa gì cho việc đánh giá model?</p>
+  <ul class="q-opts">
+    <li>Mất cân bằng nặng, nên phải bỏ accuracy và chỉ dùng recall ngay từ đầu để đo.</li>
+    <li>Nhóm 1 đông hơn nên model luôn đoán 1 sẽ đạt accuracy gần 100%.</li>
+    <li data-correct>Gần cân bằng (54,5% và 45,5%), nên accuracy dùng được làm thước đo ban đầu.</li>
+    <li>Phải xóa bớt dòng nhóm 1 cho hai nhóm bằng nhau tuyệt đối rồi mới train.</li>
+  </ul>
+  <div class="q-why"><p>165 và 138 khá sát nhau, nên đây là dữ liệu cân bằng: một model luôn đoán 1 chỉ đúng khoảng 54,5%, chẳng có gì ấn tượng. Class imbalance là khi lệch kiểu 99% nhóm 0: model luôn trả lời 0 đúng 99% mà không học được gì, lúc đó mới cần chỉ số khác như recall, precision.</p><p class="q-ref">Ôn lại: <a href="#bien-phan-loai">Biến phân loại: pie chart và dữ liệu thiếu bị giấu</a></p></div>
+</div>
+</div>
+  </section>
+
 
 
   <section class="lesson" id="so-vs-target" data-part="5 · EDA: Bi-variate" data-title="Biến số so với target: FacetGrid và tương quan" data-minutes="12" data-practice="15" data-updated="2026-11-22" data-done="false" data-summary="Vẽ phân phối của từng biến số theo hai nhóm target, đọc mức tách biệt, và đo bằng hệ số tương quan.">
@@ -1967,6 +2231,104 @@ print(np.allclose(df_new2.corr(), df[df_new2.columns].corr()))</code></pre>
       <details><summary>Bỏ bớt feature yếu có lợi gì khi dữ liệu nhỏ?</summary><p>Model đơn giản hơn, ít cơ hội học vẹt những trùng hợp ngẫu nhiên, nên thường ổn định hơn trên dữ liệu mới.</p></details>
     </div>
   </section>
+
+  <section class="lesson" id="quiz-5" data-kind="quiz" data-part="5 · EDA: Bi-variate" data-title="Quiz: EDA: Bi-variate" data-minutes="9" data-practice="0" data-updated="2026-12-20" data-done="false" data-summary="9 câu trắc nghiệm ôn so sánh biến với target, pair plot, swarm/box plot và heatmap tương quan.">
+<div class="quiz">
+<div class="q">
+  <p class="q-text">Vẽ <code>sns.FacetGrid(df, hue="target")</code> rồi <code>kdeplot</code> cho cột <code>chol</code>: hai “quả đồi” của nhóm 0 và nhóm 1 chồng gần khít nhau (mean 251,1 so với 242,2). Kết luận nào đúng?</p>
+  <ul class="q-opts">
+    <li><code>chol</code> là biến mạnh, vì phân phối của nó trông đẹp và cân đối</li>
+    <li data-correct><code>chol</code> gần như không giúp phân biệt hai nhóm, là ứng viên để bỏ</li>
+    <li><code>chol</code> là biến quan trọng, vì nhóm 0 cao hơn nhóm 1 gần 9 đơn vị</li>
+    <li>Phải scale <code>chol</code> trước, vì chưa scale thì hai đường luôn trùng nhau</li>
+  </ul>
+  <div class="q-why"><p>Hai phân phối chồng khít nghĩa là biết giá trị <code>chol</code> cũng không đoán được người đó thuộc nhóm nào; r của <code>chol</code> với target chỉ −0,09. Phân phối “đẹp” không liên quan gì tới khả năng dự đoán: đó là câu hỏi của phần 4, còn phần 5 hỏi cột có tách hai nhóm hay không. Chênh 9 đơn vị trên nền cholesterol quanh 250 là rất nhỏ.</p><p class="q-ref">Ôn lại: <a href="#so-vs-target">Biến số so với target: FacetGrid và tương quan</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Hệ số tương quan Pearson giữa <code>oldpeak</code> và <code>target</code> là r = −0,43. Đọc con số này thế nào?</p>
+  <ul class="q-opts">
+    <li><code>oldpeak</code> gần như vô dụng, vì r âm nghĩa là không có liên quan</li>
+    <li>Quan hệ cùng chiều: <code>oldpeak</code> càng lớn càng hay thuộc nhóm 1</li>
+    <li>Khoảng 43% bệnh nhân có <code>oldpeak</code> ảnh hưởng tới kết quả target</li>
+    <li data-correct>Quan hệ ngược chiều, mức vừa: <code>oldpeak</code> càng lớn càng hay thuộc nhóm 0</li>
+  </ul>
+  <div class="q-why"><p>Dấu của r cho biết chiều, giá trị tuyệt đối cho biết độ mạnh: |r| = 0,43 nằm trong khoảng 0,4–0,6 là mức vừa, và cùng với <code>thalach</code> (+0,42) là hai biến số liên quan rõ nhất. Bẫy hay gặp là nghĩ “âm = yếu”: −0,43 mạnh ngang +0,43, chỉ khác chiều. Khớp với bảng trung vị: nhóm 0 có <code>oldpeak</code> 1,4, nhóm 1 chỉ 0,2.</p><p class="q-ref">Ôn lại: <a href="#so-vs-target">Biến số so với target: FacetGrid và tương quan</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text"><code>pd.crosstab(df["sex"], df["target"])</code> cho thấy nam (<code>sex</code> = 1) có 93 người target 1, còn nữ (<code>sex</code> = 0) chỉ có 72. Nhận định nào đúng?</p>
+  <ul class="q-opts">
+    <li data-correct>Nữ mới hay thuộc nhóm 1 hơn: 72/96 = 75%, còn nam là 93/207 ≈ 45%</li>
+    <li>Nam hay thuộc nhóm 1 hơn, vì số người target 1 ở nam nhiều hơn</li>
+    <li>Hai giới gần như như nhau, vì số người target 1 chỉ chênh 21 người</li>
+    <li><code>sex</code> không giúp gì, vì cả hai giới đều có nhiều người target 1</li>
+  </ul>
+  <div class="q-why"><p>Với biến phân loại phải so <b>tỷ lệ</b> target 1 trong từng nhóm, không so số lượng tuyệt đối. Nam đông gấp đôi nữ (207 so với 96) nên số người target 1 nhiều hơn là đương nhiên; tính tỷ lệ thì kết luận đảo ngược. Chênh 30 điểm phần trăm nên <code>sex</code> là biến mức vừa.</p><p class="q-ref">Ôn lại: <a href="#phan-loai-vs-target">Biến phân loại so với target: count plot</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">EDA cho thấy nhóm target = 1 (khóa gọi là “nguy cơ cao”) lại có nhịp tim tối đa cao hơn, phần lớn không đau khi gắng sức, ít mạch bị ảnh hưởng hơn và tỷ lệ nữ cao hơn. Nên rút ra gì?</p>
+  <ul class="q-opts">
+    <li>Phải đảo ngược nhãn target trước khi train, nếu không model sẽ học sai</li>
+    <li>Đây là phát hiện y khoa mới: người có nhịp tim cao thì nguy cơ cao hơn</li>
+    <li data-correct>Nhãn nhiều khả năng bị đảo; dự án thật phải dừng lại hỏi người cấp dữ liệu</li>
+    <li>Các cột này đang bị outlier làm lệch, cần xử lý outlier rồi mới kết luận</li>
+  </ul>
+  <div class="q-why"><p>Các dấu hiệu đó là của người khỏe hơn, và nhiều người đã chỉ ra nhãn bản Kaggle bị đảo so với bản UCI gốc. Bài học: đừng tin mô tả dữ liệu khi chưa tự kiểm chứng. Đảo nhãn trước khi train là không cần: model vẫn học phân biệt hai nhóm như nhau, chỉ là không được diễn giải 1 là “nguy cơ cao”.</p><p class="q-ref">Ôn lại: <a href="#phan-loai-vs-target">Biến phân loại so với target: count plot</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Ma trận <code>df[numeric_var].corr()</code> cho thấy cặp biến số mạnh nhất là <code>age</code>–<code>thalach</code> với r = −0,40; mọi cặp khác đều yếu hơn. Kết luận nào đúng?</p>
+  <ul class="q-opts">
+    <li>Nên bỏ <code>age</code> hoặc <code>thalach</code>, vì hai cột này trùng thông tin</li>
+    <li><code>age</code> là feature dự đoán target tốt nhất, vì cặp này có |r| lớn nhất</li>
+    <li><code>age</code> và <code>thalach</code> không liên quan gì, vì hệ số r mang dấu âm</li>
+    <li data-correct>Không cặp nào tương quan mạnh, chưa cần bỏ cột vì multicollinearity</li>
+  </ul>
+  <div class="q-why"><p>Multicollinearity là khi hai feature gần như đi cùng nhau (như chiều cao tính bằng cm và inch); ở đây cao nhất chỉ 0,40, chưa tới mức mạnh, nên không có feature thừa. Quan hệ −0,40 lại hợp lý về y khoa (càng lớn tuổi, nhịp tim tối đa càng thấp), một điểm cộng cho độ tin cậy của dữ liệu. Đừng nhầm tương quan feature–feature với feature–target: ma trận này không nói gì về khả năng dự đoán target.</p><p class="q-ref">Ôn lại: <a href="#pair-plot">Biến số với nhau: scatter plot và pair plot</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Trước khi vẽ swarm plot cho cả 5 biến số trên cùng một trục, khóa học chạy <code>RobustScaler().fit_transform(df[numeric_var])</code>. Vì sao?</p>
+  <ul class="q-opts">
+    <li>Để hệ số tương quan giữa các biến chính xác hơn trước khi đem so sánh</li>
+    <li data-correct>Thang đo chênh quá xa (<code>chol</code> tới 564, <code>oldpeak</code> tới 6,2); không scale thì biến nhỏ bị ép dẹt</li>
+    <li>Để chuẩn bị luôn cho model: bảng đã scale này sẽ được đem đi train ở phần 6</li>
+    <li>Vì <code>sns.swarmplot</code> chỉ nhận các giá trị nằm trong khoảng từ −2 tới 2</li>
+  </ul>
+  <div class="q-why"><p>Vẽ chung một trục thì <code>oldpeak</code> chỉ còn là một vạch sát đáy, không đọc được gì. Scale ở bước này <b>chỉ để vẽ</b>: <code>df</code> gốc không đổi, việc scale cho model được làm lại riêng ở phần 6. Còn hệ số tương quan thì không đổi khi scale, nên scale không làm r “chính xác hơn”.</p><p class="q-ref">Ôn lại: <a href="#swarm-box">Biến số theo biến phân loại: scale, melt, swarm plot, box plot</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text"><code>df_scaled</code> có 303 dòng × 5 cột biến số. Hai dòng sau cho ra <code>melted_data</code> có shape bao nhiêu?</p>
+  <pre><code>df_new = pd.concat([df_scaled, df.loc[:, "target"]], axis=1)
+melted_data = pd.melt(df_new, id_vars="target", var_name="variables", value_name="value")</code></pre>
+  <ul class="q-opts">
+    <li><code>(303, 6)</code>: vẫn mỗi bệnh nhân một dòng, chỉ thêm cột target</li>
+    <li><code>(1515, 6)</code>: mỗi bệnh nhân thành 5 dòng, giữ đủ 6 cột cũ</li>
+    <li data-correct><code>(1515, 3)</code>: mỗi bệnh nhân thành 5 dòng, gồm target, variables, value</li>
+    <li><code>(303, 3)</code>: mỗi bệnh nhân một dòng, gồm target, variables, value</li>
+  </ul>
+  <div class="q-why"><p><code>pd.melt()</code> đổi bảng rộng thành bảng dài: 5 cột biến được gom thành hai cột (<code>variables</code> chứa tên biến, <code>value</code> chứa giá trị), cột trong <code>id_vars</code> được giữ và lặp lại. 303 × 5 = 1515 dòng, 3 cột. Seaborn cần dạng này để có đúng một cột cho x, một cho y, một cho hue; trong SQL nó chính là UNPIVOT.</p><p class="q-ref">Ôn lại: <a href="#swarm-box">Biến số theo biến phân loại: scale, melt, swarm plot, box plot</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Bảng crosstab cho thấy <code>thal</code> = 2 có 78,0% target 1, còn <code>thal</code> = 3 chỉ 23,9%, tức là một trong những biến mạnh nhất. Vậy mà trên heatmap, r của <code>thal</code> với target chỉ −0,36. Vì sao lệch nhau?</p>
+  <ul class="q-opts">
+    <li data-correct><code>thal</code> là mã nhóm không có thứ tự; Pearson coi mã như thang đo nên r phụ thuộc cách đánh số</li>
+    <li><code>thal</code> có giá trị thiếu bị giấu, nên các giá trị đó kéo hệ số r về gần 0</li>
+    <li>Crosstab đếm số lượng tuyệt đối nên luôn phóng đại độ mạnh của biến phân loại</li>
+    <li>r mang dấu âm nghĩa là <code>thal</code> chỉ liên quan tới nhóm 0, nên trông yếu hơn</li>
+  </ul>
+  <div class="q-why"><p>Pearson đo quan hệ đường thẳng giữa hai thang số; với cột như <code>thal</code> hay <code>cp</code>, các số chỉ là nhãn, đổi cách đánh số là r đổi theo. Với loại cột này, bảng tỷ lệ từ crosstab đáng tin hơn con số r. Giá trị thiếu bị giấu của <code>thal</code> đã được điền bằng mode từ phần 4, nên đó không phải lý do; và dấu âm chỉ nói chiều, không nói độ mạnh.</p><p class="q-ref">Ôn lại: <a href="#heatmap">Heatmap tương quan và quyết định bỏ cột</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Khóa học quyết định bỏ <code>chol</code> (−0,09), <code>fbs</code> (−0,03) và <code>rest_ecg</code> (0,14) vì tương quan với target yếu nhất. Vì sao bỏ bớt feature yếu lại có lợi với dataset chỉ 303 dòng?</p>
+  <ul class="q-opts">
+    <li>Vì ba cột này trùng thông tin với các feature khác (multicollinearity)</li>
+    <li data-correct>Mỗi feature thừa là thêm cơ hội học vẹt trùng hợp ngẫu nhiên; ít feature thì ổn định hơn</li>
+    <li>Vì r yếu chứng tỏ ba cột này chắc chắn không ảnh hưởng gì tới bệnh tim</li>
+    <li>Vì |r| dưới 0,15 là ngưỡng chuẩn, mọi cột dưới ngưỡng này đều phải bỏ</li>
+  </ul>
+  <div class="q-why"><p>Dữ liệu nhỏ thì model dễ “học vẹt” những trùng hợp ngẫu nhiên; ít feature hơn thì model đơn giản và thường ổn định hơn trên dữ liệu mới. Không có ngưỡng chuẩn nào: <code>trtbps</code> (−0,145) được giữ dù gần bằng <code>rest_ecg</code> (0,137), quyết định dựa vào cảm nhận. Và r thấp chưa chắc vô dụng (r chỉ đo quan hệ đường thẳng, không phải nhân quả); cách chặt hơn là so điểm cross-validation khi có và không có cột đó.</p><p class="q-ref">Ôn lại: <a href="#heatmap">Heatmap tương quan và quyết định bỏ cột</a></p></div>
+</div>
+</div>
+  </section>
+
 
 
   <section class="lesson" id="bo-cot" data-part="6 · Preparation for Modelling" data-title="Bỏ cột yếu và nhìn outlier bằng box plot" data-minutes="10" data-practice="10" data-updated="2026-11-22" data-done="false" data-summary="Tổng quan các bước chuẩn bị dữ liệu cho model, bỏ ba cột tương quan thấp, và dùng box plot để thấy outlier.">
@@ -2623,6 +2985,133 @@ test : <span class="hl">{1: 22, 0: 9}</span></pre></div>
       <details><summary>random_state dùng để làm gì?</summary><p>Cố định cách xáo trộn ngẫu nhiên để mỗi lần chạy đều chia giống nhau, kết quả lặp lại được.</p></details>
     </div>
   </section>
+
+  <section class="lesson" id="quiz-6" data-kind="quiz" data-part="6 · Preparation for Modelling" data-title="Quiz: Preparation for Modelling" data-minutes="12" data-practice="0" data-updated="2026-12-20" data-done="false" data-summary="12 câu trắc nghiệm ôn outlier, phân phối lệch, one-hot, scaling, chia train/test và data leakage.">
+<div class="quiz">
+<div class="q">
+  <p class="q-text">Project train cả bốn model trên cùng một bộ dữ liệu. Có vài bệnh nhân với huyết áp <code>trtbps</code> lên tới 200. Model nào gần như <b>không</b> bị những outlier này ảnh hưởng, và vì sao?</p>
+  <ul class="q-opts">
+    <li>Logistic Regression, vì nó học một trọng số chung cho cả cột nên vài giá trị lẻ bị pha loãng.</li>
+    <li>SVM, vì nó chỉ dựa vào vài điểm gần ranh giới nên các điểm ở xa không còn quan trọng.</li>
+    <li>Cả bốn model bị ảnh hưởng như nhau, vì chúng cùng học trên một bảng dữ liệu đã có outlier.</li>
+    <li data-correct>Decision Tree, Random Forest: cây chỉ hỏi “lớn hơn ngưỡng không”, 200 hay 2000 như nhau.</li>
+  </ul>
+  <div class="q-why"><p>Cây chỉ so giá trị với một ngưỡng, nên giá trị lớn hơn ngưỡng bao nhiêu cũng cho cùng một câu trả lời. Logistic Regression thì ngược lại: nó tính trọng số × giá trị, nên giá trị cực lớn tạo ảnh hưởng cực lớn chứ không bị pha loãng. SVM cũng nhạy vì dựa vào khoảng cách giữa các điểm. Vì project train cả bốn model trên cùng dữ liệu, khóa học xử lý outlier cho tất cả.</p><p class="q-ref">Ôn lại: <a href="#bo-cot">Bỏ cột yếu và nhìn outlier bằng box plot</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Với <code>trtbps</code>, 13 bệnh nhân có z-score trên 2 (huyết áp từ 170 tới 200). Giá trị lớn nhất không bị coi là outlier là 165. Khóa học chọn <b>winsorize</b> cột này. Kết quả là gì?</p>
+  <ul class="q-opts">
+    <li>Bỏ hẳn 13 dòng của những bệnh nhân này, kể cả 12 cột khác của từng người.</li>
+    <li data-correct>Giá trị trên 165 thành 165; giữ nguyên dòng, max giảm từ 200 xuống 165.</li>
+    <li>13 giá trị đó được thay bằng mean 131,6 của cột để không còn cực đoan.</li>
+    <li>13 giá trị đó được đổi sang z-score để đưa về cùng thang với phần còn lại.</li>
+  </ul>
+  <div class="q-why"><p>Winsorize là kẹp về một giá trị trần: giữ được dòng và vẫn ghi nhận “người này huyết áp cao”, chỉ bớt cực đoan. Bỏ dòng là một lựa chọn khác, và với 13 người thì mất 4% dữ liệu. Thay bằng mean thì không còn là kẹp nữa: người huyết áp 200 bị biến thành người huyết áp trung bình.</p><p class="q-ref">Ôn lại: <a href="#xu-ly-outlier">Xử lý outlier: z-score, IQR, winsorize</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Vì sao phương pháp IQR thường được ưa hơn z-score khi tìm outlier?</p>
+  <ul class="q-opts">
+    <li data-correct>Z-score dùng mean và std, vốn bị chính outlier kéo lệch; IQR dùng tứ phân vị nên không bị vậy.</li>
+    <li>IQR luôn đánh dấu nhiều outlier hơn z-score, nên không bỏ sót giá trị bất thường nào trong cột.</li>
+    <li>Z-score chỉ tính được khi cột đã qua <code>StandardScaler</code>, còn IQR dùng được với mọi cột số.</li>
+    <li>IQR tự phân biệt được outlier do nhập liệu sai với giá trị thật nhưng hiếm, z-score thì không.</li>
+  </ul>
+  <div class="q-why"><p>Mean và std bị chính các giá trị cực đoan kéo lệch, nên z-score đo outlier bằng một cây thước đã bị outlier làm cong. Tứ phân vị chỉ nhìn phần giữa dữ liệu nên ổn định hơn. IQR cũng không phải lúc nào cũng bắt nhiều hơn: với <code>trtbps</code>, z &gt; 2 bắt 13 người còn quy tắc IQR chỉ bắt 9. Không quy tắc nào tự biết lỗi hay thật; phải tự hỏi “vì sao”.</p><p class="q-ref">Ôn lại: <a href="#xu-ly-outlier">Xử lý outlier: z-score, IQR, winsorize</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Quy tắc IQR tìm được đúng 1 outlier ở <code>thalach</code>: dòng 272, nhịp tim tối đa 71, thấp hơn ngưỡng dưới 84,75. Vì sao khóa học <b>xóa</b> dòng này, trong khi với <code>trtbps</code> thì kẹp chứ không xóa?</p>
+  <ul class="q-opts">
+    <li>Vì nhịp tim 71 chắc chắn là lỗi máy đo, còn huyết áp 200 là giá trị y tế thật.</li>
+    <li>Vì hàm <code>winsorize</code> của scipy chỉ kẹp được đầu trên của cột, không kẹp được đầu dưới.</li>
+    <li data-correct>Chỉ một dòng nên xóa mất khoảng 0,3% dữ liệu; <code>trtbps</code> có 13 dòng, xóa mất 4%.</li>
+    <li>Vì outlier tìm bằng IQR thì phải xóa, còn outlier tìm bằng z-score thì phải kẹp.</li>
+  </ul>
+  <div class="q-why"><p>Lý do là số lượng: một dòng thì xóa gần như không mất gì, còn 13 dòng thì mất 4% bệnh nhân cùng mọi cột khác của họ. Quy tắc phát hiện không quyết định cách xử lý: <code>oldpeak</code> cũng tìm bằng IQR mà vẫn được kẹp về 4,0. <code>winsorize</code> nhận tỷ lệ cần kẹp ở cả hai đầu; khóa học truyền <code>(0, …)</code> chỉ vì không muốn kẹp đầu dưới.</p><p class="q-ref">Ôn lại: <a href="#xu-ly-outlier">Xử lý outlier: z-score, IQR, winsorize</a></p></div>
+</div>
+<div class="q">
+  <div class="q-text"><p>Thử kéo đuôi phải của <code>oldpeak_winsorize</code> (skew 0,996):</p><pre><code>df["oldpeak_winsorize_log"] = np.log(df["oldpeak_winsorize"])</code></pre><p>Skew của cột mới ra <code>NaN</code>, kèm cảnh báo <code>RuntimeWarning: divide by zero encountered in log</code>. Nguyên nhân là gì?</p></div>
+  <ul class="q-opts">
+    <li>Cột còn giá trị âm sau khi winsorize, mà log không tính được với số âm.</li>
+    <li>Log nén quá mạnh nên mọi giá trị dồn về gần 0, skew không còn xác định được.</li>
+    <li>Cột mất index sau <code>np.asarray</code> ở bước winsorize nên pandas điền <code>NaN</code>.</li>
+    <li data-correct>Có 99 bệnh nhân với <code>oldpeak</code> = 0, mà log(0) là âm vô cực.</li>
+  </ul>
+  <div class="q-why"><p>log(0) là âm vô cực; một cột chứa vô cực thì không tính được skew và cũng không đưa vào model được. Cột không có số âm: căn bậc hai (không tính được với số âm) vẫn chạy bình thường và giảm skew từ 0,996 xuống 0,109. Nếu vẫn muốn dùng log cho cột có số 0 thì dùng <code>np.log1p(x)</code>, tức log(1 + x).</p><p class="q-ref">Ôn lại: <a href="#phan-phoi">Xác định phân phối và biến đổi dữ liệu lệch</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Lấy căn bậc hai, skew của <code>oldpeak</code> giảm từ 0,996 xuống 0,109. Kết luận nào đúng?</p>
+  <ul class="q-opts">
+    <li data-correct>Hai bên đã cân hơn, nhưng chưa chắc có hình chuông: vẫn còn một cột rất cao ở 0.</li>
+    <li>Cột đã có phân phối chuẩn hình chuông, vì skew gần 0 nghĩa là dữ liệu theo phân phối chuẩn.</li>
+    <li>Cột vẫn lệch mạnh, vì theo quy ước skew trên 0,1 đã được tính là lệch mạnh rồi.</li>
+    <li>Model dạng cây giờ sẽ chia khác đi, vì căn bậc hai đã đổi thứ tự của các giá trị.</li>
+  </ul>
+  <div class="q-why"><p>Skew chỉ là một con số tóm tắt: nó nói phân phối cân hai bên, không nói phân phối có hình chuông. Với <code>oldpeak</code>, 99 người có giá trị 0 vẫn tạo một cột rất cao ở 0. Quy ước là dưới 0,5 gần đối xứng, trên 1 mới là lệch mạnh. Căn bậc hai giữ nguyên thứ tự, nên cây chia y như cũ.</p><p class="q-ref">Ôn lại: <a href="#phan-phoi">Xác định phân phối và biến đổi dữ liệu lệch</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Cột <code>cp</code> nhận 0, 1, 2, 3 cho bốn kiểu đau ngực. Nếu để nguyên cột này cho Logistic Regression thì vấn đề là gì?</p>
+  <ul class="q-opts">
+    <li>Scikit-learn báo lỗi, vì cột phân loại phải ở dạng chữ chứ không được là số.</li>
+    <li>Không có vấn đề gì, vì <code>cp</code> đã là số, chỉ cần scale chung với các cột số.</li>
+    <li data-correct>Model hiểu kiểu 3 “gấp ba” kiểu 1, các kiểu cách đều nhau, dù chúng không có thứ tự.</li>
+    <li>Cột có 4 nhóm sẽ gây dummy variable trap, nên phải gộp lại chỉ còn 2 nhóm trước khi train.</li>
+  </ul>
+  <div class="q-why"><p>Logistic Regression nhân cột với một trọng số, nên nó coi 0–3 là thang đo có thứ tự và khoảng cách đều. Giống mã tỉnh 29 và 59: mã lớn gấp đôi không có nghĩa là tỉnh lớn gấp đôi. Là số nhưng là <b>mã nhóm</b>, nên “đã là số” chưa đủ; one-hot cho mỗi kiểu một trọng số riêng.</p><p class="q-ref">Ôn lại: <a href="#one-hot">One-hot encoding cho biến phân loại</a></p></div>
+</div>
+<div class="q">
+  <div class="q-text"><p>Bệnh nhân ở dòng 4 có <code>cp</code> = 0. Sau lệnh dưới đây, các cột liên quan tới <code>cp</code> của dòng này trông thế nào?</p><pre><code>df_copy = pd.get_dummies(df_copy, columns=categoric_var[:-1], drop_first=True)</code></pre></div>
+  <ul class="q-opts">
+    <li>Có thêm cột <code>cp_0</code> = True để đánh dấu kiểu 0, còn <code>cp_1</code>, <code>cp_2</code>, <code>cp_3</code> đều False.</li>
+    <li>Cột <code>cp</code> vẫn giữ giá trị 0, vì <code>drop_first=True</code> bỏ qua nhóm đầu khi mã hóa.</li>
+    <li>Cả bốn cột <code>cp_0</code> tới <code>cp_3</code> đều False, vì nhóm 0 bị coi là thiếu dữ liệu.</li>
+    <li data-correct>Không có <code>cp_0</code>; <code>cp_1</code>, <code>cp_2</code>, <code>cp_3</code> đều False, nghĩa là kiểu 0.</li>
+  </ul>
+  <div class="q-why"><p>Không phải kiểu 1, 2, 3 thì chắc chắn là kiểu 0, nên với k nhóm chỉ cần k − 1 cột. Giữ đủ k cột (như khi không có <code>drop_first</code>) thì tổng các cột luôn bằng 1, gây dummy variable trap cho model tuyến tính. Kiểu 0 trở thành nhóm tham chiếu: trọng số của <code>cp_1</code> là “kiểu 1 khác kiểu 0 bao nhiêu”.</p><p class="q-ref">Ôn lại: <a href="#one-hot">One-hot encoding cho biến phân loại</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Dữ liệu tim vốn có outlier; dù đã kẹp, các giá trị bị kẹp vẫn dồn ở mép. Vì sao khóa học chọn <code>RobustScaler</code> thay vì <code>StandardScaler</code> hay <code>MinMaxScaler</code>?</p>
+  <ul class="q-opts">
+    <li>Vì nó đưa mọi cột số về đúng khoảng 0–1, cùng thang đo với 13 cột one-hot 0/1.</li>
+    <li data-correct>Vì nó dùng median và IQR, chỉ nhìn 50% dữ liệu ở giữa nên ít bị outlier kéo lệch.</li>
+    <li>Vì nó cho mỗi cột mean 0 và std 1, dạng chuẩn nhất cho Logistic Regression.</li>
+    <li>Vì nó tự loại các outlier còn sót trước khi scale, nên không cần winsorize nữa.</li>
+  </ul>
+  <div class="q-why"><p>RobustScaler tính (x − median) / IQR. <code>StandardScaler</code> dùng mean và std (cho mean 0, std 1), mà hai số này nhạy với giá trị cực đoan; <code>MinMaxScaler</code> đưa về 0–1 nhưng phụ thuộc hoàn toàn vào hai điểm xa nhất. Sau RobustScaler, bốn cột số có median 0 và nằm trong khoảng xấp xỉ −2 tới 2, không phải 0–1.</p><p class="q-ref">Ôn lại: <a href="#scaling">Feature scaling bằng RobustScaler</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Cột <code>age</code> có median = 55, Q1 = 47,25, Q3 = 61. Sau <code>robust_scaler.fit_transform(...)</code>, bệnh nhân 63 tuổi có giá trị bao nhiêu, và bước <code>fit</code> đã làm gì?</p>
+  <ul class="q-opts">
+    <li data-correct>≈ 0,58; <code>fit</code> học median và IQR của cột, <code>transform</code> áp (x − median) / IQR.</li>
+    <li>≈ 0,15; <code>fit</code> học median của cột, <code>transform</code> áp (x − median) / median.</li>
+    <li>≈ 1,15; <code>fit</code> học Q1 và IQR của cột, <code>transform</code> áp (x − Q1) / IQR.</li>
+    <li>≈ 0,58; <code>fit</code> đổi giá trị của cột, còn <code>transform</code> chỉ in kết quả ra.</li>
+  </ul>
+  <div class="q-why"><p>(63 − 55) / (61 − 47,25) = 8 / 13,75 ≈ 0,58, trùng với số scaler cho ra (0,581818). <code>fit</code> chỉ <b>học</b> các con số (median, IQR) từ dữ liệu; <code>transform</code> mới <b>đổi</b> giá trị bằng công thức. Phân biệt hai việc này là chìa khóa để tránh data leakage ở bài sau.</p><p class="q-ref">Ôn lại: <a href="#scaling">Feature scaling bằng RobustScaler</a></p></div>
+</div>
+<div class="q">
+  <div class="q-text"><p>Sau <code>train_test_split(X, y, test_size=0.1, random_state=3)</code>, đếm target ở hai tập:</p><pre><code>train: {1: 143, 0: 128}
+test : {1: 22, 0: 9}</code></pre><p>Nhận xét và cách sửa nào đúng?</p></div>
+  <ul class="q-opts">
+    <li>Tập test lệch vì <code>random_state=3</code> là hạt giống xấu; đổi sang số khác là tỷ lệ sẽ đều.</li>
+    <li data-correct>Nhóm 1 chiếm 71% ở test nhưng 53% ở train; thêm <code>stratify=y</code> để giữ tỷ lệ như nhau.</li>
+    <li>Lệch như vậy là tốt, vì tập test nên có nhiều ca bệnh hơn để chấm điểm khắt khe hơn.</li>
+    <li>Lệch do <code>y</code> lấy bằng một cặp ngoặc; đổi thành <code>df_copy[["target"]]</code> sẽ chia đều.</li>
+  </ul>
+  <div class="q-why"><p>22 trên 31 là 71%, trong khi train là 53%: chia ngẫu nhiên trên ít dữ liệu dễ ra tập test lệch. <code>stratify=y</code> (chia phân tầng) giữ tỷ lệ hai nhóm như nhau ở cả hai tập. <code>random_state</code> chỉ cố định cách xáo trộn để kết quả lặp lại được; đổi số chỉ cho một lần chia ngẫu nhiên khác, không đảm bảo tỷ lệ. Tập test 31 người còn rất nhạy: sai thêm một người là accuracy giảm 3,2 điểm phần trăm.</p><p class="q-ref">Ôn lại: <a href="#chia-train-test">Chia train/test và data leakage</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Ở phần 6, <code>RobustScaler</code> được <code>fit_transform</code> trên cả 302 dòng, rồi mới chia train/test. Vì sao đây là data leakage, và thứ tự đúng là gì?</p>
+  <ul class="q-opts">
+    <li>Vì hai tập bị scale chung; đúng ra phải <code>fit</code> một scaler riêng trên <code>X_test</code> bằng median, IQR của chính nó.</li>
+    <li>Không phải leakage, vì scaler không nhìn cột target; chỉ cần đặt <code>random_state</code> là đủ.</li>
+    <li data-correct>Median, IQR đã học cả từ 31 người test; phải chia trước, <code>fit</code> trên <code>X_train</code>, rồi <code>transform</code> cả hai.</li>
+    <li>Vì <code>test_size=0.1</code> quá nhỏ nên thông tin test lọt sang train; tăng lên 20–30% là hết.</li>
+  </ul>
+  <div class="q-why"><p>Leakage là thông tin của tập test lọt vào quá trình train, dù không đụng tới target: giống học sinh không thấy đề nhưng biết trước điểm trung bình của đề. Hậu quả là điểm test cao hơn điểm thật khi đem model đi dùng. Fit riêng trên test cũng sai: test phải được đổi bằng <b>cùng</b> bộ số học từ train. Quy tắc: lệnh nào có <code>fit</code> chỉ nhận dữ liệu train; ngưỡng outlier ở bài 15 cũng mắc lỗi tương tự.</p><p class="q-ref">Ôn lại: <a href="#chia-train-test">Chia train/test và data leakage</a></p></div>
+</div>
+</div>
+  </section>
+
 
 
   <section class="lesson" id="logistic-regression" data-part="7 · Modelling" data-title="Logistic Regression: model đầu tiên" data-minutes="25" data-practice="40" data-updated="2026-11-22" data-done="false" data-summary="Train, predict, đọc accuracy; mở model ra xem 17 trọng số; tự viết gradient descent; confusion matrix, precision, recall.">
@@ -3643,6 +4132,162 @@ Random Forest (tinh chỉnh)  1.000  0.797   0.097  <span class="hl">0.903</span
     </div>
   </section>
 
+  <section class="lesson" id="quiz-7" data-kind="quiz" data-part="7 · Modelling" data-title="Quiz: Modelling" data-minutes="15" data-practice="0" data-updated="2026-12-20" data-done="false" data-summary="15 câu trắc nghiệm ôn Logistic Regression, cross-validation, ROC/AUC, GridSearchCV, cây quyết định, SVM, Random Forest.">
+<div class="quiz">
+<div class="q">
+  <p class="q-text">Logistic Regression đoán đúng 27 trên 31 bệnh nhân test (87,1%). Trong 31 người đó có 22 người thuộc nhóm 1. Nên đọc con số 87,1% thế nào?</p>
+  <ul class="q-opts">
+    <li>Đã tốt, vì trên 80% là mức chung để coi một model phân loại là dùng được.</li>
+    <li data-correct>Phải so với baseline: luôn đoán 1 đã đúng 71%, nên model chỉ đúng thêm 5 người.</li>
+    <li>Model sai 4 người, tức có 4 người bệnh bị bỏ sót, cần hạ ngưỡng để bắt hết.</li>
+    <li>Chưa đọc được, vì accuracy chỉ tính trên nhóm 1, phải tính thêm accuracy riêng cho nhóm 0.</li>
+  </ul>
+  <div class="q-why"><p>Accuracy đứng một mình không nói lên gì. "Model" ngớ ngẩn nhất là luôn đoán nhóm đông hơn đã đúng 22/31 ≈ 71%, nên 87,1% chỉ hơn mức đó 16 điểm phần trăm. Không có mốc chung kiểu "trên 80% là tốt": cùng 80% có thể rất kém nếu baseline đã 90%. Còn 4 cái sai thì không phải đều là bỏ sót: confusion matrix cho thấy 3 báo nhầm, 1 bỏ sót.</p><p class="q-ref">Ôn lại: <a href="#logistic-regression">Logistic Regression: model đầu tiên</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Đổi ngưỡng quyết định của Logistic Regression trên 31 người test:<br><code>ngưỡng 0.5: bắt được 21/22 người nhóm 1 | báo nhầm 3/9 người nhóm 0</code><br><code>ngưỡng 0.7: bắt được 19/22 người nhóm 1 | báo nhầm 1/9 người nhóm 0</code><br>Với bài toán sàng lọc bệnh tim, nhận xét nào đúng?</p>
+  <ul class="q-opts">
+    <li>Nên dùng 0,7 vì báo nhầm giảm từ 3 xuống 1, model đáng tin hơn hẳn mỗi khi báo bệnh.</li>
+    <li>Ngưỡng chỉ đổi xác suất in ra, còn precision và recall của model giữ nguyên.</li>
+    <li>Ngưỡng 0,7 làm cả precision lẫn recall cùng tăng vì model khắt khe hơn.</li>
+    <li data-correct>Precision tăng, recall giảm (bỏ sót thêm 2 người); sàng lọc nên giữ recall.</li>
+  </ul>
+  <div class="q-why"><p>Nâng ngưỡng thì model khó báo 1 hơn: báo nhầm ít đi (precision tăng) nhưng chỉ bắt được 19 thay vì 21 người (recall giảm). Đây là precision–recall tradeoff. Với sàng lọc bệnh, bỏ sót một người bệnh nguy hiểm hơn nhiều so với tốn thêm một lần khám, nên "báo nhầm ít hơn" không phải lý do đủ để chọn 0,7. Chọn ngưỡng là quyết định của bài toán, không phải của thuật toán.</p><p class="q-ref">Ôn lại: <a href="#logistic-regression">Logistic Regression: model đầu tiên</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Mở Logistic Regression ra, thấy <code>cp_3 = 1.69</code>, <code>ca_2 = -2.08</code>, <code>age = 0.00</code>. Cách đọc nào đúng?</p>
+  <ul class="q-opts">
+    <li data-correct>So với cp = 0, kiểu đau 3 đẩy về nhóm 1; ca = 2 kéo về nhóm 0; tuổi gần như không thêm gì khi đã có feature khác.</li>
+    <li>Người có cp = 3 có nguy cơ bị bệnh cao gấp 1,69 lần; người có ca = 2 thấp hơn 2,08 lần; tuổi hoàn toàn không liên quan tới bệnh tim.</li>
+    <li>Chỉ độ lớn có ý nghĩa, dấu thì không: ca_2 là feature quan trọng nhất, cp_3 đứng thứ hai, còn age bằng 0 do bị lỗi khi train.</li>
+    <li>Cộng các trọng số ứng với bệnh nhân là ra luôn xác suất thuộc nhóm 1, nên tổng lớn hơn 1 thì chắc chắn người đó bị bệnh.</li>
+  </ul>
+  <div class="q-why"><p>Model là một bảng chấm điểm: dấu cho hướng (dương đẩy về nhóm 1, âm kéo về nhóm 0), độ lớn cho mức ảnh hưởng, và cột one-hot được so với nhóm tham chiếu (cp = 0, ca = 0). Trọng số là số điểm cộng vào z, không phải "gấp bao nhiêu lần"; z còn phải qua sigmoid mới thành xác suất (bệnh nhân đầu: z = 1,451 → 0,81). <code>age</code> = 0,00 chỉ nói tuổi không thêm gì <b>sau khi</b> đã biết các feature khác, không có nghĩa tuổi không liên quan.</p><p class="q-ref">Ôn lại: <a href="#logistic-regression">Logistic Regression: model đầu tiên</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Chỉ đổi <code>random_state</code> từ 0 tới 9 khi chia train/test, cùng một Logistic Regression cho accuracy từ 0,839 tới 0,968. Nguyên nhân chính là gì?</p>
+  <ul class="q-opts">
+    <li>Logistic Regression khởi tạo trọng số ngẫu nhiên theo <code>random_state</code>, nên mỗi lần ra model khác hẳn.</li>
+    <li>Model đang overfitting nặng, nên điểm nhảy lung tung mỗi khi gặp một nhóm dữ liệu mới.</li>
+    <li data-correct>Tập test chỉ 31 người, mỗi người nặng 3,2 điểm; mỗi cách chia gặp nhóm dễ hay khó khác nhau.</li>
+    <li>Scale trước khi chia gây data leakage, mỗi cách chia rò rỉ một lượng khác nhau vào tập test.</li>
+  </ul>
+  <div class="q-why"><p>Accuracy là một phép đo có sai số, giống cân bằng cái cân lắc: đo một lần trên 31 người thì sai số lớn. Không phải overfitting, vì điểm train (85,6%) sát điểm cross-validation (84,5%); leakage cũng đã được đo và không đổi kết quả. Cách chữa là k-fold cross-validation: báo trung bình kèm độ lệch chuẩn, ở đây 84,5% ± 8,1%.</p><p class="q-ref">Ôn lại: <a href="#cross-validation">Cross-validation và overfitting</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Notebook của khóa chạy <code>cross_val_score(log_reg, X_test, y_test, cv = 10)</code> và được 0,8667. Lệnh này sai ở đâu?</p>
+  <ul class="q-opts">
+    <li>Không sai gì, chỉ chậm hơn vì phải chạy 10 lần thay vì predict một lần trên tập test.</li>
+    <li data-correct>Mỗi lượt nó train lại trên khoảng 28 người test, bỏ qua model 271 người và làm hỏng tập test.</li>
+    <li>Nó lấy model <code>log_reg</code> đã train rồi chấm 10 lần trên tập test, nên kết quả lạc quan hơn thực tế.</li>
+    <li>Chỉ sai ở chỗ <code>cv=10</code> quá lớn; đổi sang <code>cv=5</code> trên <code>X_test</code> là kết quả đáng tin.</li>
+  </ul>
+  <div class="q-why"><p><code>cross_val_score</code> train lại model ở mỗi lượt, nên model đã học từ 271 người không hề được dùng tới. Lựa chọn "chấm model đã train 10 lần" nghe hợp lý nhưng hiểu sai cách hàm hoạt động. Thêm nữa mỗi fold chỉ 3–4 người (điểm chỉ ra 0,67 hoặc 1), và tập test bị đem ra train. Quy tắc: cross-validation trên train để chọn và so model; test chỉ dùng một lần cuối.</p><p class="q-ref">Ôn lại: <a href="#cross-validation">Cross-validation và overfitting</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Trên đường ROC của Logistic Regression, mỗi điểm (FPR, TPR) ứng với cái gì?</p>
+  <ul class="q-opts">
+    <li data-correct>Một ngưỡng quyết định; hạ ngưỡng thì TPR và FPR cùng tăng, đi từ góc dưới trái lên trên phải.</li>
+    <li>Một bệnh nhân test: trục dọc là xác suất model cho người đó, trục ngang là đáp án thật của họ.</li>
+    <li>Một fold cross-validation: mỗi điểm là cặp precision và recall đo được trên fold đó.</li>
+    <li>Một giá trị của hyperparameter C: C tăng thì điểm dịch dần về phía góc trên bên trái.</li>
+  </ul>
+  <div class="q-why"><p><code>roc_curve</code> trả về bảng ngưỡng, FPR, TPR: mỗi dòng là một ngưỡng. Ngưỡng vô cùng lớn thì không ai bị báo 1, nên ở (0, 0); ngưỡng thấp nhất thì ai cũng bị báo 1, nên ở (1, 1). Trục dọc TPR chính là recall, nhưng trục ngang là FPR = FP / (FP + TN), không phải precision, nên đừng nhầm ROC với cặp precision–recall.</p><p class="q-ref">Ôn lại: <a href="#roc-auc">ROC curve và AUC</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Logistic Regression có AUC = 0,884 trên tập test. Diễn giải nào đúng?</p>
+  <ul class="q-opts">
+    <li>Model đoán đúng khoảng 88% bệnh nhân test khi dùng ngưỡng mặc định 0,5 để cắt xác suất.</li>
+    <li>Trong những người model báo là nhóm 1, khoảng 88% thật sự thuộc nhóm 1 ở mọi ngưỡng.</li>
+    <li>Model bắt được khoảng 88% số người nhóm 1 nếu chọn được ngưỡng tốt nhất có thể cho bài toán.</li>
+    <li data-correct>Lấy ngẫu nhiên một người nhóm 1 và một người nhóm 0, ~88% số cặp người nhóm 1 được điểm cao hơn.</li>
+  </ul>
+  <div class="q-why"><p>AUC đo chất lượng xếp hạng: khả năng cho người nhóm 1 điểm cao hơn người nhóm 0, bất kể cắt ngưỡng ở đâu. Accuracy ở ngưỡng 0,5 là 87,1% và precision là 0,875, rất gần 0,884 nên dễ nhầm, nhưng đó là các chỉ số tính ở <b>một</b> ngưỡng. AUC 0,5 là đoán bừa, 1,0 là hoàn hảo.</p><p class="q-ref">Ôn lại: <a href="#roc-auc">ROC curve và AUC</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Thử nhiều giá trị <code>C</code> cho Logistic Regression:<br><code>C=0.01 | train 0.797 | CV 0.786</code><br><code>C=1 | train 0.856 | CV 0.845</code><br><code>C=100 | train 0.889 | CV 0.826</code><br>Đọc kết quả này thế nào?</p>
+  <ul class="q-opts">
+    <li>C=100 tốt nhất vì điểm train cao nhất, nên C càng lớn model càng tốt.</li>
+    <li>C=0,01 tốt nhất vì khoảng cách train–CV nhỏ nhất, chứng tỏ model không hề bị overfit.</li>
+    <li data-correct>C=0,01 phạt quá nặng nên underfit; C=100 phạt quá nhẹ nên bắt đầu overfit; C=1 vừa đủ.</li>
+    <li>C chỉ là số vòng lặp tối đa của solver, nên chênh lệch giữa ba dòng chỉ là nhiễu ngẫu nhiên.</li>
+  </ul>
+  <div class="q-why"><p>C là nghịch đảo độ mạnh regularization: C nhỏ phạt nặng, model bị ép đơn giản (train 79,7%, CV 78,6%: cả hai đều thấp là underfitting). C lớn thì train tăng lên 88,9% nhưng CV giảm còn 82,6%: khoảng cách mở rộng là overfitting. Khoảng cách nhỏ chưa đủ, cả hai điểm còn phải cao; chọn theo CV thì C = 1 thắng. Đây là bias–variance tradeoff nhìn bằng số.</p><p class="q-ref">Ôn lại: <a href="#gridsearch-lr">Tinh chỉnh hyperparameter bằng GridSearchCV</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">GridSearchCV chọn <code>l1_ratio=1</code> (L1) với <code>solver='saga'</code>, và model thắng có trọng số của <code>age</code>, <code>ca_4</code>, <code>thal_2</code> bằng đúng 0. Điều này cho thấy gì?</p>
+  <ul class="q-opts">
+    <li>Solver saga chưa hội tụ, cần tăng <code>max_iter</code> để ba trọng số đó nhận giá trị khác 0.</li>
+    <li data-correct>L1 đưa trọng số của feature yếu về đúng 0, tức tự loại feature; L2 thì không.</li>
+    <li>Ba cột đó có giá trị thiếu, nên GridSearchCV tự bỏ chúng ra trước khi train.</li>
+    <li>Tinh chỉnh đã nâng accuracy trên test nhờ loại được ba feature gây nhiễu.</li>
+  </ul>
+  <div class="q-why"><p>L1 (Lasso) phạt tổng giá trị tuyệt đối của trọng số, nên đẩy feature yếu về đúng 0: đó là tác dụng "tự chọn feature". Nhưng đừng nghĩ tuning đã cải thiện model: accuracy trên test vẫn 87,1%, và bốn tổ hợp trong lưới chỉ chênh nhau tối đa 1,1 điểm, nằm trong phạm vi nhiễu (độ lệch chuẩn 5–6 điểm).</p><p class="q-ref">Ôn lại: <a href="#gridsearch-lr">Tinh chỉnh hyperparameter bằng GridSearchCV</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Decision Tree không giới hạn độ sâu (<code>DecisionTreeClassifier(random_state=5)</code>) cho: train 1.0, sâu 10 tầng, 51 lá, test 0,839, nhưng 10-fold cross-validation trên train chỉ 0,675. Kết luận nào đúng?</p>
+  <ul class="q-opts">
+    <li>Cây học rất tốt vì đạt 100% trên train; CV thấp chỉ do mỗi fold quá nhỏ.</li>
+    <li>Cây đang underfit vì điểm CV thấp, nên cần cho cây sâu thêm nữa.</li>
+    <li data-correct>Cây học vẹt, nhớ riêng từng người; cần hãm bằng <code>max_depth</code> hay <code>min_samples_leaf</code>.</li>
+    <li>Test 83,9% mới là con số thật cần tin, còn CV trên train không phản ánh chất lượng model.</li>
+  </ul>
+  <div class="q-why"><p>Train 100% mà CV thấp hơn hẳn là overfitting điển hình. Underfitting thì cả hai điểm đều thấp, còn ở đây train cao tuyệt đối. Bảng theo độ sâu cho thấy cây càng sâu CV càng giảm: sâu 1 được 0,760, không giới hạn chỉ 0,675. Con số 83,9% trên test là một lần may với 31 người; giới hạn cây như vậy gọi là pruning.</p><p class="q-ref">Ôn lại: <a href="#decision-tree">Decision Tree và overfitting tận mắt</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Ở gốc cây có 128 người nhóm 0 và 143 người nhóm 1 (Gini 0,498). Câu hỏi "thal có bằng 2 không" chia ra hai nhánh có Gini 0,373 và 0,357, trung bình có trọng số 0,365. Vì sao cây chọn câu hỏi này đầu tiên?</p>
+  <ul class="q-opts">
+    <li data-correct>Trong mọi feature và ngưỡng đã thử, nó làm Gini giảm nhiều nhất: hai nhóm con thuần nhất.</li>
+    <li>Vì <code>thal</code> có tương quan cao nhất với target trên heatmap, nên cây luôn hỏi cột đó trước.</li>
+    <li>Vì nó chia 271 người thành hai nhánh gần bằng nhau (125 và 146), và cây ưu tiên chia đều.</li>
+    <li>Vì Gini sau khi chia càng gần 0,5 càng tốt, và 0,365 gần 0,5 hơn các câu hỏi khác.</li>
+  </ul>
+  <div class="q-why"><p>Gini 0 là nhóm chỉ có một loại, 0,5 là trộn đều, nên càng nhỏ càng tốt. Cây thử mọi feature, mọi ngưỡng và chọn câu hỏi làm Gini giảm nhiều nhất (0,498 → 0,365); mức giảm đó gọi là information gain. Chia hai nhánh đều nhau không phải tiêu chí: điều cây cần là mỗi nhánh gần như chỉ còn một loại target, và cây không nhìn heatmap.</p><p class="q-ref">Ôn lại: <a href="#decision-tree">Decision Tree và overfitting tận mắt</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Thử SVM với ba kernel: linear CV 0,841 (105 support vector), rbf CV 0,793 (148 support vector), poly CV 0,804 (150 support vector). Kết luận hợp lý nhất là gì?</p>
+  <ul class="q-opts">
+    <li>rbf là mặc định nên đáng lẽ phải thắng; điểm thấp là do feature chưa được scale.</li>
+    <li>rbf và poly overfit vì SVM không có hyperparameter nào để kiểm soát độ phức tạp.</li>
+    <li>linear thắng vì ít support vector hơn, mà SVM càng ít support vector càng chính xác.</li>
+    <li data-correct>Ranh giới thật gần đường thẳng; với 271 dòng, kernel cong chủ yếu bám vào nhiễu.</li>
+  </ul>
+  <div class="q-why"><p>Kernel linear gần bằng Logistic Regression (84,5%) vì hai model cùng họ: vẽ một ranh giới thẳng. Kết quả nói về dữ liệu: ranh giới gần thẳng, nên sự linh hoạt của rbf/poly chỉ thêm khả năng học vẹt. Dữ liệu đã được scale từ phần 6 (SVM tính khoảng cách nên bắt buộc scale), và SVM có C để kiểm soát độ phức tạp. Số support vector nhiều (148/271 với rbf) chỉ cho thấy hai nhóm đan vào nhau.</p><p class="q-ref">Ôn lại: <a href="#svm">Support Vector Machine</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Random Forest cho 100 cây cùng bỏ phiếu. Điều gì làm các cây khác nhau, và vì sao bỏ phiếu lại tốt hơn một cây?</p>
+  <ul class="q-opts">
+    <li>Mỗi cây dùng một tiêu chí chia khác nhau (gini, entropy...), nên mỗi cây giỏi một kiểu dữ liệu riêng.</li>
+    <li data-correct>Mỗi cây học một mẫu bootstrap và chỉ xét một phần feature khi chia; lỗi riêng triệt tiêu khi bỏ phiếu.</li>
+    <li>Mỗi cây có độ sâu tối đa khác nhau, nên rừng tự tìm ra độ sâu tốt nhất cho dữ liệu.</li>
+    <li>Mỗi cây học một phần riêng, không trùng nhau của tập train, nên gộp lại cả rừng nhớ đủ 271 người.</li>
+  </ul>
+  <div class="q-why"><p>Hai nguồn ngẫu nhiên: bootstrap (lấy mẫu ngẫu nhiên <b>có lặp lại</b>, nên các cây thấy tập bệnh nhân hơi khác nhau, có trùng nhau, chứ không chia rời) và <code>max_features</code> ở mỗi lần chia. Mỗi cây học vẹt theo một kiểu, khi bỏ phiếu sai số riêng triệt tiêu, tín hiệu chung được giữ lại: đó là cách giảm variance của bagging/ensemble.</p><p class="q-ref">Ôn lại: <a href="#random-forest">Random Forest và GridSearchCV</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Feature importance của Random Forest xếp <code>age</code> thứ ba (0,104), trong khi Logistic Regression cho <code>age</code> trọng số 0,00. Nên hiểu thế nào?</p>
+  <ul class="q-opts">
+    <li>Random Forest đúng hơn vì học được quan hệ không tuyến tính, nên kết quả của Logistic Regression bỏ đi.</li>
+    <li>Logistic Regression sai vì <code>age</code> chưa được scale; scale xong trọng số sẽ khớp với rừng.</li>
+    <li data-correct>Importance của rừng thiên vị cột số nhiều giá trị khác nhau; muốn chắc hãy dùng permutation importance.</li>
+    <li>Hai con số đo cùng một thứ, nên mâu thuẫn chứng tỏ cột <code>age</code> bị data leakage.</li>
+  </ul>
+  <div class="q-why"><p>Cột số như <code>age</code> có nhiều giá trị nên cây có nhiều chỗ đặt ngưỡng hơn cột 0/1, làm importance kiểu này bị thổi lên. Đừng coi thứ hạng đó là kết luận cuối; permutation importance (xáo trộn một cột rồi xem điểm giảm bao nhiêu) đáng tin hơn. Dữ liệu đã được scale, và hai con số vốn đo hai thứ khác nhau nên không chứng minh có leakage.</p><p class="q-ref">Ôn lại: <a href="#random-forest">Random Forest và GridSearchCV</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Bảng so sánh: Logistic Regression train 0,856 · CV 0,845 ± 0,081 · test 0,871 (sai 4); Random Forest tinh chỉnh train 1,000 · CV 0,797 ± 0,097 · test 0,903 (sai 3). Chọn model nào và vì sao?</p>
+  <ul class="q-opts">
+    <li data-correct>Logistic Regression: test chỉ chênh 1 người, CV nghiêng về nó, không overfit, đọc được trọng số.</li>
+    <li>Random Forest tinh chỉnh: test là dữ liệu chưa thấy nên là bằng chứng mạnh nhất, và 90,3% &gt; 87,1%.</li>
+    <li>Random Forest tinh chỉnh: train 100% chứng tỏ nó học được nhiều nhất, CV thấp hơn chỉ là nhiễu.</li>
+    <li>Chưa chọn được; phải tinh chỉnh tiếp cả hai bằng GridSearchCV trên tập test tới khi chênh rõ.</li>
+  </ul>
+  <div class="q-why"><p>90,3% so với 87,1% chỉ là đúng thêm 1 người trong 31, trong khi chỉ đổi cách chia đã lệch tới 4 người. Bằng chứng ổn định hơn (CV trên 271 người) nghiêng về Logistic Regression, và rừng 100% trên train là đang overfit. Chọn model theo điểm test thì chính tập test bị dùng để chọn, điểm của model thắng sẽ lạc quan hơn thực tế. Khi ngang nhau, chọn model đơn giản, diễn giải được.</p><p class="q-ref">Ôn lại: <a href="#so-sanh">So sánh bốn model cho công bằng</a></p></div>
+</div>
+</div>
+  </section>
+
+
 
   <section class="lesson" id="tong-ket" data-part="8 · Conclusion" data-title="Tổng kết project và viết lại thành train.py" data-minutes="20" data-practice="45" data-updated="2026-11-22" data-done="false" data-summary="Nhìn lại những gì đã làm, kết luận của khóa và kết luận trung thực hơn; viết lại cả dự án thành một file dùng Pipeline; lưu model và dự đoán cho bệnh nhân mới.">
     <div class="callout note" data-title="Cần nhớ">
@@ -4081,6 +4726,87 @@ xác suất nhóm 1: 0.012</pre></div>
       <details><summary>Gặp model đạt 100% trên train thì nghĩ tới gì đầu tiên?</summary><p>Overfitting. Kiểm tra điểm cross-validation; nếu thấp hơn hẳn thì giảm độ phức tạp của model.</p></details>
     </div>
   </section>
+
+  <section class="lesson" id="quiz-8" data-kind="quiz" data-part="8 · Conclusion" data-title="Quiz: Conclusion" data-minutes="7" data-practice="0" data-updated="2026-12-20" data-done="false" data-summary="7 câu trắc nghiệm ôn ôn tập cả project: các bước chuẩn và cách ghép lại thành train.py.">
+<div class="quiz">
+<div class="q">
+  <p class="q-text">Khi viết lại project thành <code>train.py</code>, thứ tự các bước được sửa cho đúng chuẩn. Thứ tự nào đúng?</p>
+  <ul class="q-opts">
+    <li>Làm sạch cố định → scale toàn bộ dữ liệu → chia train/test → cross-validation trên test → chọn model theo điểm test</li>
+    <li data-correct>Làm sạch cố định → chia train/test → cross-validation trên train để chọn model → train lại trên toàn bộ train → chấm test một lần</li>
+    <li>Làm sạch cố định → chia train/test → chấm vài model trên test → chọn model có điểm test cao nhất → train lại trên toàn bộ dữ liệu</li>
+    <li>Chia train/test → cross-validation trên train → chấm trên test → chỉnh tiếp tới khi điểm test đủ cao → lưu model</li>
+  </ul>
+  <div class="q-why"><p>Mọi bước có "fit" phải đứng sau khi chia, việc chọn model dựa vào cross-validation trên train, còn tập test chỉ được chạm đúng một lần ở cuối. Lựa chọn "scale toàn bộ rồi mới chia, cross-validation trên test" chính là cách notebook của khóa đã làm, và đó là chỗ <code>train.py</code> sửa lại vì nó để thông tin của test lọt vào lúc train. Kể cả khi đã chia đúng, xem điểm test rồi quay lại chỉnh model cũng là dùng test để train gián tiếp.</p><p class="q-ref">Ôn lại: <a href="#tong-ket">Tổng kết project và viết lại thành train.py</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text">Trong <code>train.py</code>, cột phân loại được mã hóa bằng <code>OneHotEncoder(drop="first", handle_unknown="ignore")</code> thay cho <code>pd.get_dummies</code>. Giả sử đưa vào một bảng bệnh nhân mới có người <code>cp = 3</code> nhưng không ai <code>cp = 1</code>. Chuyện gì xảy ra?</p>
+  <ul class="q-opts">
+    <li data-correct><code>OneHotEncoder</code> vẫn ra đúng 17 cột vì nhớ các nhóm đã thấy lúc fit; <code>get_dummies</code> thì lệch số cột và model báo lỗi</li>
+    <li>Cả hai đều ra 17 cột, vì <code>get_dummies</code> cũng ghi nhớ danh sách nhóm đã thấy lúc train</li>
+    <li><code>OneHotEncoder</code> báo lỗi vì thiếu nhóm <code>cp = 1</code>; <code>get_dummies</code> thì tự bỏ qua cột thiếu</li>
+    <li>Cả hai đều lệch số cột, nên phải tự thêm cột <code>cp_1 = 0</code> bằng tay trước khi gọi predict</li>
+  </ul>
+  <div class="q-why"><p><code>pd.get_dummies</code> tạo cột theo những giá trị có mặt trong bảng lúc gọi, nên thiếu <code>cp = 1</code> là thiếu cột, khác lúc train. <code>OneHotEncoder</code> ghi nhớ danh sách nhóm lúc fit nên luôn cho đúng 17 cột; thêm <code>handle_unknown="ignore"</code> thì gặp nhóm lạ cũng không báo lỗi (cần vì <code>ca = 4</code> chỉ có 5 người). Tự thêm cột bằng tay là đúng cái việc mà encoder làm hộ mình.</p><p class="q-ref">Ôn lại: <a href="#tong-ket">Tổng kết project và viết lại thành train.py</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text"><code>train.py</code> đưa cả <code>tao_pipeline(model)</code> vào <code>cross_val_score(..., X_train, y_train, cv=10)</code>. Ở mỗi lượt, <code>RobustScaler</code> học median và IQR từ đâu?</p>
+  <ul class="q-opts">
+    <li>Từ toàn bộ 303 dòng, vì bước làm sạch đã xong trước khi chia</li>
+    <li>Từ toàn bộ 242 người của <code>X_train</code>, học một lần trước khi chia fold</li>
+    <li data-correct>Chỉ từ 9 fold train của lượt đó, mỗi lượt học lại từ đầu</li>
+    <li>Từ fold đang được chấm, để scale khớp với dữ liệu cần dự đoán</li>
+  </ul>
+  <div class="q-why"><p>Vì cả Pipeline nằm trong <code>cross_val_score</code>, mỗi lượt scaler và encoder được học lại chỉ từ 9 fold train của lượt đó, nên cross-validation sạch hoàn toàn. Học một lần trên cả 242 người nghe có vẻ ổn, nhưng như vậy fold đang chấm đã góp vào median, IQR: đó là một dạng data leakage nhỏ mà Pipeline loại bỏ.</p><p class="q-ref">Ôn lại: <a href="#tong-ket">Tổng kết project và viết lại thành train.py</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text">Cross-validation 10 fold trên tập train cho kết quả: <code>Logistic Regression CV = 0.827 ± 0.082</code> và <code>Random Forest CV = 0.790 ± 0.097</code>. Kết luận nào đúng tinh thần bài học?</p>
+  <ul class="q-opts">
+    <li>Logistic Regression tốt hơn rõ ràng, vì điểm trung bình cao hơn gần 4 điểm</li>
+    <li>Chọn Random Forest, vì trong notebook của khóa nó đạt 90,3% trên tập test</li>
+    <li>Chưa kết luận được; phải chấm cả hai trên test rồi lấy model điểm cao hơn</li>
+    <li data-correct>Hai model gần như ngang nhau; chọn Logistic Regression vì đơn giản, dễ diễn giải</li>
+  </ul>
+  <div class="q-why"><p>Khoảng cách gần 4 điểm nhỏ hơn độ lệch chuẩn (8–10 điểm), nên chưa phân biệt được model nào giỏi hơn. Khi ngang nhau thì chọn cái đơn giản và diễn giải được. Chấm cả hai trên test để chọn nghe hợp lý, nhưng như vậy là dùng test để chọn model, trong khi test chỉ dùng một lần cho bản cuối.</p><p class="q-ref">Ôn lại: <a href="#tong-ket">Tổng kết project và viết lại thành train.py</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text">Một chương trình khác nạp <code>model_tim.joblib</code> rồi đưa vào một bệnh nhân với dữ liệu thô (<code>oldpeak</code> = 2.4, <code>cp</code> = 0…), không scale hay one-hot bằng tay, vẫn dự đoán đúng cách. Vì sao?</p>
+  <ul class="q-opts">
+    <li><code>LogisticRegression</code> tự chuẩn hóa dữ liệu đầu vào mỗi khi gọi predict</li>
+    <li>Pipeline fit lại <code>RobustScaler</code> và <code>OneHotEncoder</code> trên dữ liệu bệnh nhân mới</li>
+    <li data-correct>File lưu cả pipeline, nên median, IQR và danh sách nhóm học lúc train đi kèm model</li>
+    <li>Model chỉ cần 10 cột thô; 17 cột sau one-hot chỉ dùng trong lúc train</li>
+  </ul>
+  <div class="q-why"><p><code>joblib.dump(final, ...)</code> lưu cả dây chuyền tiền xử lý + model, nên lúc dự đoán dữ liệu mới được xử lý y hệt lúc train. Pipeline không fit lại khi predict: các trạm chỉ transform bằng những gì đã học (fit lại trên một bệnh nhân thì median chính là giá trị của người đó, vô nghĩa). Giai đoạn này gọi là inference hay serving.</p><p class="q-ref">Ôn lại: <a href="#tong-ket">Tổng kết project và viết lại thành train.py</a></p></div>
+</div>
+
+<div class="q">
+  <p class="q-text">Bảng "Bốn model đã học" có cột "Cần scale?". Trong bốn model của project, model nào cần feature scaling?</p>
+  <ul class="q-opts">
+    <li>Cả bốn model, vì model nào cũng phải so các feature với nhau</li>
+    <li>Chỉ Decision Tree và Random Forest, vì cây chia theo ngưỡng giá trị</li>
+    <li>Chỉ Logistic Regression, vì đó là model duy nhất học trọng số</li>
+    <li data-correct>Logistic Regression và SVM; Decision Tree và Random Forest thì không</li>
+  </ul>
+  <div class="q-why"><p>Cây chỉ hỏi từng cột một câu kiểu "<code>thalach</code> lớn hơn ngưỡng này không?", nên đổi thang đo không làm đổi cách chia; Logistic Regression và SVM thì tính trên nhiều cột cùng lúc, cột có thang lớn sẽ lấn át. Lựa chọn "cây cần scale vì chia theo ngưỡng" sai đúng ở chỗ đó: ngưỡng tự dịch theo thang đo. Đây là cầu nối giữa bước scaling ở phần 6 và việc chọn model ở phần 7.</p><p class="q-ref">Ôn lại: <a href="#ban-do">Bản đồ khái niệm và các bước chuẩn</a></p></div>
+</div>
+<div class="q">
+  <p class="q-text">Một Decision Tree đạt 100% trên train, nhưng điểm cross-validation thấp hơn hẳn. Theo bảng "Gặp tình huống này thì làm gì", nên chẩn đoán và xử lý thế nào?</p>
+  <ul class="q-opts">
+    <li>Underfitting: thêm feature có ý nghĩa hoặc chuyển sang model mạnh hơn</li>
+    <li data-correct>Overfitting: giảm độ phức tạp (<code>max_depth</code>), bớt feature, thêm dữ liệu</li>
+    <li>Data leakage: chia lại train/test với <code>stratify=y</code> rồi train lại từ đầu</li>
+    <li>Bình thường với cây: chấm trên test, nếu test cao thì cứ giữ nguyên model</li>
+  </ul>
+  <div class="q-why"><p>Train cao mà CV thấp là dấu hiệu học vẹt (overfitting), cách chữa là làm model bớt phức tạp. Underfitting là khi cả điểm train lẫn CV đều thấp, nên thuốc "model mạnh hơn" ở đây chỉ làm tệ thêm. Chấm test để quyết định thì lại quay về lỗi dùng test để chọn model.</p><p class="q-ref">Ôn lại: <a href="#ban-do">Bản đồ khái niệm và các bước chuẩn</a></p></div>
+</div>
+</div>
+  </section>
+
 
 
 </main>

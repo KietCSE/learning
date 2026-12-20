@@ -36,6 +36,7 @@
     filter: svg('<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>'),
     chevron: svg('<path d="m9 18 6-6-6-6"/>'),
     check: svg('<path d="M20 6 9 17l-5-5"/>', ' stroke-width="2.5"'),
+    help: svg('<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>'),
     copy: svg('<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'),
     clock: svg('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
     calendar: svg('<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),

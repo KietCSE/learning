@@ -18,6 +18,7 @@ Không dùng `fetch()` (bị chặn trên `file://`): dữ liệu nằm trong `w
 1. Copy `topics/_template.html` → `topics/<id>.html`, đặt `<body data-topic="<id>">`.
 2. Viết mỗi bài là một `<section class="lesson">` với `id`, `data-part`, `data-title`, `data-minutes` (đọc), `data-practice` (thực hành), `data-updated` (YYYY-MM-DD), `data-done`, `data-summary`.
    Trong bài: `h2` = mục (hiện ở "Trong bài này"), `h3` = mục con, `.callout.note|tip|warning` (đổi tiêu đề bằng `data-title`), `<pre data-file="..." data-add="3,5-7"><code class="language-xxx">` (data-add tô các dòng mới thêm), `<div class="term" data-title="..."><pre>$ lệnh\noutput</pre></div>` cho khung terminal, `<figure class="diagram"><svg class="dg">` cho sơ đồ, `<table>`, `.qa-list > details` cho câu hỏi tự kiểm tra.
+   Quiz trắc nghiệm cuối mỗi phần: `<section class="lesson" id="quiz-N" data-kind="quiz" data-part="..." data-title="Quiz: ..." data-minutes="<số câu>">` chứa `<div class="quiz">` gồm các `<div class="q">` = `p.q-text` + `ul.q-opts > li` (đáp án đúng có `data-correct`, 4 lựa chọn, giữ thứ tự cố định, rải đều vị trí đúng) + `div.q-why` (giải thích vì sao đúng/sai + `p.q-ref` link “Ôn lại”). Quiz không được đánh số bài và không tính vào `lessons`/tiến độ; điểm cao nhất lưu ở localStorage `lh-quiz:<topicId>`, đạt ≥ 80% thì menu hiện dấu ✓.
 3. Thêm entry vào `topics` trong `assets/data.js`: `id`, `title`, `category`, `status` (`learning|done|planned`), `desc`, `file`, `lessons`, `done`, `updated`.
    Topic chỉ dự định, chưa có bài: bỏ `file`, `lessons: 0`.
 
