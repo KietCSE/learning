@@ -11,6 +11,7 @@
   --h0: #EBEEF2; --h1: #C5D7F4; --h2: #8DB0EA; --h3: #4A7FD4; --h4: #1F5FBF;
   --c-key: #0A5BA8; --c-str: #1A7F45; --c-num: #A0410D; --c-com: #5F6B78; --c-kw: #7B3FB0; --c-fn: #8A4B00;
   --logo-moon: #F4E6C4; --logo-ink: #1F2328; --logo-gold: #B8862B;
+  --s1: #257DE0; --s2: #F47230; --s3: #00B894; --s4: #F2A600; --s5: #EE7FAC;
   --font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
@@ -25,6 +26,7 @@
   --plan-soft: #222932; --bar: #27303A;
   --h0: #202730; --h1: #1E3355; --h2: #2C4F8A; --h3: #4A79C8; --h4: #7EA8F2;
   --logo-moon: #3B311F; --logo-ink: #ECE8DF; --logo-gold: #DCAB4C;
+  --s1: #338CED; --s2: #E76624; --s3: #00A888; --s4: #D28E05; --s5: #E24D8B;
   --c-key: #8CB8F5; --c-str: #7FD4A0; --c-num: #F0A270; --c-com: #8B96A3; --c-kw: #C9A3F5; --c-fn: #F2C26B;
   color-scheme: dark;
 }
@@ -254,6 +256,18 @@ div.topic-card .title { color: var(--text); }
 .dg .dash { stroke-dasharray: 5 4; }
 .dg .head { fill: var(--muted); }
 .dg .head-a { fill: var(--accent); }
+/* biểu đồ nhiều chuỗi: c1–c5 tô, l1–l5 kẻ (mỗi vùng / loại một màu cố định); hm = ô heatmap (đậm nhạt bằng fill-opacity) */
+.dg .c1 { fill: var(--s1); } .dg .c2 { fill: var(--s2); } .dg .c3 { fill: var(--s3); } .dg .c4 { fill: var(--s4); } .dg .c5 { fill: var(--s5); }
+.dg .l1, .dg .l2, .dg .l3, .dg .l4, .dg .l5, .dg .l0 { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dg .l1 { stroke: var(--s1); } .dg .l2 { stroke: var(--s2); } .dg .l3 { stroke: var(--s3); } .dg .l4 { stroke: var(--s4); } .dg .l5 { stroke: var(--s5); }
+.dg .l0 { stroke: var(--line2); } .dg .c0 { fill: var(--line2); }
+.dg .gap { stroke: var(--bg); stroke-width: 1.5; }
+.dg .grid { stroke: var(--line); stroke-width: 1; fill: none; }
+.dg .ax { stroke: var(--line2); stroke-width: 1.2; fill: none; }
+.dg .hm { fill: var(--accent); } .dg .hm-neg { fill: var(--s2); }
+.dg text.inv { fill: var(--on-accent); }
+/* biểu đồ rộng: màn hình nhỏ thì cuộn ngang thay vì thu chữ quá bé */
+@media (max-width: 560px) { .diagram.wide { overflow-x: auto; } .diagram.wide svg { min-width: 600px; } }
 
 /* dòng mới thêm trong code (pre data-add="3,5-7") */
 .codeblock code .ln { display: block; min-height: 1.65em; }

@@ -63,6 +63,18 @@ window.LEARNING = {
       done: 0,
       estimate: "≈ 16 giờ",
       updated: "2026-12-20"
+    },
+    {
+      id: "ml-xung-dot-toan-cau",
+      title: "Machine Learning 2: xung đột toàn cầu",
+      category: "AI/ML",
+      status: "learning",
+      desc: "Tiếp nối khóa 1, theo section 9 tới 22 của khóa Udemy (Oak Academy): dữ liệu theo thời gian, bẫy đếm trùng, K-means, z-score, PCA, CatBoost, Gradient Boosting, chọn model và deploy bằng FastAPI. Cuối mỗi phần có quiz trắc nghiệm.",
+      file: "topics/ml-xung-dot-toan-cau.html",
+      lessons: 35,
+      done: 0,
+      estimate: "≈ 24 giờ",
+      updated: "2026-12-23"
     }
   ]
 };
