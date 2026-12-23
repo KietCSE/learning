@@ -19,7 +19,8 @@
   function $(id) { return document.getElementById(id); }
 
   /* ---- greeting ---- */
-  $("greeting").textContent = "Chào " + (D.owner || "bạn");
+  var me = LH.sync && LH.sync.cachedUser();
+  $("greeting").textContent = "Chào " + ((me && me.displayName) || D.owner || "bạn"); // backend trả lời xong sẽ sửa lại bên dưới
   var todayMin = minutesOn(today);
   var remain = Math.max(0, GOAL - todayMin);
   var dateText = WEEKDAYS[today.getDay()] + ", " + LH.viDate(LH.isoDate(today));
@@ -40,6 +41,11 @@
     location.reload();
   });
   editInput.addEventListener("keydown", function (e) { if (e.key === "Enter") $("today-save").click(); });
+  if (LH.sync) LH.sync.onChange(function (st) {
+    if (st.online) $("greeting").textContent = "Chào " + (st.user ? st.user.displayName : "bạn");
+    $("goal-note").textContent = "Tự đếm khi đang mở bài học. Sửa số trên nếu học thêm ngoài site. " +
+      (st.user ? "Đồng bộ theo tài khoản, cộng cả giờ học trên các máy khác." : "Lưu trên trình duyệt này.");
+  });
 
   var streak = 0;
   for (var d = addDays(today, -1); minutesOn(d) >= GOAL; d = addDays(d, -1)) streak++;

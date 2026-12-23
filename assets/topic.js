@@ -39,8 +39,9 @@
     function quizPassed(s) { var r = quizScores[s.id]; return !!r && r.total > 0 && r.best / r.total >= PASS; }
     function saveQuiz(s, correct, n) {
       var r = quizScores[s.id] || { best: 0 };
-      quizScores[s.id] = { best: Math.max(r.best || 0, correct), last: correct, total: n };
+      quizScores[s.id] = { best: Math.max(r.best || 0, correct), last: correct, total: n, t: Date.now() };
       try { localStorage.setItem(QSTORE, JSON.stringify(quizScores)); } catch (e) {}
+      if (LH.sync) LH.sync.touch();
     }
     function setDone(s, done) {
       var i = localDone.indexOf(s.id);
@@ -50,6 +51,7 @@
         localStorage.setItem(STORE, JSON.stringify(localDone));
         localStorage.setItem("lh-progress:" + topicId, String(countDone()));   // portal đọc số này
       } catch (e) {}
+      if (LH.sync) LH.sync.lessonChanged(topicId, s.id, done);   // ghi thời điểm đổi + đẩy lên server
     }
     try { localStorage.setItem("lh-progress:" + topicId, String(countDone())); } catch (e) {}
     var totalMin = lessons.reduce(function (a, s) { return a + (+s.dataset.minutes || 0) + (+s.dataset.practice || 0); }, 0);

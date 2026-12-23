@@ -1,7 +1,7 @@
 # Learning hub
 
-Bộ tài liệu học công nghệ mới của Kiệt, dạng HTML tĩnh: mở trực tiếp bằng trình duyệt hoặc host như file tĩnh (không cần build, không cần backend).
-Người xem chỉ đọc. Mọi thay đổi nội dung do Claude làm theo yêu cầu, rồi deploy lại.
+Bộ tài liệu học công nghệ mới của Kiệt, dạng HTML tĩnh: mở trực tiếp bằng trình duyệt hoặc host như file tĩnh (không cần build).
+Nội dung chỉ đọc, mọi thay đổi do Claude làm theo yêu cầu rồi deploy lại. Có thêm một **API nhỏ** (Vercel Functions + Neon Postgres) để người học tự đăng ký tài khoản và lưu tiến độ theo tài khoản; thiếu API thì site vẫn chạy như site tĩnh.
 
 ## Cấu trúc
 
@@ -11,7 +11,19 @@ Người xem chỉ đọc. Mọi thay đổi nội dung do Claude làm theo yêu
 - `assets/common.js` — theme, icon, helper định dạng. `assets/portal.js` — dựng portal. `assets/topic.js` — dựng trang topic.
 - `topics/<id>.html` — mỗi topic một file; `topics/_template.html` là mẫu.
 
-Không dùng `fetch()` (bị chặn trên `file://`): dữ liệu nằm trong `window.LEARNING` ở `data.js`.
+- `assets/sync.js` — đồng bộ tiến độ localStorage ↔ `/api/sync`. `assets/auth.js` — nút tài khoản ở header + hộp thoại đăng nhập/đăng ký.
+- `api/` — mỗi file là một endpoint Vercel (chuẩn Web: `export const GET/POST = handle(async (request) => Response)`). `lib/` — code dùng chung (db, schema, password, session, auth, validate, repo, http).
+
+Nội dung trang không dùng `fetch()` (bị chặn trên `file://`): dữ liệu nằm trong `window.LEARNING` ở `data.js`. Chỉ phần tài khoản/đồng bộ gọi `/api/*`, và tự tắt khi không có backend.
+
+## Backend (tài khoản + tiến độ)
+
+- Endpoint: `POST /api/auth/register|login|logout`, `GET /api/me`, `GET /api/state`, `POST /api/sync` (gửi lô thay đổi, nhận bản đã gộp).
+- Bảng (tự tạo ở request đầu, xem `lib/schema.js`; đổi cấu trúc thì thêm `ALTER TABLE … IF NOT EXISTS`, không sửa câu CREATE cũ): `users`, `sessions`, `lesson_progress` (lần đổi mới nhất thắng), `quiz_scores` (best = max), `study_time` (mỗi máy một ngăn, tổng = cộng các máy).
+- Bảo mật: mật khẩu băm scrypt; cookie `lh_session` HttpOnly + SameSite=Lax (+ Secure trên HTTPS), sống 30 ngày, tự gia hạn khi còn < 15 ngày; DB chỉ lưu SHA-256 của token; sai mật khẩu 5 lần khóa 15 phút; `user_id` luôn lấy từ session, không bao giờ từ body; mọi SQL có tham số.
+- Biến môi trường: `DATABASE_URL` (Vercel tự thêm khi Connect Neon), `INVITE_CODE` (tùy chọn: đặt thì phải nhập mã mời mới đăng ký được).
+- Chưa có quên mật khẩu. Đặt lại tay: tạo hash bằng `node -e "import('./lib/password.js').then(m=>m.hashPassword('MẬT_KHẨU_MỚI')).then(console.log)"` rồi `UPDATE users SET password_hash='<hash>', failed_logins=0, locked_until=NULL WHERE username='<tên>';` trong Neon SQL Editor.
+- Chạy thử ở máy: Postgres bằng Docker (`docker start learning-pg`, hoặc lần đầu `docker run -d --name learning-pg -e POSTGRES_PASSWORD=devpass -e POSTGRES_DB=learning -p 127.0.0.1:54329:5432 postgres:16-alpine`), `.env.local` có `DATABASE_URL=postgres://postgres:devpass@127.0.0.1:54329/learning` (không commit), rồi `npm install && npm run dev` → http://127.0.0.1:3210.
 
 ## Thêm topic mới
 
@@ -24,10 +36,10 @@ Không dùng `fetch()` (bị chặn trên `file://`): dữ liệu nằm trong `w
 
 ## Cập nhật tiến độ
 
-- Kiệt tự bấm **"Đánh dấu đã học"** cuối mỗi bài: lưu trong localStorage của trình duyệt (`lh-done:<topicId>` = danh sách id bài, `lh-progress:<topicId>` = số bài cho portal). Chỉ có trên trình duyệt đó, không đồng bộ.
+- Người học tự bấm **"Đánh dấu đã học"** cuối mỗi bài: lưu trong localStorage (`lh-done:<topicId>` = danh sách id bài, `lh-done-log:<topicId>` = thời điểm đổi từng bài, `lh-progress:<topicId>` = số bài cho portal). Đã đăng nhập thì `assets/sync.js` đồng bộ lên tài khoản; chưa đăng nhập thì chỉ có trên trình duyệt đó. Đăng xuất / đổi người dùng sẽ xóa tiến độ trên máy.
 - Khi Kiệt nhờ ghi cố định (để mọi thiết bị đều thấy): đặt `data-done="true"` trên section **và** tăng `done` của topic trong `data.js` (hai chỗ phải khớp).
 - Thêm bài: thêm section và tăng `lessons` trong `data.js`.
-- Giờ học trên trình duyệt: trang bài học tự đếm (tab đang hiện + có thao tác trong 5 phút), portal có ô sửa số phút hôm nay. Lưu ở localStorage `lh-study-sec` = `{ "YYYY-MM-DD": số giây }`.
+- Giờ học trên trình duyệt: trang bài học tự đếm (tab đang hiện + có thao tác trong 5 phút), portal có ô sửa số phút hôm nay. Lưu ở localStorage `lh-study-sec` = `{ "YYYY-MM-DD": số giây }` (giờ của máy này); giờ các máy khác cùng tài khoản ở `lh-study-remote`.
 - Giờ học cố định (mọi thiết bị đều thấy): Kiệt nhờ thì thêm `studyLog["YYYY-MM-DD"] = <số phút>` trong `data.js`. Portal lấy **giá trị lớn hơn** giữa hai nguồn cho mỗi ngày. Mục tiêu mặc định 120 phút/ngày.
 
 ## Cache
@@ -64,4 +76,4 @@ Mỗi lần sửa `assets/*` (nhất là `data.js`), đổi số version ở **t
 - Bài 1 có bảng **thời gian học** và **lộ trình theo buổi 2 giờ**; mỗi bài có `data-minutes` + `data-practice`.
 - Tránh: bài chỉ có vài dòng rồi đưa code; liệt kê lệnh dài dòng cần thuộc lòng; nhồi kiến thức hiếm dùng vào Phần 1.
 
-**Quy trình:** viết và cho Kiệt xem local trước (`python3 -m http.server 5500` trong thư mục repo) — **không commit/push** cho tới khi Kiệt duyệt.
+**Quy trình:** viết và cho Kiệt xem local trước (`python3 -m http.server 5500` trong thư mục repo cho nội dung; `npm run dev` cổng 3210 khi cần thử tài khoản/đồng bộ) — **không commit/push** cho tới khi Kiệt duyệt.

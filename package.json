@@ -1,0 +1,12 @@
+{
+  "name": "learning-hub",
+  "private": true,
+  "type": "module",
+  "description": "Learning hub: site tĩnh + API nhỏ (Vercel Functions, Neon Postgres) để lưu tiến độ học theo tài khoản.",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}

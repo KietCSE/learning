@@ -154,12 +154,12 @@ div.topic-card .title { color: var(--text); }
 /* ---------- topic page ---------- */
 .subbar { background: var(--alt); border-bottom: 1px solid var(--line); }
 .subbar .inner { padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px; }
-.subbar .name { display: flex; align-items: center; gap: 12px; }
+.subbar .name { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; min-width: 0; }
 .subbar .name b { font-size: 15px; font-weight: 600; }
 .subbar .name span { color: var(--muted); }
 .subbar .prog { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
 .subbar .prog .progress { width: 140px; flex: none; }
-.nav-toggle { display: none; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--card); cursor: pointer; font-size: 14px; }
+.nav-toggle { display: none; flex: none; white-space: nowrap; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--card); cursor: pointer; font-size: 14px; }
 
 .layout { flex: 1; display: flex; align-items: flex-start; }
 .lesson-nav { position: sticky; top: 60px; width: 290px; flex-shrink: 0; max-height: calc(100vh - 60px); overflow-y: auto; padding: 20px 12px 32px 20px; border-right: 1px solid var(--line); align-self: stretch; font-size: 14px; line-height: 1.45; }
@@ -368,4 +368,58 @@ div.topic-card .title { color: var(--text); }
   .article h1 { font-size: 30px; }
   .site-header .inner, .subbar .inner { padding-left: 16px; padding-right: 16px; }
   .portal { padding: 28px 16px 56px; }
+}
+
+/* ---------- tài khoản (assets/auth.js) ---------- */
+.hdr-actions { display: flex; align-items: center; gap: 8px; }
+.acct-btn { height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; max-width: 220px; }
+.acct-btn:hover { background: var(--hover); }
+.acct-btn[hidden] { display: none; }
+.acct-btn .icon { width: 18px; height: 18px; color: var(--muted); }
+.acct-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.avatar { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.avatar.lg { width: 44px; height: 44px; font-size: 18px; }
+@media (max-width: 560px) {
+  .acct-btn .acct-name { display: none; }
+  .acct-btn { padding: 0 6px; }
+  /* Điện thoại: hộp thoại sát mép trên (bàn phím ảo bật lên không che ô nhập), gọn hơn */
+  .auth-dlg { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); margin: 12px auto auto; padding: 18px 16px 20px; border-radius: 14px; }
+  .dlg-head { margin-bottom: 16px; }
+  .auth-form { gap: 10px; }
+  .dlg-note { margin-top: 12px; }
+  .dlg-actions .btn-ghost { width: 100%; height: 44px; }
+}
+
+.auth-dlg { width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); box-shadow: 0 20px 50px rgba(16, 24, 40, .25); }
+.dlg-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.auth-dlg::backdrop { background: rgba(10, 14, 20, .45); }
+.dlg-x { flex: none; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+.dlg-x:hover { background: var(--hover); color: var(--text); }
+.dlg-tabs { flex: 1; min-width: 0; display: flex; gap: 4px; padding: 3px; background: var(--alt); border: 1px solid var(--line); border-radius: 10px; }
+.dlg-tabs button { flex: 1; height: 36px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+.dlg-tabs button[aria-selected="true"] { background: var(--card); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(16, 24, 40, .1); }
+.auth-form { display: flex; flex-direction: column; gap: 12px; }
+.af { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.af input { height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; font-size: 16px; font-weight: 400; width: 100%; }
+.af input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.af-hint { margin: -2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.af-err { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--bad-soft); border: 1px solid var(--bad-line); color: var(--bad); font-size: 13px; }
+.af-err[hidden] { display: none; }
+.btn-primary { height: 44px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer; margin-top: 4px; }
+.btn-primary:hover { background: var(--accent-h); border-color: var(--accent-h); }
+.btn-primary:disabled { opacity: .6; cursor: progress; }
+.btn-ghost { height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line2); background: transparent; color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
+.btn-ghost:hover { background: var(--hover); }
+.dlg-note { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.acct-card { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.acct-card > div { min-width: 0; }
+.acct-card b, .acct-card div > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-card b { display: block; font-size: 16px; }
+.acct-card span:not(.avatar) { font-size: 13px; color: var(--muted); }
+.dlg-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+.dlg-note.is-err { color: var(--bad); }
+/* Lịch học trên điện thoại: ô tuần hẹp → chữ nhỏ hơn, cho phép xuống dòng ("1g / 5p") */
+@media (max-width: 480px) {
+  .heat-week .cell { font-size: 11px; line-height: 1.15; text-align: center; padding: 0 2px; word-spacing: 100vw; }
+  .heat-month .cell { font-size: 10px; }
 }

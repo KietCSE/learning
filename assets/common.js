@@ -77,24 +77,37 @@
     setTimeout(updateThemeButtons, 0);
   });
 
-  /* ---- giờ học lưu trên trình duyệt: { "YYYY-MM-DD": số giây } ---- */
-  var STUDY_KEY = "lh-study-sec";
+  /* ---- giờ học: { "YYYY-MM-DD": số giây } ----
+     lh-study-sec    = học trên máy này (tự đếm + sửa tay)
+     lh-study-remote = học trên các máy khác cùng tài khoản (assets/sync.js ghi vào)
+     Tổng một ngày = máy này + các máy khác. */
+  var STUDY_KEY = "lh-study-sec", REMOTE_KEY = "lh-study-remote";
+  function readObj(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
+  function pushLater(delay) { if (window.LH && LH.sync) LH.sync.touch(delay); }
   var study = {
+    own: function () { return readObj(STUDY_KEY); },
     all: function () {
-      try { return JSON.parse(localStorage.getItem(STUDY_KEY)) || {}; } catch (e) { return {}; }
+      var o = readObj(STUDY_KEY), r = readObj(REMOTE_KEY), out = {};
+      Object.keys(o).forEach(function (k) { out[k] = (out[k] || 0) + (+o[k] || 0); });
+      Object.keys(r).forEach(function (k) { out[k] = (out[k] || 0) + (+r[k] || 0); });
+      return out;
     },
     save: function (obj) {
       try { localStorage.setItem(STUDY_KEY, JSON.stringify(obj)); } catch (e) {}
     },
     add: function (seconds) {
-      var o = study.all(), k = isoDate(new Date());
+      var o = study.own(), k = isoDate(new Date());
       o[k] = (o[k] || 0) + seconds;
       study.save(o);
+      pushLater(2 * 60 * 1000); // gom lại, 2 phút đẩy lên server một lần
     },
+    // Sửa tay tổng số phút của một ngày: phần của máy này = tổng mới − phần các máy khác.
     setMinutes: function (dateIso, minutes) {
-      var o = study.all();
-      if (minutes > 0) o[dateIso] = Math.round(minutes * 60); else delete o[dateIso];
+      var o = study.own(), others = +readObj(REMOTE_KEY)[dateIso] || 0;
+      var mine = Math.max(0, Math.round(minutes * 60) - others);
+      o[dateIso] = mine; // giữ cả số 0 để server cũng được cập nhật về 0
       study.save(o);
+      pushLater(0);
     }
   };
 
