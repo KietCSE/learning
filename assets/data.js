@@ -21,12 +21,12 @@ window.LEARNING = {
       title: "Kubernetes",
       category: "DevOps",
       status: "learning",
-      desc: "9 bài cốt lõi học kỹ từng bước (Pod, Deployment, Service, ConfigMap, Ingress, debug, dựng app) và 6 bài nâng cao (lưu trữ, autoscaling, Helm/GitOps, bảo mật, monitoring).",
+      desc: "9 bài cốt lõi (Pod, Deployment, Service, ConfigMap, Ingress, debug, dựng app), 6 bài nâng cao (lưu trữ, autoscaling, Helm/Kustomize, bảo mật, monitoring) và 8 bài Argo CD (cài đặt, auto-sync, rollback, dev/prod, CI, secret, debug) kèm quiz.",
       file: "topics/kubernetes.html",
-      lessons: 15,
+      lessons: 23,
       done: 0,
-      estimate: "≈ 14 giờ",
-      updated: "2026-11-16"
+      estimate: "≈ 20,5 giờ",
+      updated: "2026-12-23"
     },
     {
       id: "langgraph",

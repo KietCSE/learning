@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261223b">
-<script src="../assets/common.js?v=20261223b"></script>
-<script src="../assets/sync.js?v=20261223b"></script>
-<script src="../assets/auth.js?v=20261223b"></script>
-<script src="../assets/data.js?v=20261223b"></script>
+<link rel="stylesheet" href="../assets/style.css?v=20261223c">
+<script src="../assets/common.js?v=20261223c"></script>
+<script src="../assets/sync.js?v=20261223c"></script>
+<script src="../assets/auth.js?v=20261223c"></script>
+<script src="../assets/data.js?v=20261223c"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="../assets/topic.js?v=20261223b"></script>
+<script src="../assets/topic.js?v=20261223c"></script>
 </head>
 <body data-topic="kubernetes">
 <main id="lessons">
@@ -229,11 +229,12 @@ spec:
       <tbody>
         <tr><td>Phần 1 · Cốt lõi (9 bài)</td><td>≈ 3 giờ</td><td>≈ 5,5 giờ</td><td><strong>≈ 8,5 giờ</strong></td></tr>
         <tr><td>Phần 2 · Nâng cao (6 bài)</td><td>≈ 1,2 giờ</td><td>≈ 3,3 giờ</td><td>≈ 4,5 giờ</td></tr>
+        <tr><td>Phần 3 · Argo CD (8 bài + quiz)</td><td>≈ 2,2 giờ</td><td>≈ 4,3 giờ</td><td>≈ 6,5 giờ</td></tr>
         <tr><td>Ôn lại, làm lại bài 9 không nhìn hướng dẫn</td><td></td><td>≈ 1 giờ</td><td>≈ 1 giờ</td></tr>
-        <tr><td colspan="3"><strong>Tổng</strong></td><td><strong>≈ 14 giờ</strong></td></tr>
+        <tr><td colspan="3"><strong>Tổng</strong></td><td><strong>≈ 20,5 giờ</strong></td></tr>
       </tbody>
     </table>
-    <p>Với mục tiêu <strong>2 giờ mỗi ngày</strong>, lộ trình gợi ý là <strong>7 buổi</strong> (5 buổi Phần 1, 2 buổi Phần 2):</p>
+    <p>Với mục tiêu <strong>2 giờ mỗi ngày</strong>, lộ trình gợi ý là <strong>11 buổi</strong> (5 buổi Phần 1, 2 buổi Phần 2, 4 buổi Phần 3):</p>
     <table>
       <thead><tr><th>Buổi</th><th>Bài</th><th>Xong buổi này thì…</th></tr></thead>
       <tbody>
@@ -244,6 +245,10 @@ spec:
         <tr><td>5</td><td>Xong 9 · ôn Phần 1</td><td>Tự viết cấu hình cho một app mới từ số 0.</td></tr>
         <tr><td>6</td><td>Phần 2: 10. Lưu dữ liệu · 11. Job/CronJob · 12. Autoscaling</td><td>Chạy database có ổ đĩa bền, tác vụ theo lịch, app tự tăng giảm số Pod.</td></tr>
         <tr><td>7</td><td>Phần 2: 13. Kustomize/Helm/GitOps · 14. Bảo mật · 15. Monitoring</td><td>Triển khai nhiều môi trường, siết quyền, có dashboard và log tập trung.</td></tr>
+        <tr><td>8</td><td>Phần 3: 16. GitOps là gì · 17. Cài Argo CD · 18. Application đầu tiên</td><td>App lên cluster từ Git, không còn <code>kubectl apply</code> bằng tay.</td></tr>
+        <tr><td>9</td><td>Phần 3: 19. Auto-sync và rollback · 20. Dev và prod</td><td><code>git push</code> là deploy, <code>git revert</code> là rollback.</td></tr>
+        <tr><td>10</td><td>Phần 3: 21. CI, repo private, secret · 22. Debug Argo CD</td><td>Nối được quy trình thật, đọc lỗi biết hỏng ở chặng nào.</td></tr>
+        <tr><td>11</td><td>Phần 3: 23. Ghép lại · Quiz</td><td>Dựng lại cả hệ thống từ cluster trống.</td></tr>
       </tbody>
     </table>
     <div class="callout tip"><p>Con số là cho người đã quen Docker và terminal. Lần đầu gặp YAML thì cộng thêm khoảng 30%. Cứ chậm mà chắc — mỗi buổi chỉ đi tiếp khi lệnh đã chạy ra đúng như bài.</p></div>
@@ -1890,7 +1895,7 @@ spec:
     <h2>Dọn dẹp</h2>
     <div class="term" data-title="zsh — kind-lab"><pre>$ kubectl delete namespace shop
 namespace "shop" deleted</pre></div>
-    <div class="callout tip" data-title="Xong Phần 1"><p>Tới đây mình đọc hiểu và tự viết được cấu hình cho phần lớn app web trên Kubernetes. Phần 2 đi tiếp các chủ đề nâng cao gặp khi vận hành thật: lưu dữ liệu, chạy job theo lịch, autoscale, Kustomize/Helm/GitOps, bảo mật, monitoring — mỗi bài khoảng 10 phút đọc, cuối bài có câu hỏi để hỏi AI khi muốn đi sâu hơn.</p></div>
+    <div class="callout tip" data-title="Xong Phần 1"><p>Tới đây mình đọc hiểu và tự viết được cấu hình cho phần lớn app web trên Kubernetes. Phần 2 đi tiếp các chủ đề nâng cao gặp khi vận hành thật: lưu dữ liệu, chạy job theo lịch, autoscale, Kustomize/Helm/GitOps, bảo mật, monitoring — mỗi bài khoảng 10 phút đọc, cuối bài có câu hỏi để hỏi AI khi muốn đi sâu hơn.</p><p>Muốn làm được quy trình deploy ở công ty trước? Đọc phần Kustomize của <a href="#trien-khai">bài 13</a> rồi sang thẳng <a href="#argocd-gitops">Phần 3 · Argo CD</a>; các bài còn lại của Phần 2 quay lại sau cũng được.</p></div>
   </section>
 
   <!-- ===================== PHẦN 2 · NÂNG CAO ===================== -->
@@ -2333,7 +2338,7 @@ shop-api   Deployment/shop-api   cpu: 46%/50%    2         6         6          
     </ul>
   </section>
 
-  <section class="lesson" id="trien-khai" data-part="2 · Nâng cao" data-title="Đóng gói và triển khai: Kustomize, Helm, GitOps" data-minutes="12" data-practice="40" data-updated="2026-11-16" data-done="false" data-summary="Một bộ YAML cho nhiều môi trường bằng Kustomize, cài phần mềm có sẵn bằng Helm, và để Argo CD tự deploy từ Git.">
+  <section class="lesson" id="trien-khai" data-part="2 · Nâng cao" data-title="Đóng gói và triển khai: Kustomize, Helm, GitOps" data-minutes="12" data-practice="40" data-updated="2026-12-23" data-done="false" data-summary="Một bộ YAML cho nhiều môi trường bằng Kustomize, cài phần mềm có sẵn bằng Helm, và để Argo CD tự deploy từ Git.">
     <div class="callout note" data-title="Cần nhớ">
       <ul>
         <li><strong>Kustomize</strong> (có sẵn trong kubectl): YAML gốc (<em>base</em>) + lớp sửa cho từng môi trường (<em>overlay</em>). <code>kubectl apply -k</code>.</li>
@@ -2460,6 +2465,7 @@ spec:
       prune: true
       selfHeal: true</code></pre>
     <p>Deploy = merge PR đổi <code>newTag</code>; rollback = revert commit. <code>selfHeal</code> trả lại mọi sửa tay.</p>
+    <p>Đây mới là bản tóm tắt để thấy hình dạng. Cài đặt, từng dòng trong file trên, rollback, secret và debug được làm kỹ ở <a href="#argocd-gitops">Phần 3 · Argo CD</a>.</p>
 
     <div class="callout warning" data-title="Mình đã bị dính chỗ này"><p>Mình <code>kubectl scale</code> prod lên 5 Pod cho nhanh; vài giây sau về lại 3 vì <code>selfHeal</code>. Với GitOps, <strong>mọi thay đổi đi qua Git</strong>; muốn tự scale thì dùng HPA và bỏ <code>replicas</code> khỏi overlay.</p></div>
 
@@ -2473,8 +2479,8 @@ spec:
     <h2>Hỏi AI để đi sâu hơn</h2>
     <ul>
       <li>“Chuyển shop-api.yaml thành Helm chart có values cho image, replicas, host. Giải thích từng file.”</li>
-      <li>“Thiết kế CI/CD: GitHub Actions build image theo commit SHA, cập nhật newTag, Argo CD sync. Secret để đâu?”</li>
-      <li>“App of Apps và ApplicationSet của Argo CD là gì? So sánh Argo CD với Flux.”</li>
+      <li>“So sánh Kustomize và Helm cho một team có 10 service, 3 môi trường. Khi nào nên dùng cả hai cùng lúc?”</li>
+      <li>“Kustomize components và patches khác gì overlay? Cho ví dụ thêm sidecar chỉ ở prod.”</li>
     </ul>
   </section>
 
@@ -2734,6 +2740,1986 @@ Forwarding from 127.0.0.1:9090 -&gt; 9090</pre></div>
     </ul>
   </section>
 
+
+  <!-- ===================== PHẦN 3 · ARGO CD (GITOPS) ===================== -->
+
+  <section class="lesson" id="argocd-gitops" data-part="3 · Argo CD (GitOps)" data-title="GitOps và Argo CD là gì" data-minutes="15" data-practice="0" data-updated="2026-12-23" data-done="false" data-summary="Vì sao không nên kubectl apply bằng tay mãi, GitOps giải quyết thế nào, bên trong Argo CD có gì và các từ vựng cần nắm.">
+    <div class="callout note" data-title="Cần nhớ">    <ul>
+    <li><strong>GitOps</strong>: Git giữ bản mô tả mong muốn, một chương trình <em>bên trong</em> cluster tự kéo về và giữ cluster khớp với Git.</li>
+    <li><strong>Argo CD</strong> là chương trình đó. Nó là một vòng lặp điều hòa như ở bài 1, chỉ khác là “mong muốn” nằm trong Git.</li>
+    <li>Luôn hỏi hai câu tách nhau: <strong>Synced</strong> (đã giống Git chưa?) và <strong>Healthy</strong> (app chạy ổn không?).</li>
+    </ul></div>
+
+    <h2>Vấn đề: kubectl apply bằng tay không theo kịp một team</h2>
+    <p>Tới giờ mình deploy bằng cách sửa file rồi <code>kubectl apply</code>. Một người, một cluster thì ổn. Thử tưởng tượng năm người cùng làm như vậy trên production:</p>
+    <ul>
+    <li><strong>Không ai biết prod đang chạy cái gì.</strong> File trong Git ghi 3 Pod, nhưng tuần trước có người <code>kubectl scale</code> lên 6 để chữa cháy rồi quên. Sự lệch dần này có tên là <strong>drift</strong> (trôi cấu hình).</li>
+    <li><strong>Không biết ai đổi, đổi lúc nào, vì sao.</strong> <code>kubectl</code> không để lại lời giải thích.</li>
+    <li><strong>Ai cũng phải cầm chìa khóa production.</strong> Muốn deploy thì phải có kubeconfig của prod trên laptop.</li>
+    <li><strong>Cluster hỏng thì dựng lại theo trí nhớ.</strong> Đã apply những file nào, theo thứ tự nào?</li>
+    </ul>
+    <p>Phản xạ đầu tiên thường là để CI làm thay: merge xong, pipeline chạy <code>kubectl apply</code>. Tốt hơn nhiều, nhưng CI giờ phải giữ chìa khóa của mọi cluster. Và nó chỉ chạy <em>lúc có commit</em>: sau đó ai sửa tay thì không ai hay.</p>
+
+    <h2>Ý tưởng GitOps: cluster tự kéo về</h2>
+    <p>GitOps đảo chiều. Thay vì ai đó bên ngoài <strong>đẩy</strong> vào, một chương trình nằm trong cluster <strong>kéo</strong> từ Git về, và cứ vài phút lại so sánh một lần.</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 318" role="img" aria-label="So sánh mô hình push và pull"><defs><marker id="gx1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<text x="16" y="24" class="b">Push: CI ra lệnh cho cluster</text>
+<rect class="box" x="16" y="38" width="130" height="62" rx="8"/>
+<text x="81.0" y="65.0" class="b" text-anchor="middle">Git</text>
+<text x="81.0" y="82.0" class="s" text-anchor="middle">merge vào main</text>
+<rect class="warn" x="212" y="38" width="160" height="62" rx="8"/>
+<text x="292.0" y="56.5" class="b" text-anchor="middle">CI pipeline</text>
+<text x="292.0" y="73.5" class="s" text-anchor="middle">giữ kubeconfig,</text>
+<text x="292.0" y="90.5" class="s m" text-anchor="middle">kubectl apply</text>
+<rect class="zone" x="440" y="30" width="264" height="80" rx="10"/>
+<text x="456" y="50" class="s">Cluster</text>
+<rect class="ok" x="516" y="46" width="172" height="54" rx="8"/>
+<text x="602.0" y="77.5" class="b" text-anchor="middle">Deployment, Pod</text>
+<path class="ln" d="M146,69 H208" marker-end="url(#gx1h)"/>
+<path class="ln-a" d="M372,69 H512" marker-end="url(#gx1a)"/>
+<text x="406" y="60" class="s a" text-anchor="middle">đẩy</text>
+<text x="16" y="128" class="s">Sau khi pipeline xong, không còn ai kiểm tra cluster có giống Git không.</text>
+<path class="ln dash" d="M16,146 H704"/>
+<text x="16" y="174" class="b">Pull: cluster tự kéo về</text>
+<rect class="box" x="16" y="198" width="130" height="62" rx="8"/>
+<text x="81.0" y="225.0" class="b" text-anchor="middle">Git</text>
+<text x="81.0" y="242.0" class="s" text-anchor="middle">merge vào main</text>
+<rect class="zone" x="212" y="186" width="492" height="86" rx="10"/>
+<text x="228" y="206" class="s">Cluster</text>
+<rect class="acc" x="284" y="200" width="160" height="60" rx="8"/>
+<text x="364.0" y="226.0" class="b" text-anchor="middle">Argo CD</text>
+<text x="364.0" y="243.0" class="s" text-anchor="middle">so Git với cluster</text>
+<rect class="ok" x="516" y="200" width="172" height="60" rx="8"/>
+<text x="602.0" y="234.5" class="b" text-anchor="middle">Deployment, Pod</text>
+<path class="ln-a" d="M280,229 H150" marker-end="url(#gx1a)"/>
+<text x="181" y="220" class="s a" text-anchor="middle">kéo</text>
+<path class="ln-a" d="M444,220 H512" marker-end="url(#gx1a)"/>
+<path class="ln dash" d="M512,242 H448" marker-end="url(#gx1h)"/>
+<text x="480" y="212" class="s a" text-anchor="middle">sync</text>
+<text x="480" y="258" class="s" text-anchor="middle">theo dõi</text>
+<text x="16" y="298" class="s">Không cần mở cluster ra ngoài. Ai sửa tay trên cluster cũng bị phát hiện.</text>
+      </svg>
+      <figcaption>Trên: CI đứng ngoài đẩy vào, phải cầm chìa khóa cluster. Dưới: Argo CD ở trong cluster tự kéo Git về, và so sánh liên tục.</figcaption>
+    </figure>
+    <p>Ví von: trước đây ai có chìa khóa thì vào công trình đục tường. Với GitOps, bản vẽ nằm trong tủ hồ sơ (Git). Muốn đổi thì sửa bản vẽ và nhờ người ký duyệt (Pull Request). Trong công trình có một giám sát đi tuần cả ngày, thấy chỗ nào khác bản vẽ thì sửa lại cho đúng.</p>
+    <table>
+    <thead><tr><th></th><th>Push (CI chạy kubectl)</th><th>Pull (GitOps)</th></tr></thead>
+    <tbody>
+    <tr><td>Ai giữ quyền vào cluster</td><td>CI, và mọi thứ chạy trong CI</td><td>Chỉ Argo CD, nằm sẵn trong cluster</td></tr>
+    <tr><td>Sửa tay sau khi deploy</td><td>Không ai biết</td><td>Bị phát hiện, có thể tự đưa về</td></tr>
+    <tr><td>Rollback</td><td>Chạy lại pipeline cũ</td><td><code>git revert</code></td></tr>
+    <tr><td>Lịch sử thay đổi</td><td>Log của CI, thường bị xóa sau vài tháng</td><td>Lịch sử Git, có người duyệt và lý do</td></tr>
+    <tr><td>Dựng lại cluster</td><td>Chạy lại từng pipeline</td><td>Cài Argo CD, trỏ vào Git, chờ</td></tr>
+    </tbody>
+    </table>
+
+    <h2>Bốn nguyên tắc, gọi đúng tên</h2>
+    <p>Dự án OpenGitOps gói GitOps thành bốn nguyên tắc. Hay gặp trong tài liệu và phỏng vấn, mà thật ra mình đã quen gần hết:</p>
+    <table>
+    <thead><tr><th>Nguyên tắc</th><th>Nghĩa là</th><th>Đã gặp ở</th></tr></thead>
+    <tbody>
+    <tr><td><strong>Declarative</strong></td><td>Mô tả kết quả, không mô tả các bước</td><td>YAML từ bài 1</td></tr>
+    <tr><td><strong>Versioned and immutable</strong></td><td>Mọi phiên bản được lưu, không sửa lén bản cũ</td><td>Commit trong Git</td></tr>
+    <tr><td><strong>Pulled automatically</strong></td><td>Agent tự kéo về, không chờ ai đẩy</td><td>Mới: Argo CD</td></tr>
+    <tr><td><strong>Continuously reconciled</strong></td><td>So sánh và sửa liên tục, không chỉ lúc deploy</td><td>Vòng lặp điều hòa ở bài 1</td></tr>
+    </tbody>
+    </table>
+    <p>Nguyên tắc cuối là điểm nối quan trọng nhất. Kubernetes vốn đã có vòng lặp giữ Pod khớp với Deployment. Argo CD chỉ thêm <strong>một vòng nữa ở phía trước</strong>, giữ Deployment khớp với Git:</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 232" role="img" aria-label="Hai vòng lặp điều hòa nối tiếp nhau"><defs><marker id="gx2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="box" x="14" y="84" width="140" height="64" rx="8"/>
+<text x="84.0" y="103.5" class="b" text-anchor="middle">Git</text>
+<text x="84.0" y="120.5" class="s" text-anchor="middle">mong muốn</text>
+<text x="84.0" y="137.5" class="s m" text-anchor="middle">replicas: 3</text>
+<rect class="acc" x="214" y="84" width="140" height="64" rx="8"/>
+<text x="284.0" y="112.0" class="b" text-anchor="middle">Argo CD</text>
+<text x="284.0" y="129.0" class="s" text-anchor="middle">so sánh, sync</text>
+<rect class="box" x="404" y="84" width="140" height="64" rx="8"/>
+<text x="474.0" y="103.5" class="b" text-anchor="middle">Deployment</text>
+<text x="474.0" y="120.5" class="s" text-anchor="middle">object trong etcd</text>
+<text x="474.0" y="137.5" class="s m" text-anchor="middle">replicas: 3</text>
+<rect class="ok" x="584" y="84" width="122" height="64" rx="8"/>
+<text x="645.0" y="112.0" class="b" text-anchor="middle">3 Pod</text>
+<text x="645.0" y="129.0" class="s" text-anchor="middle">thực tế</text>
+<path class="ln-a" d="M154,116 H210" marker-end="url(#gx2a)"/>
+<path class="ln-a" d="M354,116 H400" marker-end="url(#gx2a)"/>
+<path class="ln-a" d="M544,116 H580" marker-end="url(#gx2a)"/>
+<path class="ln-a dash" d="M474,84 V46 H284"/>
+<path class="ln-a dash" d="M284,46 V80" marker-end="url(#gx2a)"/>
+<text x="379" y="38" class="s" text-anchor="middle">live state: có ai sửa object không?</text>
+<path class="ln dash" d="M645,148 V186 H474"/>
+<path class="ln dash" d="M474,186 V152" marker-end="url(#gx2h)"/>
+<text x="560" y="204" class="s" text-anchor="middle">đủ Pod chưa?</text>
+<text x="244" y="178" class="s a" text-anchor="middle">Vòng 1: Argo CD</text>
+<text x="244" y="195" class="s" text-anchor="middle">(học ở Phần 3)</text>
+<text x="560" y="222" class="s" text-anchor="middle">Vòng 2: controller của Kubernetes (bài 1 và 4)</text>
+      </svg>
+      <figcaption>Hai vòng lặp cùng một ý tưởng: vòng của Argo CD giữ object khớp với Git, vòng của Kubernetes giữ Pod khớp với object.</figcaption>
+    </figure>
+    <div class="callout tip" data-title="Mình hiểu sai lúc đầu">    <p>Mình từng nghĩ Argo CD thay cả CI. Không phải. Argo CD <strong>không build image, không chạy test</strong>, nó chỉ lo phần CD: đưa YAML từ Git lên cluster. Nó cũng không thay Kustomize hay Helm; nó <em>chạy</em> hai công cụ đó giúp mình. Còn Argo Workflows, Argo Rollouts, Argo Events là các dự án anh em cùng nhà, cài riêng khi cần.</p></div>
+
+    <h2>Bên trong Argo CD</h2>
+    <p>Argo CD là một app Kubernetes bình thường, chạy vài Pod trong namespace <code>argocd</code>. Theo chân một commit đi qua nó:</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 330" role="img" aria-label="Các thành phần của Argo CD và luồng xử lý một commit"><defs><marker id="gx3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="box" x="14" y="128" width="128" height="64" rx="8"/>
+<text x="78.0" y="156.0" class="b" text-anchor="middle">Repo Git</text>
+<text x="78.0" y="173.0" class="s m" text-anchor="middle">k8s-lab</text>
+<rect class="zone" x="176" y="18" width="366" height="296" rx="10"/>
+<text x="192" y="40" class="s m">namespace argocd</text>
+<rect class="acc" x="196" y="54" width="166" height="70" rx="8"/>
+<text x="279.0" y="76.5" class="b" text-anchor="middle">argocd-repo-server</text>
+<text x="279.0" y="93.5" class="s" text-anchor="middle">kéo Git, chạy</text>
+<text x="279.0" y="110.5" class="s" text-anchor="middle">kustomize / helm</text>
+<rect class="box" x="380" y="54" width="146" height="70" rx="8"/>
+<text x="453.0" y="85.0" class="b" text-anchor="middle">argocd-redis</text>
+<text x="453.0" y="102.0" class="s" text-anchor="middle">nhớ tạm kết quả</text>
+<rect class="acc" x="196" y="162" width="330" height="70" rx="8"/>
+<text x="361.0" y="184.5" class="b" text-anchor="middle">argocd-application-controller</text>
+<text x="361.0" y="201.5" class="s" text-anchor="middle">so YAML từ Git với object đang có, rồi sync</text>
+<text x="361.0" y="218.5" class="s" text-anchor="middle">đọc các object Application</text>
+<rect class="box" x="196" y="250" width="330" height="52" rx="8"/>
+<text x="361.0" y="272.0" class="b" text-anchor="middle">argocd-server</text>
+<text x="361.0" y="289.0" class="s" text-anchor="middle">API cho giao diện web và lệnh argocd</text>
+<rect class="ok" x="596" y="162" width="112" height="70" rx="8"/>
+<text x="652.0" y="184.5" class="b" text-anchor="middle">api-server</text>
+<text x="652.0" y="201.5" class="s" text-anchor="middle">namespace</text>
+<text x="652.0" y="218.5" class="s m" text-anchor="middle">shop-dev</text>
+<path class="ln-a" d="M192,96 L146,138" marker-end="url(#gx3a)"/>
+<text x="150" y="102" class="s a" text-anchor="middle">① kéo</text>
+<path class="ln-a" d="M279,124 V158" marker-end="url(#gx3a)"/>
+<text x="290" y="146" class="s a">② YAML hoàn chỉnh</text>
+<path class="ln-a" d="M526,184 H592" marker-end="url(#gx3a)"/>
+<text x="569" y="176" class="s a" text-anchor="middle">④ sync</text>
+<path class="ln dash" d="M592,212 H530" marker-end="url(#gx3h)"/>
+<text x="569" y="230" class="s" text-anchor="middle">③ live</text>
+<rect class="box" x="14" y="250" width="128" height="52" rx="8"/>
+<text x="78.0" y="272.0" class="b" text-anchor="middle">Mình</text>
+<text x="78.0" y="289.0" class="s" text-anchor="middle">trình duyệt, CLI</text>
+<path class="ln" d="M142,276 H192" marker-end="url(#gx3h)"/>
+<path class="ln dash" d="M362,80 H380"/>
+      </svg>
+      <figcaption>Ba thành phần chính của Argo CD và đường đi của một commit, từ Git tới cluster.</figcaption>
+    </figure>
+    <ol>
+    <li><strong>repo-server</strong> kéo repo về, vào đúng thư mục, chạy <code>kustomize build</code> hoặc <code>helm template</code> để ra YAML hoàn chỉnh. Kết quả này gọi là <strong>target state</strong>.</li>
+    <li>YAML đó được giao cho <strong>application-controller</strong>, bộ não của Argo CD.</li>
+    <li>Controller theo dõi các object thật trong cluster. Đó là <strong>live state</strong>.</li>
+    <li>Hai bên khác nhau thì app thành <code>OutOfSync</code>. Nếu được phép (hoặc mình bấm nút), controller <strong>sync</strong>, tức là apply phần khác biệt.</li>
+    </ol>
+    <p><strong>argocd-server</strong> chỉ là cửa để người dùng nhìn vào: giao diện web và lệnh <code>argocd</code>. Nó tắt thì mất giao diện, còn controller vẫn sync bình thường. Biết ba cái tên này là đủ; lúc debug, mình sẽ biết phải đọc log của ai.</p>
+
+    <h2>Từ vựng cần nắm</h2>
+    <table>
+    <thead><tr><th>Từ</th><th>Nghĩa</th></tr></thead>
+    <tbody>
+    <tr><td><strong>Application</strong></td><td>Object nối một thư mục Git với một namespace. Đơn vị làm việc chính (bài 18)</td></tr>
+    <tr><td><strong>Source / Destination</strong></td><td>Lấy YAML ở đâu / đặt vào cluster và namespace nào</td></tr>
+    <tr><td><strong>Target state / Live state</strong></td><td>Git nói phải thế nào / cluster đang thế nào</td></tr>
+    <tr><td><strong>Refresh</strong></td><td>Đọc lại Git và <em>so sánh</em>. Không thay đổi gì trên cluster</td></tr>
+    <tr><td><strong>Sync</strong></td><td><em>Áp</em> target state lên cluster</td></tr>
+    <tr><td><strong>Prune</strong></td><td>Xóa object có trên cluster nhưng Git không còn nữa</td></tr>
+    <tr><td><strong>Self-heal</strong></td><td>Tự đưa về như Git khi có người sửa tay</td></tr>
+    <tr><td><strong>Project</strong></td><td>Nhóm Application kèm giới hạn: được lấy repo nào, đặt vào namespace nào</td></tr>
+    </tbody>
+    </table>
+
+    <h2>Synced và Healthy là hai chuyện khác nhau</h2>
+    <p>Đây là chỗ nhầm nhiều nhất, nên nắm chắc ngay từ đầu. <strong>Sync status</strong> so cluster với Git. <strong>Health status</strong> hỏi app có chạy được không.</p>
+    <table>
+    <thead><tr><th>Sync</th><th>Health</th><th>Đọc là</th></tr></thead>
+    <tbody>
+    <tr><td>Synced</td><td>Healthy</td><td>Đúng như Git và chạy tốt. Đích đến.</td></tr>
+    <tr><td>Synced</td><td>Progressing / Degraded</td><td>Đã áp đúng Git, nhưng <strong>thứ trong Git bị lỗi</strong>: image sai, probe sai…</td></tr>
+    <tr><td>OutOfSync</td><td>Healthy</td><td>App vẫn chạy ngon, nhưng khác Git: có commit chưa áp, hoặc có người sửa tay.</td></tr>
+    <tr><td>OutOfSync</td><td>Missing</td><td>Git có, cluster chưa có gì. App mới tạo, chưa sync lần nào.</td></tr>
+    </tbody>
+    </table>
+    <p>Nói gọn: <em>Synced không có nghĩa là app chạy được.</em> Nó chỉ nói cluster đã làm đúng theo Git, kể cả khi Git viết sai.</p>
+
+    <div class="callout note" data-title="Sẽ gặp khi đọc tài liệu">    <p><strong>Flux</strong> là công cụ GitOps phổ biến thứ hai, cùng ý tưởng nhưng gọn hơn và không kèm giao diện web. Argo CD hay được chọn khi nhiều team cùng dùng và cần một màn hình chung để nhìn. Học một cái thì đọc hiểu cái còn lại khá nhanh.</p></div>
+
+    <h2>Lộ trình Phần 3</h2>
+    <p>Phần này dùng tiếp app <code>shop-api</code> và repo <code>k8s-lab</code> của bài 13. Trước khi vào, nên xong Phần 1 và phần Kustomize của bài 13; các bài khác của Phần 2 chưa học cũng được.</p>
+    <table>
+    <thead><tr><th>Buổi (2 giờ)</th><th>Bài</th><th>Xong buổi này thì…</th></tr></thead>
+    <tbody>
+    <tr><td>8</td><td>16. GitOps là gì · 17. Cài đặt · 18. Application đầu tiên</td><td>Có Argo CD trên máy, app lên cluster từ Git.</td></tr>
+    <tr><td>9</td><td>19. Auto-sync và rollback · 20. Dev và prod</td><td><code>git push</code> là deploy, <code>git revert</code> là rollback, nhiều môi trường không copy file.</td></tr>
+    <tr><td>10</td><td>21. Quy trình thật · 22. Debug</td><td>Nối được CI, repo private, secret; đọc lỗi biết hỏng ở chặng nào.</td></tr>
+    <tr><td>11</td><td>23. Ghép lại · Quiz</td><td>Tự dựng cả hệ thống từ cluster trống, không nhìn hướng dẫn.</td></tr>
+    </tbody>
+    </table>
+
+    <h2>Tự kiểm tra</h2>
+    <div class="qa-list">
+      <details><summary>Vì sao mô hình pull an toàn hơn để CI chạy kubectl?</summary><p>Quyền vào cluster chỉ nằm trong cluster, ở Argo CD. CI chỉ cần quyền ghi vào Git, nên lộ token CI không đồng nghĩa với mất production. Ngoài ra pull so sánh liên tục, nên sửa tay cũng bị phát hiện.</p></details>
+      <details><summary>Refresh và Sync khác nhau thế nào?</summary><p>Refresh đọc lại Git và so sánh, không đụng gì tới cluster. Sync mới áp thay đổi lên cluster.</p></details>
+      <details><summary>App báo Synced nhưng Degraded. Argo CD hỏng hay app hỏng?</summary><p>App hỏng. Argo CD đã làm đúng việc của nó: cluster giống hệt Git. Thứ được mô tả trong Git (image, probe, cấu hình) mới là chỗ có lỗi.</p></details>
+      <details><summary>Vòng lặp của Argo CD và vòng lặp của Deployment khác nhau ở đâu?</summary><p>Argo CD so Git với object (Deployment ghi mấy replicas). Controller của Deployment so object với thực tế (đang có mấy Pod). Hai vòng nối tiếp nhau.</p></details>
+    </div>
+  </section>
+
+
+  <section class="lesson" id="argocd-cai-dat" data-part="3 · Argo CD (GitOps)" data-title="Cài Argo CD và đăng nhập" data-minutes="15" data-practice="30" data-updated="2026-12-23" data-done="false" data-summary="Cài bản ghim phiên bản lên kind, hiểu từng Pod, mở giao diện web, đăng nhập bằng CLI và đổi mật khẩu.">
+    <div class="callout note" data-title="Cần nhớ">    <ul>
+    <li>Cài = tạo namespace <code>argocd</code> + apply một file <code>install.yaml</code>. <strong>Ghim phiên bản</strong>, đừng dùng <code>stable</code> cho cluster thật.</li>
+    <li>Phải có <code>--server-side</code>, nếu không sẽ lỗi vì một CRD quá lớn.</li>
+    <li>User đầu tiên là <code>admin</code>, mật khẩu nằm trong Secret <code>argocd-initial-admin-secret</code>. Đăng nhập xong thì đổi và xóa Secret đó.</li>
+    </ul></div>
+
+    <h2>Chuẩn bị</h2>
+    <p>Cần cluster kind của bài 2. Mỗi bản Argo CD chỉ được kiểm thử với vài bản Kubernetes, nên xem phiên bản cluster trước:</p>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ kubectl get nodes
+NAME                STATUS   ROLES           AGE   VERSION
+lab-control-plane   Ready    control-plane   48s   <span class="hl">v1.37.0</span></pre></div>
+    <table>
+    <thead><tr><th>Argo CD</th><th>Kubernetes đã kiểm thử</th></tr></thead>
+    <tbody>
+    <tr><td>3.6</td><td>1.34 – 1.37</td></tr>
+    <tr><td>3.5</td><td>1.33 – 1.36</td></tr>
+    <tr><td>3.4</td><td>1.32 – 1.35</td></tr>
+    </tbody>
+    </table>
+    <p>Nếu đã làm bài 13, xóa namespace cũ cho sạch: <code>kubectl delete namespace shop-prod --ignore-not-found</code>. Từ giờ namespace đó do Argo CD tạo.</p>
+
+    <h2>Bước 1: Cài</h2>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ kubectl create namespace argocd
+namespace/argocd created
+
+$ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+serviceaccount/argocd-application-controller serverside-applied
+...</pre></div>
+    <ul>
+    <li><code>v3.6.7</code> trong đường dẫn là phiên bản mình ghim. Tài liệu hay viết <code>stable</code>: tiện, nhưng tháng sau chạy lại sẽ ra bản khác.</li>
+    <li>Ba dòng đầu là ba <strong>CRD</strong> (<em>Custom Resource Definition</em>): cách dạy Kubernetes một loại object mới. Nhờ chúng mà từ nay gõ được <code>kubectl get applications</code> như với <code>pods</code>.</li>
+    <li>Phần còn lại là những thứ đã học: ServiceAccount, RBAC, Deployment, Service, ConfigMap, Secret, NetworkPolicy.</li>
+    </ul>
+
+    <h3>Thí nghiệm: bỏ <code>--server-side</code> thì sao?</h3>
+    <p>Đây là lỗi hay gặp nhất khi làm theo hướng dẫn cũ:</p>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ kubectl apply -n argocd -f install.yaml
+<span class="err">The CustomResourceDefinition "applicationsets.argoproj.io" is invalid: metadata.annotations: Too long: may not be more than 262144 bytes</span></pre></div>
+    <p><code>kubectl apply</code> kiểu thường nhét nguyên file YAML vào một annotation để lần sau so sánh. CRD của ApplicationSet lớn hơn giới hạn 256 KB của annotation nên bị từ chối. <code>--server-side</code> để API server tự so sánh, không cần annotation đó. 59 object kia vẫn tạo được, nên nhìn lướt dễ tưởng là cài xong; chạy lại với <code>--server-side</code> là đủ.</p>
+
+    <h2>Bước 2: Chờ Pod sẵn sàng</h2>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ kubectl get pods -n argocd
+NAME                                                READY   STATUS    RESTARTS   AGE
+<span class="hl">argocd-application-controller-0</span>                     1/1     Running   0          90s
+argocd-applicationset-controller-66bb86dc56-7lbkk   1/1     Running   0          90s
+argocd-dex-server-6b9fc4dcb5-b8tk5                  1/1     Running   0          90s
+argocd-notifications-controller-b9879b4f4-z9lgl     1/1     Running   0          90s
+argocd-redis-858d85dc4f-74l9z                       1/1     Running   0          90s
+<span class="hl">argocd-repo-server-bbbd46774-crxhr</span>                  1/1     Running   0          90s
+<span class="hl">argocd-server-5d696b767d-4cfwx</span>                      1/1     Running   0          90s</pre></div>
+    <p>Bảy Pod, ba cái được tô là ba thành phần chính ở bài 16:</p>
+    <table>
+    <thead><tr><th>Pod</th><th>Việc</th><th>Đọc log khi</th></tr></thead>
+    <tbody>
+    <tr><td><code>application-controller</code></td><td>So sánh và sync. Là StatefulSet nên tên có đuôi <code>-0</code></td><td>Sync lỗi, app không tự cập nhật</td></tr>
+    <tr><td><code>repo-server</code></td><td>Kéo Git, chạy Kustomize/Helm</td><td>Không đọc được repo, build YAML lỗi</td></tr>
+    <tr><td><code>server</code></td><td>Giao diện web, API cho CLI</td><td>Không đăng nhập được</td></tr>
+    <tr><td><code>redis</code></td><td>Nhớ tạm, mất cũng không sao</td><td>Hiếm khi</td></tr>
+    <tr><td><code>applicationset-controller</code></td><td>Sinh nhiều Application từ một khuôn (bài 20)</td><td>ApplicationSet không sinh app</td></tr>
+    <tr><td><code>dex-server</code></td><td>Đăng nhập một lần bằng Google, GitHub… (SSO)</td><td>SSO lỗi</td></tr>
+    <tr><td><code>notifications-controller</code></td><td>Báo về Slack, email khi sync xong hoặc hỏng</td><td>Không nhận được thông báo</td></tr>
+    </tbody>
+    </table>
+
+    <h2>Bước 3: Mở giao diện web</h2>
+    <p>Mặc định Argo CD không mở ra ngoài cluster. Trên máy mình thì dùng <code>port-forward</code> như bài 5:</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 178" role="img" aria-label="port-forward nối trình duyệt với argocd-server"><defs><marker id="gx4h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="box" x="14" y="50" width="150" height="72" rx="8"/>
+<text x="89.0" y="82.0" class="b" text-anchor="middle">Trình duyệt, CLI</text>
+<text x="89.0" y="99.0" class="s m" text-anchor="middle">localhost:8080</text>
+<rect class="zone" x="238" y="16" width="466" height="146" rx="10"/>
+<text x="254" y="38" class="s m">Cluster kind-lab · namespace argocd</text>
+<rect class="acc" x="258" y="54" width="176" height="72" rx="8"/>
+<text x="346.0" y="86.0" class="b" text-anchor="middle">Service argocd-server</text>
+<text x="346.0" y="103.0" class="s" text-anchor="middle">cổng 443</text>
+<rect class="ok" x="504" y="54" width="180" height="72" rx="8"/>
+<text x="594.0" y="86.0" class="b" text-anchor="middle">Pod argocd-server</text>
+<text x="594.0" y="103.0" class="s" text-anchor="middle">tự ký chứng chỉ HTTPS</text>
+<path class="ln-a" d="M164,90 H254" marker-end="url(#gx4a)"/>
+<path class="ln-a" d="M434,90 H500" marker-end="url(#gx4a)"/>
+<text x="201" y="80" class="s" text-anchor="middle">port-</text>
+<text x="201" y="108" class="s" text-anchor="middle">forward</text>
+<text x="254" y="150" class="s">Admin, mật khẩu ban đầu: Secret argocd-initial-admin-secret</text>
+      </svg>
+      <figcaption>port-forward mở một đường tạm từ máy mình vào Service argocd-server. Tắt lệnh là mất đường.</figcaption>
+    </figure>
+    <div class="term" data-title="terminal 2"><pre>$ kubectl port-forward -n argocd service/argocd-server 8080:443
+Forwarding from 127.0.0.1:8080 -&gt; 8080</pre></div>
+    <p>Mở <code>https://localhost:8080</code>. Trình duyệt sẽ cảnh báo chứng chỉ không tin cậy: đúng thôi, vì argocd-server tự ký chứng chỉ của nó. Trên máy mình thì cứ bấm tiếp tục. Trên cluster thật phải có chứng chỉ đàng hoàng.</p>
+
+    <h2>Bước 4: Đăng nhập và đổi mật khẩu</h2>
+    <p>Cài CLI rồi lấy mật khẩu ban đầu:</p>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ brew install argocd
+
+$ argocd admin initial-password -n argocd
+&lt;mật khẩu ngẫu nhiên&gt;
+
+ This password must be only used for first time login. We strongly recommend you update the password using `argocd account update-password`.</pre></div>
+    <p>Dùng user <code>admin</code> và mật khẩu đó để vào web. Với CLI:</p>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ argocd login localhost:8080 --username admin --insecure
+Password:
+'admin:login' logged in successfully
+Context 'localhost:8080' updated
+
+$ argocd account update-password
+*** Enter password of currently logged in user (admin):
+*** Enter new password for user admin:
+*** Confirm new password for user admin:
+Password updated
+
+$ kubectl delete secret argocd-initial-admin-secret -n argocd
+secret "argocd-initial-admin-secret" deleted</pre></div>
+    <ul>
+    <li><code>--insecure</code> = chấp nhận chứng chỉ tự ký. Chỉ dùng trên máy mình.</li>
+    <li>Không gõ mật khẩu thẳng vào lệnh, kẻo nó nằm lại trong lịch sử shell. Để CLI tự hỏi.</li>
+    <li>Secret ban đầu chỉ để đăng nhập lần đầu. Đổi xong thì xóa, tài liệu chính thức cũng khuyên vậy.</li>
+    </ul>
+    <p>Kiểm tra:</p>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ argocd version --short
+argocd: v3.6.7+803c55c
+argocd-server: v3.6.7+803c55c</pre></div>
+    <p>Hai dòng nên cùng phiên bản, hoặc ít nhất cùng <code>3.6</code>.</p>
+    <div class="callout tip" data-title="Mình ghi nhớ thế này">    <p>Lệnh <code>argocd</code> có hai kiểu đăng nhập. <code>argocd login &lt;địa chỉ&gt;</code> đi qua argocd-server, dùng tài khoản Argo CD; ở công ty thường là kiểu này, kèm <code>--sso</code>. Còn <code>argocd login --core</code> bỏ qua server, dùng luôn quyền kubectl của mình; tiện khi vọc trên lab, với điều kiện namespace hiện tại là <code>argocd</code>.</p></div>
+
+    <h2>Khi cài cho công ty thì khác gì?</h2>
+    <p>Bản vừa cài đủ để học và cho team nhỏ thử nghiệm. Trên production, đội hạ tầng thường đổi bốn thứ. Không cần tự làm được ngay, chỉ cần biết để đọc hiểu cấu hình của họ:</p>
+    <table>
+    <thead><tr><th>Thứ</th><th>Trên lab</th><th>Production</th></tr></thead>
+    <tbody>
+    <tr><td>Bản cài</td><td><code>install.yaml</code></td><td><code>ha/install.yaml</code> (nhiều bản chạy song song), hoặc Helm chart <code>argo-cd</code></td></tr>
+    <tr><td>Cách vào web</td><td>port-forward</td><td>Ingress + chứng chỉ thật. Nếu Ingress lo HTTPS thì đặt <code>server.insecure: "true"</code> trong ConfigMap <code>argocd-cmd-params-cm</code>, tránh chuyển hướng vòng tròn</td></tr>
+    <tr><td>Đăng nhập</td><td><code>admin</code></td><td>SSO, rồi tắt hẳn user <code>admin</code></td></tr>
+    <tr><td>Cấu hình của Argo CD</td><td>Sửa tay</td><td>Cũng nằm trong Git, và Argo CD tự quản chính nó</td></tr>
+    </tbody>
+    </table>
+
+    <div class="callout warning" data-title="Quyền của Argo CD rất lớn">    <p>Bản cài này cho Argo CD quyền admin trên cả cluster, vì nó phải tạo được mọi thứ. Vậy ai sửa được Git mà Argo CD đang theo dõi thì cũng gần như có quyền admin. Từ nay, <strong>bảo vệ nhánh <code>main</code></strong> của repo cấu hình (bắt buộc PR, có người duyệt) chính là bảo vệ production.</p></div>
+
+    <h2>Gỡ và làm lại</h2>
+    <p>Trên lab, cách sạch nhất là xóa cả cluster: <code>kind delete cluster --name lab</code>. Chỉ muốn gỡ Argo CD thì <strong>xóa hết Application trước</strong>, rồi mới <code>kubectl delete</code> file cài. Làm ngược thứ tự, các Application đang chờ dọn sẽ kẹt lại vì không còn ai xử lý.</p>
+
+    <h2>Tự kiểm tra</h2>
+    <div class="qa-list">
+      <details><summary>Vì sao phải dùng --server-side khi cài?</summary><p>Apply kiểu thường lưu cả file YAML vào annotation, mà CRD của ApplicationSet vượt giới hạn 256 KB của annotation. Server-side apply không cần annotation đó.</p></details>
+      <details><summary>Tắt argocd-server thì app đang chạy có sao không, có tự sync nữa không?</summary><p>App không sao, và vẫn tự sync. Việc so sánh và sync do application-controller làm; argocd-server chỉ là giao diện và API.</p></details>
+      <details><summary>Vì sao ghim v3.6.7 thay vì stable?</summary><p>stable thay đổi theo thời gian: cài lại tháng sau có thể ra bản khác, thậm chí bản không còn hỗ trợ Kubernetes của mình. Ghim phiên bản thì lần nào cài cũng như nhau, muốn nâng cấp thì chủ động đổi số.</p></details>
+      <details><summary>Không build được YAML từ Kustomize thì đọc log Pod nào?</summary><p>argocd-repo-server, vì nó là chỗ kéo Git và chạy Kustomize/Helm.</p></details>
+    </div>
+  </section>
+
+
+  <section class="lesson" id="argocd-application" data-part="3 · Argo CD (GitOps)" data-title="Application đầu tiên: từ Git lên cluster" data-minutes="20" data-practice="40" data-updated="2026-12-23" data-done="false" data-summary="Chuẩn bị repo, viết Application từng khối, sync bằng tay, đọc trạng thái và hiểu Argo CD nhận ra object của mình bằng cách nào.">
+    <div class="callout note" data-title="Cần nhớ">    <ul>
+    <li>Một <strong>Application</strong> = “lấy YAML ở <em>source</em> (repo, nhánh, thư mục), đặt vào <em>destination</em> (cluster, namespace)”.</li>
+    <li>Trình tự sync tay: <strong>refresh</strong> (đọc Git) → <strong>diff</strong> (xem khác gì) → <strong>sync</strong> (áp).</li>
+    <li>Đổi app = sửa file trong Git. Không <code>kubectl apply</code> app nữa.</li>
+    </ul></div>
+
+    <h2>Application là tờ phiếu nối Git với cluster</h2>
+    <p>Argo CD vừa cài xong chưa biết phải trông coi cái gì. Mình nói cho nó bằng một object loại <code>Application</code>, giống như viết phiếu giao việc cho giám sát: <em>“Bản vẽ ở tủ này, ngăn này. Công trình ở địa chỉ kia.”</em></p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 250" role="img" aria-label="Application nối một thư mục Git với một namespace"><defs><marker id="gx5h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="zone" x="14" y="24" width="206" height="190" rx="10"/>
+<text x="30" y="48" class="b">Git: repo k8s-lab</text>
+<text x="30" y="74" class="s m">shop-api/</text>
+<text x="44" y="94" class="s m">base/</text>
+<text x="44" y="114" class="s m">overlays/</text>
+<rect class="acc" x="46" y="122" width="160" height="28" rx="6"/>
+<text x="58" y="140" class="m">dev/</text>
+<text x="58" y="170" class="s m">prod/</text>
+<text x="30" y="200" class="s">nhánh main</text>
+<rect class="box" x="262" y="24" width="196" height="190" rx="8"/>
+<text x="360" y="48" class="b" text-anchor="middle">Application</text>
+<text x="360" y="65" class="s m" text-anchor="middle">shop-api-dev</text>
+<rect class="acc" x="276" y="78" width="168" height="58" rx="6"/>
+<text x="288" y="97" class="b m">source</text>
+<text x="288" y="113" class="s m">repoURL, path,</text>
+<text x="288" y="128" class="s m">targetRevision</text>
+<rect class="ok" x="276" y="146" width="168" height="56" rx="6"/>
+<text x="288" y="166" class="b m">destination</text>
+<text x="288" y="184" class="s m">server, namespace</text>
+<rect class="zone" x="500" y="24" width="206" height="190" rx="10"/>
+<text x="516" y="48" class="b">Cluster</text>
+<rect class="ok" x="516" y="122" width="174" height="76" rx="8"/>
+<text x="603" y="146" class="b" text-anchor="middle">namespace shop-dev</text>
+<text x="603" y="164" class="s" text-anchor="middle">Deployment, Service,</text>
+<text x="603" y="180" class="s" text-anchor="middle">ConfigMap</text>
+<path class="ln-a" d="M272,107 L210,134" marker-end="url(#gx5a)"/>
+<path class="ln-a" d="M444,174 H512" marker-end="url(#gx5a)"/>
+<text x="360" y="238" class="s" text-anchor="middle">Bản thân Application là một object trong namespace argocd</text>
+      </svg>
+      <figcaption>Application là tờ phiếu nối hai đầu: source nói lấy YAML ở đâu, destination nói đặt vào đâu.</figcaption>
+    </figure>
+
+    <h2>Bước 1: Chuẩn bị repo Git</h2>
+    <p>Tạo repo <strong>public</strong> tên <code>k8s-lab</code> trên GitHub (repo private để dành bài 21), rồi clone về. Cấu trúc giống bài 13, thêm overlay <code>dev</code>:</p>
+<pre data-file="k8s-lab"><code class="language-text">k8s-lab/
+├── shop-api/
+│   ├── base/
+│   │   ├── kustomization.yaml
+│   │   └── shop-api.yaml
+│   └── overlays/
+│       ├── dev/kustomization.yaml
+│       └── prod/kustomization.yaml
+└── argocd/                  ← Application để ở đây</code></pre>
+    <p><code>shop-api.yaml</code> là Deployment và Service của bài 9, bỏ <code>secretRef</code> cho gọn. Chưa làm bài 13 thì chép nguyên khối này:</p>
+<pre data-file="shop-api/base/shop-api.yaml"><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shop-api
+  template:
+    metadata:
+      labels:
+        app: shop-api
+    spec:
+      containers:
+        - name: shop-api
+          image: ghcr.io/stefanprodan/podinfo:6.7.1
+          ports:
+            - containerPort: 9898
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 9898
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          envFrom:
+            - configMapRef:
+                name: shop-api-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-api
+spec:
+  selector:
+    app: shop-api
+  ports:
+    - port: 80
+      targetPort: 9898</code></pre>
+<pre data-file="shop-api/base/kustomization.yaml"><code class="language-yaml">apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - shop-api.yaml
+configMapGenerator:
+  - name: shop-api-config
+    literals:
+      - PODINFO_UI_MESSAGE=Shop API</code></pre>
+    <p>Overlay <code>dev</code> cùng khuôn với <code>prod</code> của bài 13, chỉ khác namespace, số Pod, tag và lời chào:</p>
+<pre data-file="shop-api/overlays/dev/kustomization.yaml"><code class="language-yaml">apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shop-dev
+resources:
+  - ../../base
+replicas:
+  - name: shop-api
+    count: 1
+images:
+  - name: ghcr.io/stefanprodan/podinfo
+    newTag: 6.7.1
+configMapGenerator:
+  - name: shop-api-config
+    behavior: merge
+    literals:
+      - PODINFO_UI_MESSAGE=Shop API - dev</code></pre>
+    <p>Overlay <code>prod</code> giữ nguyên như <a href="#trien-khai">bài 13</a> (<code>shop-prod</code>, 3 Pod, tag <code>6.7.0</code>); chưa có thì copy file dev rồi đổi ba chỗ đó. Thử build trước khi push, để lỗi lộ ra trên máy mình chứ không phải trong Argo CD:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl kustomize shop-api/overlays/dev | grep -E 'namespace:|replicas:|image:'
+  namespace: shop-dev
+  namespace: shop-dev
+  namespace: shop-dev
+  replicas: 1
+        image: ghcr.io/stefanprodan/podinfo:6.7.1
+
+$ git add . &amp;&amp; git commit -m "shop-api: base, overlay dev và prod" &amp;&amp; git push</pre></div>
+
+    <h2>Bước 2: Viết Application, từng khối</h2>
+    <h3>Khung</h3>
+<pre data-file="argocd/shop-api-dev.yaml" data-add="1-7"><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shop-api-dev
+  namespace: argocd
+spec:
+  project: default</code></pre>
+    <ul>
+    <li><code>namespace: argocd</code> là nơi đặt <em>tờ phiếu</em>, không phải nơi đặt app. Argo CD chỉ đọc phiếu trong namespace của nó.</li>
+    <li><code>project: default</code> là project có sẵn, cho phép mọi thứ. Bài 23 nói thêm khi nào cần project riêng.</li>
+    </ul>
+    <h3>Lấy YAML ở đâu</h3>
+<pre data-file="argocd/shop-api-dev.yaml" data-add="8-11"><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shop-api-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/&lt;tai-khoan&gt;/k8s-lab.git
+    targetRevision: main
+    path: shop-api/overlays/dev</code></pre>
+    <ul>
+    <li><code>targetRevision</code>: nhánh, tag hoặc commit SHA cần theo dõi.</li>
+    <li><code>path</code>: thư mục trong repo. Argo CD thấy có <code>kustomization.yaml</code> thì tự chạy Kustomize, thấy <code>Chart.yaml</code> thì chạy Helm, còn lại thì đọc các file YAML như bình thường. Không phải khai loại nào.</li>
+    </ul>
+    <h3>Đặt vào đâu</h3>
+<pre data-file="argocd/shop-api-dev.yaml" data-add="12-14"><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shop-api-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/&lt;tai-khoan&gt;/k8s-lab.git
+    targetRevision: main
+    path: shop-api/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shop-dev</code></pre>
+    <p><code>https://kubernetes.default.svc</code> là địa chỉ của chính cluster mà Argo CD đang chạy trong đó, nhìn từ bên trong. Một Argo CD có thể quản nhiều cluster; lúc đó mỗi cluster một địa chỉ.</p>
+
+    <h2>Bước 3: Giao phiếu và đọc trạng thái</h2>
+    <p>Tờ phiếu này là thứ duy nhất mình còn <code>kubectl apply</code> bằng tay (bài 23 bỏ nốt):</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl apply -f argocd/shop-api-dev.yaml
+application.argoproj.io/shop-api-dev created
+
+$ kubectl get applications -n argocd
+NAME           SYNC STATUS   HEALTH STATUS
+shop-api-dev   <span class="hl">OutOfSync</span>     <span class="hl">Missing</span>
+
+$ argocd app get shop-api-dev
+Name:               argocd/shop-api-dev
+Project:            default
+Server:             https://kubernetes.default.svc
+Namespace:          shop-dev
+URL:                https://localhost:8080/applications/shop-api-dev
+Source:
+- Repo:             https://github.com/&lt;tai-khoan&gt;/k8s-lab.git
+  Target:           main
+  Path:             shop-api/overlays/dev
+SyncWindow:         Sync Allowed
+Sync Policy:        <span class="hl">Manual</span>
+Sync Status:        OutOfSync from main (1f98a38)
+Health Status:      Missing
+
+GROUP  KIND        NAMESPACE  NAME                        STATUS     HEALTH   HOOK  MESSAGE
+       ConfigMap   shop-dev   shop-api-config-gm8bttc68g  OutOfSync  Missing
+       Service     shop-dev   shop-api                    OutOfSync  Missing
+apps   Deployment  shop-dev   shop-api                    OutOfSync  Missing</pre></div>
+    <p>Đọc output:</p>
+    <ul>
+    <li><code>Sync Policy: Manual</code> — mình chưa cho phép tự sync, nên Argo CD chỉ báo, không làm.</li>
+    <li><code>OutOfSync from main (1f98a38)</code> — đã đọc được Git, ở commit <code>1f98a38</code>. Cluster chưa giống commit này.</li>
+    <li>Bảng cuối là danh sách object. <code>Missing</code> = Git có mà cluster chưa có.</li>
+    </ul>
+
+    <h2>Bước 4: Sync, và cái bẫy đầu tiên</h2>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app sync shop-api-dev
+...
+Phase:              <span class="err">Failed</span>
+Message:            one or more objects failed to apply, reason: <span class="err">namespaces "shop-dev" not found</span></pre></div>
+    <p>Argo CD làm đúng như <code>kubectl apply</code>: đặt object vào namespace chưa có thì bị từ chối. Cho phép nó tự tạo namespace:</p>
+<pre data-file="argocd/shop-api-dev.yaml" data-add="15-17"><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shop-api-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/&lt;tai-khoan&gt;/k8s-lab.git
+    targetRevision: main
+    path: shop-api/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shop-dev
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true</code></pre>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl apply -f argocd/shop-api-dev.yaml
+application.argoproj.io/shop-api-dev configured
+
+$ argocd app sync shop-api-dev
+...
+Sync Status:        Synced to main (1f98a38)
+Health Status:      <span class="hl">Progressing</span>
+Phase:              <span class="ok">Succeeded</span>
+
+$ argocd app wait shop-api-dev --health
+...
+Health Status:      <span class="ok">Healthy</span>
+
+$ kubectl get deploy,pods -n shop-dev
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/shop-api   1/1     1            1           12s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/shop-api-5f8bd5b8c6-bdtj4   1/1     Running   0          12s</pre></div>
+    <p>Để ý thứ tự: <code>Succeeded</code> (áp xong) tới trước, <code>Healthy</code> (Pod sẵn sàng) tới sau. Đó là hai trạng thái ở bài 16, nhìn thấy tận mắt.</p>
+
+    <h2>Bước 5: Nhìn trên giao diện web</h2>
+    <p>Bấm vào ô <code>shop-api-dev</code> trên trang chủ:</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 330" role="img" aria-label="Phác họa trang chi tiết của một Application trong Argo CD"><defs><marker id="gx6h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="zone" x="6" y="6" width="708" height="318" rx="10"/>
+<rect class="box" x="20" y="20" width="70" height="26" rx="13"/>
+<text x="55.0" y="37" class="s" text-anchor="middle">DETAILS</text>
+<rect class="acc" x="98" y="20" width="50" height="26" rx="13"/>
+<text x="123.0" y="37" class="s" text-anchor="middle">DIFF</text>
+<rect class="acc" x="156" y="20" width="54" height="26" rx="13"/>
+<text x="183.0" y="37" class="s" text-anchor="middle">SYNC</text>
+<rect class="box" x="218" y="20" width="98" height="26" rx="13"/>
+<text x="267.0" y="37" class="s" text-anchor="middle">SYNC STATUS</text>
+<rect class="box" x="324" y="20" width="164" height="26" rx="13"/>
+<text x="406.0" y="37" class="s" text-anchor="middle">HISTORY AND ROLLBACK</text>
+<rect class="box" x="496" y="20" width="66" height="26" rx="13"/>
+<text x="529.0" y="37" class="s" text-anchor="middle">DELETE</text>
+<rect class="acc" x="570" y="20" width="74" height="26" rx="13"/>
+<text x="607.0" y="37" class="s" text-anchor="middle">REFRESH</text>
+<rect class="ok" x="20" y="58" width="212" height="62" rx="8"/>
+<text x="34" y="78" class="s">APP HEALTH</text>
+<text x="34" y="100" class="b">Healthy</text>
+<rect class="ok" x="244" y="58" width="224" height="62" rx="8"/>
+<text x="258" y="78" class="s">SYNC STATUS</text>
+<text x="258" y="100" class="b">Synced to main (1f98a38)</text>
+<rect class="ok" x="480" y="58" width="220" height="62" rx="8"/>
+<text x="494" y="78" class="s">LAST SYNC</text>
+<text x="494" y="100" class="b">Sync OK to 1f98a38</text>
+<rect class="acc" x="20" y="208" width="122" height="48" rx="8"/>
+<text x="81.0" y="228.0" class="b" text-anchor="middle">shop-api-dev</text>
+<text x="81.0" y="245.0" class="s" text-anchor="middle">Application</text>
+<rect class="box" x="186" y="138" width="176" height="44" rx="8"/>
+<text x="274.0" y="156.0" class="b" text-anchor="middle">shop-api-config-…</text>
+<text x="274.0" y="173.0" class="s" text-anchor="middle">ConfigMap</text>
+<rect class="box" x="186" y="206" width="176" height="44" rx="8"/>
+<text x="274.0" y="224.0" class="b" text-anchor="middle">shop-api</text>
+<text x="274.0" y="241.0" class="s" text-anchor="middle">Service</text>
+<rect class="box" x="186" y="272" width="176" height="44" rx="8"/>
+<text x="274.0" y="290.0" class="b" text-anchor="middle">shop-api</text>
+<text x="274.0" y="307.0" class="s" text-anchor="middle">Deployment</text>
+<rect class="box" x="400" y="272" width="140" height="44" rx="8"/>
+<text x="470.0" y="290.0" class="b" text-anchor="middle">shop-api-5f8b…</text>
+<text x="470.0" y="307.0" class="s" text-anchor="middle">ReplicaSet</text>
+<rect class="ok" x="572" y="272" width="128" height="44" rx="8"/>
+<text x="636.0" y="290.0" class="b" text-anchor="middle">…-bdtj4</text>
+<text x="636.0" y="307.0" class="s" text-anchor="middle">Pod</text>
+<path class="ln" d="M142,232 H164 V160 H182" marker-end="url(#gx6h)"/>
+<path class="ln" d="M142,232 H182" marker-end="url(#gx6h)"/>
+<path class="ln" d="M142,232 H164 V294 H182" marker-end="url(#gx6h)"/>
+<path class="ln" d="M362,294 H396" marker-end="url(#gx6h)"/>
+<path class="ln" d="M540,294 H568" marker-end="url(#gx6h)"/>
+<text x="400" y="166" class="s">Argo CD áp 3 object này từ Git.</text>
+<text x="400" y="184" class="s">ReplicaSet và Pod do Kubernetes sinh ra.</text>
+<text x="400" y="222" class="s">Bấm vào một ô để xem SUMMARY,</text>
+<text x="400" y="240" class="s">EVENTS, LOGS và DIFF của nó.</text>
+      </svg>
+      <figcaption>Vẽ lại trang chi tiết app (Argo CD 3.6). Hàng nút trên cùng là chỗ thao tác, ba ô giữa là chỗ đọc trạng thái, cây bên dưới là các object.</figcaption>
+    </figure>
+    <table>
+    <thead><tr><th>Nút</th><th>Làm gì</th><th>Lệnh tương đương</th></tr></thead>
+    <tbody>
+    <tr><td>REFRESH</td><td>Đọc lại Git ngay, so sánh</td><td><code>argocd app get shop-api-dev --refresh</code></td></tr>
+    <tr><td>DIFF</td><td>Xem Git khác cluster chỗ nào</td><td><code>argocd app diff shop-api-dev</code></td></tr>
+    <tr><td>SYNC → SYNCHRONIZE</td><td>Áp lên cluster</td><td><code>argocd app sync shop-api-dev</code></td></tr>
+    <tr><td>HISTORY AND ROLLBACK</td><td>Các lần sync trước</td><td><code>argocd app history shop-api-dev</code></td></tr>
+    <tr><td>DELETE</td><td>Xóa Application, mặc định xóa luôn object của app</td><td><code>argocd app delete shop-api-dev</code></td></tr>
+    </tbody>
+    </table>
+    <p>Mới học thì nên dùng web để <em>nhìn</em>, dùng CLI để <em>làm</em>. Đừng tạo Application bằng nút NEW APP: phiếu tạo kiểu đó không nằm trong Git.</p>
+
+    <h2>Thí nghiệm: đổi cấu hình qua Git</h2>
+    <p>Sửa lời chào trong overlay dev thành <code>Shop API - dev v2</code>, rồi push:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ git commit -am "dev: đổi lời chào" &amp;&amp; git push
+
+$ kubectl get applications -n argocd
+NAME           SYNC STATUS   HEALTH STATUS
+shop-api-dev   <span class="hl">Synced</span>        Healthy</pre></div>
+    <p>Vẫn <code>Synced</code>? Vì Argo CD chưa đọc lại Git. Mặc định nó hỏi Git khoảng <strong>2–3 phút một lần</strong>. Không muốn chờ thì refresh:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app get shop-api-dev --refresh
+...
+Sync Status:        <span class="hl">OutOfSync</span> from main (6798ac1)
+
+GROUP  KIND        NAMESPACE  NAME                        STATUS     HEALTH
+       ConfigMap   shop-dev   shop-api-config-gm8bttc68g  OutOfSync
+       Service     shop-dev   shop-api                    Synced     Healthy
+apps   Deployment  shop-dev   shop-api                    OutOfSync  Healthy
+       ConfigMap   shop-dev   shop-api-config-m5btdc27kd  OutOfSync  Missing</pre></div>
+    <p>Sửa một dòng mà ba object thay đổi. Lý do là đuôi hash của <code>configMapGenerator</code> (bài 13): nội dung đổi thì sinh ConfigMap tên mới, Deployment trỏ sang tên mới, còn ConfigMap cũ thành đồ thừa. Sync xem sao:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app sync shop-api-dev
+...
+GROUP  KIND        NAMESPACE  NAME                        STATUS     HEALTH       MESSAGE
+       ConfigMap   shop-dev   shop-api-config-gm8bttc68g  <span class="hl">OutOfSync</span>               <span class="hl">ignored (requires pruning)</span>
+       ConfigMap   shop-dev   shop-api-config-m5btdc27kd  Synced                  configmap/shop-api-config-m5btdc27kd created
+       Service     shop-dev   shop-api                    Synced     Healthy      service/shop-api unchanged
+apps   Deployment  shop-dev   shop-api                    Synced     Progressing  deployment.apps/shop-api configured
+
+$ argocd app sync shop-api-dev --prune
+...
+       ConfigMap   shop-dev   shop-api-config-gm8bttc68g  Succeeded  Pruned       pruned
+Sync Status:        <span class="ok">Synced</span> to main (6798ac1)</pre></div>
+    <p>App đã chạy bản mới, nhưng Argo CD <strong>không tự xóa</strong> đồ thừa nếu mình không cho phép. Đó là cái phanh an toàn: xóa nhầm khó sửa hơn tạo nhầm. <code>--prune</code> là lời cho phép.</p>
+
+    <h2>Argo CD nhận ra object của nó bằng cách nào?</h2>
+    <p>Trong <code>shop-dev</code> còn có <code>kube-root-ca.crt</code>, ConfigMap do Kubernetes tạo. Vì sao Argo CD không đòi xóa nó? Vì nó chỉ quản những gì nó đã đánh dấu:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl get deploy shop-api -n shop-dev -o yaml | grep tracking-id
+    argocd.argoproj.io/tracking-id: <span class="hl">shop-api-dev</span>:apps/Deployment:shop-dev/shop-api</pre></div>
+    <p>Annotation này như tem “tài sản của <code>shop-api-dev</code>”. Object không có tem thì Argo CD bỏ qua. Nhờ vậy Secret tạo bằng tay ở bài 21 sẽ không bị xóa.</p>
+
+    <div class="callout warning" data-title="Mình đã bị dính chỗ này">    <p>Mình copy Application, đổi tên và đổi <code>destination.namespace</code>, tưởng sẽ có thêm một bản app ở namespace mới. Ai ngờ cả hai cùng giành nhau object trong <code>shop-dev</code>, kèm cảnh báo <code>SharedResourceWarning: Deployment/shop-api is part of applications…</code>. Lý do: <strong>dòng <code>namespace:</code> trong <code>kustomization.yaml</code> thắng <code>destination.namespace</code></strong>. Trường ở Application chỉ dùng cho object chưa ghi namespace. Muốn thêm môi trường thì thêm overlay (bài 20), và mỗi object chỉ thuộc về một Application.</p></div>
+
+    <h2>Tự kiểm tra</h2>
+    <div class="qa-list">
+      <details><summary>metadata.namespace và destination.namespace trong Application khác nhau thế nào?</summary><p>metadata.namespace là nơi đặt tờ phiếu Application, luôn là argocd. destination.namespace là nơi đặt app.</p></details>
+      <details><summary>Vừa git push mà Application vẫn báo Synced. Có lỗi không?</summary><p>Không. Argo CD hỏi Git 2–3 phút một lần, nên nó chưa biết có commit mới. Bấm REFRESH hoặc chờ.</p></details>
+      <details><summary>Sync xong mà app vẫn OutOfSync, kèm chữ requires pruning. Nghĩa là gì?</summary><p>Trên cluster còn object mà Git đã bỏ. Argo CD không tự xóa khi chưa được phép. Sync với --prune, hoặc bật prune tự động ở bài 19.</p></details>
+      <details><summary>Tạo tay một ConfigMap trong namespace shop-dev, Argo CD có xóa nó không?</summary><p>Không. Nó không có tem tracking-id của Application nào nên Argo CD không coi là của mình.</p></details>
+    </div>
+  </section>
+
+
+  <section class="lesson" id="argocd-auto-sync" data-part="3 · Argo CD (GitOps)" data-title="Auto-sync, prune, self-heal và rollback" data-minutes="18" data-practice="40" data-updated="2026-12-23" data-done="false" data-summary="Để git push thành deploy, tự sửa khi có người đụng tay vào cluster, và rollback đúng cách khi lỡ đưa bản lỗi lên.">
+    <div class="callout note" data-title="Cần nhớ">    <ul>
+    <li>Ba công tắc, mặc định đều tắt: <code>automated</code> (tự áp commit mới), <code>prune</code> (tự xóa đồ thừa), <code>selfHeal</code> (tự sửa khi có người đụng tay).</li>
+    <li>Rollback = <strong><code>git revert</code></strong>. Bật auto-sync rồi thì nút rollback của Argo CD không dùng được.</li>
+    <li>Bản lỗi <strong>không</strong> làm sập app: Pod cũ vẫn chạy tới khi Pod mới sẵn sàng. Nhưng phải chờ 10 phút Argo CD mới báo <code>Degraded</code>.</li>
+    </ul></div>
+
+    <h2>Ba công tắc cho ba chuyện khác nhau</h2>
+    <p>Ở bài 18 mình bấm sync bằng tay. Để Argo CD tự làm, thêm <code>syncPolicy.automated</code>. Nghe như một công tắc nhưng thật ra là ba, mỗi cái lo một kiểu “khác Git”:</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 262" role="img" aria-label="Ba công tắc của auto-sync và sự kiện mà mỗi công tắc xử lý"><defs><marker id="gx7h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<text x="120" y="20" class="s" text-anchor="middle">Chuyện xảy ra</text>
+<text x="360" y="20" class="s" text-anchor="middle">Công tắc</text>
+<text x="600" y="20" class="s" text-anchor="middle">Argo CD làm</text>
+<rect class="box" x="14" y="32" width="212" height="58" rx="8"/>
+<text x="120.0" y="57.0" class="b" text-anchor="middle">Git có commit mới</text>
+<text x="120.0" y="74.0" class="s" text-anchor="middle">đổi image, đổi cấu hình</text>
+<rect class="acc" x="280" y="32" width="160" height="58" rx="8"/>
+<text x="360.0" y="65.5" class="b m" text-anchor="middle">automated: {}</text>
+<rect class="ok" x="494" y="32" width="212" height="58" rx="8"/>
+<text x="600.0" y="65.5" class="b" text-anchor="middle">apply bản mới</text>
+<path class="ln" d="M226,61 H276" marker-end="url(#gx7h)"/>
+<path class="ln-a" d="M440,61 H490" marker-end="url(#gx7a)"/>
+<rect class="box" x="14" y="108" width="212" height="58" rx="8"/>
+<text x="120.0" y="133.0" class="b" text-anchor="middle">Git bỏ bớt object</text>
+<text x="120.0" y="150.0" class="s" text-anchor="middle">xóa file, ConfigMap đổi tên</text>
+<rect class="acc" x="280" y="108" width="160" height="58" rx="8"/>
+<text x="360.0" y="141.5" class="b m" text-anchor="middle">prune: true</text>
+<rect class="ok" x="494" y="108" width="212" height="58" rx="8"/>
+<text x="600.0" y="141.5" class="b" text-anchor="middle">xóa object thừa trên cluster</text>
+<path class="ln" d="M226,137 H276" marker-end="url(#gx7h)"/>
+<path class="ln-a" d="M440,137 H490" marker-end="url(#gx7a)"/>
+<rect class="box" x="14" y="184" width="212" height="58" rx="8"/>
+<text x="120.0" y="209.0" class="b" text-anchor="middle">Có người sửa tay cluster</text>
+<text x="120.0" y="226.0" class="s" text-anchor="middle">kubectl scale, edit, delete</text>
+<rect class="acc" x="280" y="184" width="160" height="58" rx="8"/>
+<text x="360.0" y="217.5" class="b m" text-anchor="middle">selfHeal: true</text>
+<rect class="ok" x="494" y="184" width="212" height="58" rx="8"/>
+<text x="600.0" y="217.5" class="b" text-anchor="middle">đưa về đúng như Git</text>
+<path class="ln" d="M226,213 H276" marker-end="url(#gx7h)"/>
+<path class="ln-a" d="M440,213 H490" marker-end="url(#gx7a)"/>
+      </svg>
+      <figcaption>Mỗi công tắc lo đúng một loại chênh lệch. Cả ba đều tắt khi mình không khai syncPolicy.automated.</figcaption>
+    </figure>
+
+    <h2>Bật từng công tắc, xem khác gì</h2>
+    <h3>Chỉ bật automated</h3>
+<pre data-file="argocd/shop-api-dev.yaml (từ syncPolicy)" data-add="2"><code class="language-yaml">  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true</code></pre>
+    <p>Apply, rồi đóng vai người sửa tay:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl apply -f argocd/shop-api-dev.yaml
+application.argoproj.io/shop-api-dev configured
+
+$ kubectl scale deploy/shop-api -n shop-dev --replicas=3
+deployment.apps/shop-api scaled
+
+# chờ vài giây
+$ kubectl get applications -n argocd
+NAME           SYNC STATUS   HEALTH STATUS
+shop-api-dev   <span class="hl">OutOfSync</span>     Healthy
+
+$ argocd app diff shop-api-dev
+===== apps/Deployment shop-dev/shop-api ======
+&lt;   replicas: 3
+---
+&gt;   replicas: 1</pre></div>
+    <p>Argo CD <em>thấy</em> (dòng <code>&lt;</code> là cluster, dòng <code>&gt;</code> là Git) nhưng <em>không sửa</em>. <code>automated</code> chỉ phản ứng với commit mới. Đây vẫn là drift, chỉ khác là giờ có người báo.</p>
+
+    <h3>Thêm prune và selfHeal</h3>
+<pre data-file="argocd/shop-api-dev.yaml (từ syncPolicy)" data-add="3-4"><code class="language-yaml">  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true</code></pre>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl apply -f argocd/shop-api-dev.yaml
+application.argoproj.io/shop-api-dev configured
+
+$ kubectl scale deploy/shop-api -n shop-dev --replicas=5
+deployment.apps/shop-api scaled
+
+$ kubectl get deploy -n shop-dev
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+shop-api   1/1     <span class="ok">1</span>            1           59s
+
+# mạnh tay hơn: xóa luôn Deployment
+$ kubectl delete deploy shop-api -n shop-dev
+deployment.apps "shop-api" deleted
+
+$ kubectl get deploy -n shop-dev
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+shop-api   1/1     1            1           <span class="hl">4s</span></pre></div>
+    <p>Trên máy mình, lần scale đầu bị đưa về sau chưa tới một giây; xóa Deployment ngay sau đó thì khoảng 6 giây có lại. Argo CD cố ý chờ lâu hơn khi phải sửa đi sửa lại một chỗ.</p>
+    <p>So với bài 4: Kubernetes dựng lại <em>Pod</em> bị xóa vì có Deployment. Giờ Argo CD dựng lại cả <em>Deployment</em> bị xóa vì có Git.</p>
+
+    <h2>Nên bật tới đâu?</h2>
+    <table>
+    <thead><tr><th>Nơi</th><th>Gợi ý</th><th>Vì sao</th></tr></thead>
+    <tbody>
+    <tr><td>dev, staging</td><td>Bật cả ba</td><td>Muốn nhanh, lỡ hỏng cũng không sao</td></tr>
+    <tr><td>prod, team đã quen</td><td>Bật cả ba, chặn ở PR</td><td>Người duyệt PR chính là người bấm deploy</td></tr>
+    <tr><td>prod, mới dùng GitOps</td><td>Sync tay vài tuần đầu</td><td>Tập đọc diff trước khi áp, quen rồi hãy bật</td></tr>
+    <tr><td>Database, thứ giữ dữ liệu</td><td>Tắt prune cho riêng nó</td><td>Lỡ xóa một file YAML không được phép kéo theo mất ổ đĩa</td></tr>
+    </tbody>
+    </table>
+    <p>Tắt prune cho riêng một object bằng annotation ngay trên object đó:</p>
+<pre data-file="pvc.yaml"><code class="language-yaml">metadata:
+  name: shop-db-data
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false</code></pre>
+    <p>Argo CD còn một phanh có sẵn: nếu thư mục trong Git đột nhiên không còn sinh ra object nào, auto-sync <strong>không</strong> xóa sạch app, trừ khi mình khai <code>allowEmpty: true</code>. Đừng khai.</p>
+
+    <h2>Đưa bản lỗi lên, rồi rollback</h2>
+    <p>Thí nghiệm đáng giá nhất bài này. Tạo Application cho prod: copy file dev thành <code>argocd/shop-api-prod.yaml</code>, đổi ba chỗ <code>dev</code> thành <code>prod</code> (tên, <code>path</code>, <code>namespace</code>), rồi apply. Khi app <code>Healthy</code>, sửa overlay prod sang một tag <strong>không tồn tại</strong> và push:</p>
+<pre data-file="shop-api/overlays/prod/kustomization.yaml" data-add="3"><code class="language-yaml">images:
+  - name: ghcr.io/stefanprodan/podinfo
+    newTag: 6.7.99</code></pre>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ git commit -am "prod: lên 6.7.99" &amp;&amp; git push
+
+# khoảng 2 phút sau
+$ kubectl get applications -n argocd
+NAME            SYNC STATUS   HEALTH STATUS
+shop-api-dev    Synced        Healthy
+shop-api-prod   <span class="hl">Synced</span>        <span class="hl">Progressing</span>
+
+$ kubectl get pods -n shop-prod
+NAME                        READY   STATUS             RESTARTS   AGE
+shop-api-6bd65bf844-hxx96   1/1     Running            0          2m33s
+shop-api-6bd65bf844-t7s22   1/1     Running            0          2m33s
+shop-api-6bd65bf844-xbl8h   1/1     Running            0          2m33s
+shop-api-c4dd8bdcb-x4q97    0/1     <span class="err">ImagePullBackOff</span>   0          21s</pre></div>
+    <p>Ba điều cần đọc ra từ đây:</p>
+    <ol>
+    <li><strong>Synced nhưng app không ổn.</strong> Cluster đã làm đúng theo Git; Git viết sai.</li>
+    <li><strong>Người dùng không bị ảnh hưởng.</strong> 3 Pod cũ vẫn <code>Running</code>. Đây là rolling update của bài 4, Argo CD không thay đổi gì cơ chế này.</li>
+    <li><strong>Chưa có báo động.</strong> Trạng thái là <code>Progressing</code>, như thể đang bình thường.</li>
+    </ol>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 236" role="img" aria-label="Dòng thời gian khi đưa một image lỗi lên bằng GitOps"><defs><marker id="gx8h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<path class="ln" d="M30,92 H690"/>
+<rect class="box" x="55" y="87" width="10" height="10" rx="5"/>
+<text x="60" y="64" class="b" text-anchor="middle">0 phút</text>
+<text x="60" y="80" class="s" text-anchor="middle">push tag sai</text>
+<rect class="acc" x="195" y="87" width="10" height="10" rx="5"/>
+<text x="200" y="64" class="b" text-anchor="middle">2 phút 11 giây</text>
+<text x="200" y="80" class="s" text-anchor="middle">Argo CD thấy commit</text>
+<rect class="warn" x="415" y="87" width="10" height="10" rx="5"/>
+<text x="420" y="64" class="b" text-anchor="middle">+10 phút</text>
+<text x="420" y="80" class="s" text-anchor="middle">quá hạn rollout</text>
+<rect class="ok" x="605" y="87" width="10" height="10" rx="5"/>
+<text x="610" y="64" class="b" text-anchor="middle">sau git revert</text>
+<text x="610" y="80" class="s" text-anchor="middle">bản cũ trở lại</text>
+<rect class="acc" x="130" y="120" width="250" height="48" rx="8"/>
+<text x="255.0" y="140.0" class="b" text-anchor="middle">Synced · Progressing</text>
+<text x="255.0" y="157.0" class="s" text-anchor="middle">đã giống Git, đang chờ Pod mới</text>
+<rect class="warn" x="392" y="120" width="140" height="48" rx="8"/>
+<text x="462.0" y="140.0" class="b" text-anchor="middle">Synced · Degraded</text>
+<text x="462.0" y="157.0" class="s" text-anchor="middle">báo hỏng</text>
+<rect class="ok" x="544" y="120" width="162" height="48" rx="8"/>
+<text x="625.0" y="148.5" class="b" text-anchor="middle">Synced · Healthy</text>
+<rect class="ok" x="30" y="188" width="676" height="34" rx="6"/>
+<text x="368" y="210" class="s" text-anchor="middle">3 Pod bản cũ vẫn Running và nhận traffic</text>
+      </svg>
+      <figcaption>Số đo trên cluster thử của mình. Người dùng không thấy gì suốt quá trình, vì 3 Pod cũ vẫn phục vụ.</figcaption>
+    </figure>
+    <p>Vì sao phải đợi 10 phút? Deployment có một hạn chót tên <code>progressDeadlineSeconds</code>, mặc định 600 giây. Quá hạn mà Pod mới chưa sẵn sàng, Kubernetes mới tuyên bố rollout thất bại, và Argo CD đổi sang <code>Degraded</code>. Muốn biết sớm thì đặt số này nhỏ lại (ví dụ 120) trong Deployment, hoặc tập thói quen nhìn app vài phút sau khi merge.</p>
+
+    <h3>Rollback: ba cách, chỉ một cách đúng</h3>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app rollback shop-api-prod 0
+<span class="err">rpc error: code = FailedPrecondition desc = rollback cannot be initiated when auto-sync is enabled</span></pre></div>
+    <p>Hợp lý thôi: nếu rollback trên cluster mà Git vẫn ghi bản lỗi, auto-sync sẽ đưa bản lỗi trở lại. Phải sửa ở gốc:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ git revert --no-edit HEAD &amp;&amp; git push
+[main 6357a48] Revert "prod: lên 6.7.99"
+
+$ argocd app get shop-api-prod --refresh | grep Status
+Sync Status:        OutOfSync from main (6357a48)
+Health Status:      Progressing
+
+# vài giây sau
+$ kubectl get applications -n argocd shop-api-prod
+NAME            SYNC STATUS   HEALTH STATUS
+shop-api-prod   Synced        <span class="ok">Healthy</span></pre></div>
+    <table>
+    <thead><tr><th>Cách</th><th>Khi nào</th><th>Lưu ý</th></tr></thead>
+    <tbody>
+    <tr><td><strong><code>git revert</code></strong> + refresh</td><td>Mặc định, gần như mọi lúc</td><td>Có lịch sử, có lý do. Refresh để khỏi chờ</td></tr>
+    <tr><td><code>argocd app rollback</code></td><td>Git đang không dùng được</td><td>Phải tắt auto-sync trước, xong nhớ sửa Git và bật lại</td></tr>
+    <tr><td><code>kubectl rollout undo</code></td><td>Không dùng</td><td>selfHeal đưa bản lỗi trở lại ngay</td></tr>
+    </tbody>
+    </table>
+
+    <h2>Cái bẫy HPA: hai người cùng vặn một núm</h2>
+    <p>Bài 12 dùng HPA để tự tăng giảm số Pod. Nếu Git cũng ghi <code>replicas</code>, và <code>selfHeal</code> đang bật, hai bên sẽ giành nhau. Mình thử với HPA có <code>minReplicas: 2</code> trong khi Git ghi 1, cứ 3 giây xem số replicas một lần:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>2 <span class="err">1 1 1 1</span> 2 2 2 2 2</pre></div>
+    <p>HPA nâng lên 2, Argo CD kéo về 1, HPA lại nâng lên 2… Cách sửa gọn nhất: <strong>ai quản thì người đó ghi</strong>. Có HPA thì xóa <code>replicas</code> khỏi Deployment trong base <em>và</em> khỏi overlay. Lần sync ngay sau đó số Pod có thể tụt về 1 trong chốc lát rồi HPA nâng lên lại, nên làm lúc vắng khách. Nếu không sửa được YAML (Helm chart của người khác), bảo Argo CD bỏ qua trường đó:</p>
+<pre data-file="argocd/shop-api-dev.yaml (từ syncPolicy)" data-add="7-12"><code class="language-yaml">  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas</code></pre>
+    <p><code>ignoreDifferences</code> làm Argo CD không <em>tính</em> chỗ đó là khác biệt; <code>RespectIgnoreDifferences</code> làm nó cũng không <em>ghi đè</em> chỗ đó khi sync vì lý do khác. Cần cả hai.</p>
+
+    <div class="callout tip" data-title="Mình ghi nhớ thế này">    <p>Cần chữa cháy bằng tay trên cluster thì tắt tự động trước: <code>argocd app set shop-api-prod --sync-policy none</code>. Sửa xong, đưa thay đổi đó vào Git rồi mới bật lại. Quên bước đưa vào Git là lần sync sau mất sạch. (App do ApplicationSet ở bài 20 sinh ra cần thêm một bước, xem ở đó.)</p></div>
+
+    <h2>Tự kiểm tra</h2>
+    <div class="qa-list">
+      <details><summary>Chỉ khai automated: {} thì sửa tay trên cluster có bị đưa về không?</summary><p>Không. App sẽ báo OutOfSync nhưng để nguyên. Muốn tự đưa về phải có selfHeal: true.</p></details>
+      <details><summary>Vì sao app lỗi image lại hiện Synced và Progressing chứ không phải Degraded ngay?</summary><p>Synced vì cluster giống Git. Progressing vì Kubernetes còn chờ Pod mới; chỉ khi quá progressDeadlineSeconds (mặc định 10 phút) rollout mới bị coi là thất bại.</p></details>
+      <details><summary>Vì sao Argo CD chặn rollback khi auto-sync đang bật?</summary><p>Git vẫn ghi bản lỗi nên auto-sync sẽ áp lại ngay. Phải sửa nguồn sự thật, tức là git revert.</p></details>
+      <details><summary>Dùng HPA với Argo CD cần làm gì?</summary><p>Bỏ replicas khỏi Git (base và overlay), hoặc dùng ignoreDifferences cho /spec/replicas kèm RespectIgnoreDifferences=true.</p></details>
+    </div>
+  </section>
+
+
+  <section class="lesson" id="argocd-nhieu-moi-truong" data-part="3 · Argo CD (GitOps)" data-title="Dev và prod: ApplicationSet và Helm" data-minutes="18" data-practice="35" data-updated="2026-12-23" data-done="false" data-summary="Một khuôn sinh Application cho mọi môi trường, đưa phiên bản từ dev lên prod bằng PR, và để Argo CD quản cả phần mềm cài bằng Helm.">
+    <div class="callout note" data-title="Cần nhớ">    <ul>
+    <li><strong>ApplicationSet</strong> = một khuôn Application + một danh sách. Mỗi mục trong danh sách sinh ra một Application.</li>
+    <li>Mỗi môi trường là <strong>một thư mục</strong>, không phải một nhánh Git.</li>
+    <li>Đưa bản mới lên prod = PR đổi <code>newTag</code> trong overlay prod. Dùng lại đúng image đã chạy ở dev, không build lại.</li>
+    </ul></div>
+
+    <h2>Vấn đề: copy Application</h2>
+    <p>Bài 19 mình copy <code>shop-api-dev.yaml</code> thành <code>shop-api-prod.yaml</code> rồi đổi ba chỗ. Hai file thì được. Với 10 app × 3 môi trường là 30 file gần giống hệt nhau, và sớm muộn có một file quên <code>selfHeal</code>. Đúng nỗi đau mà Deployment giải quyết cho Pod ở bài 4: thay vì tự tạo từng cái, viết <strong>khuôn</strong> rồi để controller tạo.</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 236" role="img" aria-label="ApplicationSet sinh mỗi thư mục overlay thành một Application"><defs><marker id="gx9h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="zone" x="14" y="20" width="176" height="196" rx="10"/>
+<text x="30" y="44" class="b">Git</text>
+<text x="30" y="68" class="s m">shop-api/overlays/</text>
+<rect class="ok" x="30" y="80" width="144" height="32" rx="6"/>
+<text x="42" y="100" class="m">dev/</text>
+<rect class="warn" x="30" y="124" width="144" height="32" rx="6"/>
+<text x="42" y="144" class="m">prod/</text>
+<rect class="ghost" x="30" y="168" width="144" height="32" rx="6"/>
+<text x="42" y="188" class="m">staging/</text>
+<rect class="acc" x="236" y="88" width="156" height="76" rx="8"/>
+<text x="314.0" y="113.5" class="b" text-anchor="middle">ApplicationSet</text>
+<text x="314.0" y="130.5" class="s" text-anchor="middle">generator: đọc thư mục</text>
+<text x="314.0" y="147.5" class="s" text-anchor="middle">template: khuôn chung</text>
+<rect class="ok" x="440" y="24" width="140" height="48" rx="8"/>
+<text x="510.0" y="44.0" class="b m" text-anchor="middle">shop-api-dev</text>
+<text x="510.0" y="61.0" class="s" text-anchor="middle">Application</text>
+<path class="ln-a" d="M392,126 L436,48" marker-end="url(#gx9a)"/>
+<path class="ln" d="M580,48 H608" marker-end="url(#gx9h)"/>
+<rect class="ok" x="612" y="24" width="96" height="48" rx="8"/>
+<text x="660" y="45" class="s" text-anchor="middle">namespace</text>
+<text x="660" y="61" class="s m" text-anchor="middle">shop-dev</text>
+<rect class="warn" x="440" y="92" width="140" height="48" rx="8"/>
+<text x="510.0" y="112.0" class="b m" text-anchor="middle">shop-api-prod</text>
+<text x="510.0" y="129.0" class="s" text-anchor="middle">Application</text>
+<path class="ln-a" d="M392,126 L436,116" marker-end="url(#gx9a)"/>
+<path class="ln" d="M580,116 H608" marker-end="url(#gx9h)"/>
+<rect class="warn" x="612" y="92" width="96" height="48" rx="8"/>
+<text x="660" y="113" class="s" text-anchor="middle">namespace</text>
+<text x="660" y="129" class="s m" text-anchor="middle">shop-prod</text>
+<rect class="ghost" x="440" y="160" width="140" height="48" rx="8"/>
+<text x="510.0" y="180.0" class="b m" text-anchor="middle">shop-api-staging</text>
+<text x="510.0" y="197.0" class="s" text-anchor="middle">Application</text>
+<path class="ln-a" d="M392,126 L436,184" marker-end="url(#gx9a)"/>
+<path class="ln dash" d="M580,184 H608" marker-end="url(#gx9h)"/>
+<rect class="ghost" x="612" y="160" width="96" height="48" rx="8"/>
+<text x="660" y="181" class="s" text-anchor="middle">namespace</text>
+<text x="660" y="197" class="s m" text-anchor="middle">shop-staging</text>
+<path class="ln-a" d="M190,126 H232" marker-end="url(#gx9a)"/>
+      </svg>
+      <figcaption>Một khuôn, một danh sách. Thêm thư mục là thêm môi trường, không phải viết thêm Application.</figcaption>
+    </figure>
+
+    <h2>Viết ApplicationSet, từng khối</h2>
+    <h3>Danh sách lấy từ đâu: generator</h3>
+<pre data-file="argocd/shop-appset.yaml" data-add="1-14"><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: shop
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/&lt;tai-khoan&gt;/k8s-lab.git
+        revision: main
+        directories:
+          - path: "*/overlays/*"</code></pre>
+    <p><em>“Vào repo, tìm mọi thư mục khớp <code>&lt;app&gt;/overlays/&lt;môi trường&gt;</code>.”</em> Với repo của mình, nó thấy <code>shop-api/overlays/dev</code> và <code>shop-api/overlays/prod</code>. Hai dòng <code>goTemplate</code> bật cú pháp khuôn mới; <code>missingkey=error</code> để gõ sai tên biến thì báo lỗi thay vì ra chuỗi rỗng.</p>
+    <h3>Khuôn: template</h3>
+<pre data-file="argocd/shop-appset.yaml" data-add="15-32"><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: shop
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/&lt;tai-khoan&gt;/k8s-lab.git
+        revision: main
+        directories:
+          - path: "*/overlays/*"
+  template:
+    metadata:
+      name: "{{index .path.segments 0}}-{{.path.basename}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/&lt;tai-khoan&gt;/k8s-lab.git
+        targetRevision: main
+        path: "{{.path.path}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "shop-{{.path.basename}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true</code></pre>
+    <p>Bên dưới <code>template</code> chính là một Application như bài 18, chỉ thay phần khác nhau bằng biến:</p>
+    <table>
+    <thead><tr><th>Biến</th><th>Với <code>shop-api/overlays/dev</code></th></tr></thead>
+    <tbody>
+    <tr><td><code>{{.path.path}}</code></td><td><code>shop-api/overlays/dev</code></td></tr>
+    <tr><td><code>{{.path.basename}}</code></td><td><code>dev</code> (tên thư mục cuối)</td></tr>
+    <tr><td><code>{{index .path.segments 0}}</code></td><td><code>shop-api</code> (đoạn đầu tiên)</td></tr>
+    </tbody>
+    </table>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl apply -f argocd/shop-appset.yaml
+applicationset.argoproj.io/shop created
+
+$ kubectl get applicationsets,applications -n argocd
+NAME                              AGE
+applicationset.argoproj.io/shop   6s
+
+NAME                                    SYNC STATUS   HEALTH STATUS
+application.argoproj.io/shop-api-dev    Synced        Healthy
+application.argoproj.io/shop-api-prod   Synced        Healthy
+
+$ kubectl get pods -n shop-dev
+NAME                       READY   STATUS    RESTARTS   AGE
+shop-api-c57bf76cf-bfbcw   1/1     Running   0          <span class="hl">3m59s</span></pre></div>
+    <p>Hai Application cũ trùng tên nên được ApplicationSet <strong>nhận nuôi</strong>, Pod không bị khởi động lại (nhìn cột <code>AGE</code>). Giờ xóa hai file <code>argocd/shop-api-dev.yaml</code>, <code>argocd/shop-api-prod.yaml</code> khỏi repo và commit: từ nay chúng thừa.</p>
+
+    <h2>Thí nghiệm: thêm một môi trường</h2>
+    <p>Copy thư mục <code>overlays/dev</code> thành <code>overlays/staging</code>, đổi <code>namespace: shop-staging</code>, commit, push. Không đụng gì tới Argo CD:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre># khoảng 3 phút sau
+$ kubectl get applications -n argocd
+NAME               SYNC STATUS   HEALTH STATUS
+shop-api-dev       Synced        Healthy
+shop-api-prod      Synced        Healthy
+<span class="hl">shop-api-staging</span>   Synced        Healthy</pre></div>
+    <p>Thêm môi trường bằng một thư mục. Không muốn chờ 3 phút thì gõ <code>kubectl annotate applicationset shop -n argocd argocd.argoproj.io/application-set-refresh=true</code>.</p>
+    <p>Xem xong thì dọn: <strong>xóa thư mục <code>overlays/staging</code>, commit, push</strong>. Các bài sau chỉ dùng <code>dev</code> và <code>prod</code>.</p>
+    <div class="callout warning" data-title="Chiều ngược lại cũng tự động">    <p>Sau khi xóa <code>overlays/staging</code>, Application biến mất, kéo theo Deployment, Service, ConfigMap trong <code>shop-staging</code>. Chỉ còn namespace trống. Tiện khi dọn staging, đáng sợ khi ai đó lỡ đổi tên thư mục <code>prod</code>. Xóa cả ApplicationSet cũng vậy, mọi app nó sinh ra đi theo. Với prod, thêm <code>syncPolicy.preserveResourcesOnDeletion: true</code> vào <code>spec</code> của ApplicationSet để khi Application bị xóa, app vẫn còn chạy.</p></div>
+
+    <div class="callout tip" data-title="Muốn tắt auto-sync tạm cho một app">    <p>Lệnh <code>argocd app set shop-api-prod --sync-policy none</code> ở bài 19 giờ bị đưa về ngay, vì nguồn sự thật của Application đã là cái khuôn. Muốn giữ được cửa chữa cháy này, thêm vào <code>spec</code> của ApplicationSet:</p>
+<pre data-file="argocd/shop-appset.yaml (trong spec)"><code class="language-yaml">  ignoreApplicationDifferences:
+    - jsonPointers:
+        - /spec/syncPolicy</code></pre>
+    <p>Nghĩa là: <em>“Trường này ai sửa tay thì để yên.”</em></p></div>
+
+    <h2>Đưa bản mới từ dev lên prod</h2>
+    <p>Quy trình này có tên là <strong>promotion</strong>. Nguyên tắc: image build <em>một lần</em>, rồi chính image đó đi qua từng môi trường. Build lại cho prod là chạy một thứ chưa ai thử.</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 214" role="img" aria-label="Đưa một phiên bản từ dev lên prod bằng Pull Request"><defs><marker id="gx10h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="box" x="14" y="30" width="150" height="62" rx="8"/>
+<text x="89.0" y="57.0" class="b" text-anchor="middle">Image mới</text>
+<text x="89.0" y="74.0" class="s m" text-anchor="middle">podinfo:6.7.1</text>
+<rect class="ok" x="206" y="30" width="216" height="62" rx="8"/>
+<text x="314.0" y="57.0" class="b" text-anchor="middle">overlays/dev</text>
+<text x="314.0" y="74.0" class="s m" text-anchor="middle">newTag: 6.7.1</text>
+<rect class="warn" x="474" y="30" width="232" height="62" rx="8"/>
+<text x="590.0" y="57.0" class="b" text-anchor="middle">overlays/prod</text>
+<text x="590.0" y="74.0" class="s m" text-anchor="middle">newTag: 6.7.0 → 6.7.1</text>
+<path class="ln-a" d="M164,61 H202" marker-end="url(#gx10a)"/>
+<path class="ln-a" d="M422,61 H470" marker-end="url(#gx10a)"/>
+<rect class="ok" x="206" y="130" width="216" height="56" rx="8"/>
+<text x="314.0" y="154.0" class="b" text-anchor="middle">shop-dev</text>
+<text x="314.0" y="171.0" class="s" text-anchor="middle">chạy thử, xem Healthy</text>
+<rect class="warn" x="474" y="130" width="232" height="56" rx="8"/>
+<text x="590.0" y="154.0" class="b" text-anchor="middle">shop-prod</text>
+<text x="590.0" y="171.0" class="s" text-anchor="middle">người dùng thật</text>
+<path class="ln-a" d="M314,92 V126" marker-end="url(#gx10a)"/>
+<path class="ln-a" d="M590,92 V126" marker-end="url(#gx10a)"/>
+<text x="324" y="114" class="s a">tự sync</text>
+<text x="600" y="114" class="s a">merge xong thì sync</text>
+<text x="446" y="24" class="s a" text-anchor="middle">PR, có người duyệt</text>
+      </svg>
+      <figcaption>Cùng một image đi qua từng môi trường. Mỗi bước là một thay đổi trong Git, có người duyệt trước prod.</figcaption>
+    </figure>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ git switch -c prod-6.7.1
+
+# sửa overlays/prod: newTag 6.7.0 → 6.7.1
+$ git commit -am "prod: shop-api 6.7.1" &amp;&amp; git push -u origin prod-6.7.1
+
+# mở PR, đồng nghiệp duyệt, merge vào main → Argo CD tự sync</pre></div>
+    <p>Nội dung PR chỉ có một dòng đổi, nên người duyệt đọc trong mười giây. Đó là dấu hiệu của một repo GitOps gọn gàng.</p>
+    <div class="callout tip" data-title="Mình hiểu sai lúc đầu">    <p>Mình từng làm mỗi môi trường một nhánh Git (<code>dev</code>, <code>prod</code>) và merge từ nhánh này sang nhánh kia. Sau vài tuần, hai nhánh khác nhau ở chỗ <em>nên</em> khác (số Pod) lẫn chỗ <em>không nên</em> khác, merge là xung đột. Với một nhánh <code>main</code> và mỗi môi trường một thư mục, nhìn một chỗ là thấy hết khác biệt.</p></div>
+    <div class="callout warning" data-title="Sửa base là sửa mọi môi trường cùng lúc">    <p>Overlay thì tách riêng, nhưng <code>base</code> dùng chung. Mình từng thêm một biến vào <code>base</code> để thử ở dev, push xong thì prod cũng nhận luôn. Thứ muốn thử trước thì để ở overlay dev, chạy ổn rồi mới dời xuống <code>base</code>.</p></div>
+
+    <h2>Helm chart cũng là một source</h2>
+    <p>Traefik ở bài 7 mình cài bằng <code>helm install</code>. Nó cũng nên nằm trong Git như app của mình. Gỡ bản cũ (<code>helm uninstall traefik -n traefik</code>), rồi giao cho Argo CD:</p>
+<pre data-file="argocd/traefik.yaml" data-add="8-22"><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://traefik.github.io/charts
+    chart: traefik
+    targetRevision: 43.3.1
+    helm:
+      valuesObject:
+        service:
+          spec:
+            type: ClusterIP
+        providers:
+          kubernetesIngress:
+            publishedService:
+              enabled: false
+            ingressEndpoint:
+              hostname: localhost
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: traefik
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true</code></pre>
+    <ul>
+    <li><code>chart</code> thay cho <code>path</code>, <code>targetRevision</code> là <strong>phiên bản chart</strong>. Luôn ghim số cụ thể.</li>
+    <li><code>valuesObject</code> là nội dung <code>values.yaml</code> viết thẳng vào đây.</li>
+    <li>Các giá trị ở đây dành riêng cho kind: cluster local không có load balancer thật, thiếu chúng thì app kẹt mãi ở <code>Progressing</code>. Bài 22 giải thích.</li>
+    </ul>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl apply -f argocd/traefik.yaml
+application.argoproj.io/traefik created
+
+$ kubectl get applications -n argocd traefik
+NAME      SYNC STATUS   HEALTH STATUS
+traefik   Synced        Healthy
+
+$ helm ls -n traefik
+NAME    NAMESPACE   REVISION    UPDATED STATUS  CHART   APP VERSION</pre></div>
+    <p><code>helm ls</code> trống là đúng. Argo CD chỉ mượn Helm để <em>sinh YAML</em> (<code>helm template</code>), rồi tự áp và tự quản. Lịch sử và rollback nằm ở Argo CD và Git, không nằm ở Helm nữa.</p>
+
+    <h2>App of Apps: anh em của ApplicationSet</h2>
+    <p>Trong tài liệu và ở công ty hay gặp thêm một kiểu tên <strong>App of Apps</strong>: một Application mà thư mục Git của nó chứa… các Application khác. Hai kiểu không loại trừ nhau, và bài 23 dùng cả hai:</p>
+    <table>
+    <thead><tr><th></th><th>ApplicationSet</th><th>App of Apps</th></tr></thead>
+    <tbody>
+    <tr><td>Hợp với</td><td>Nhiều app <em>giống nhau</em>, khác vài tham số</td><td>Ít app, mỗi cái <em>một kiểu</em> (Traefik, cert-manager, app nhà)</td></tr>
+    <tr><td>Thêm app mới</td><td>Thêm thư mục hoặc một mục trong danh sách</td><td>Viết thêm một file Application</td></tr>
+    <tr><td>Vai trò thường gặp</td><td>Sinh app cho mọi môi trường, mọi cluster</td><td>Điểm khởi đầu: áp một file, ra cả hệ thống</td></tr>
+    </tbody>
+    </table>
+    <p>Tài liệu hiện tại của Argo CD khuyên dùng ApplicationSet cho phần lớn trường hợp.</p>
+
+    <h2>Tự kiểm tra</h2>
+    <div class="qa-list">
+      <details><summary>Vì sao không build lại image khi đưa lên prod?</summary><p>Build lại có thể ra image khác (thư viện mới, base image mới), tức là chạy thứ chưa ai thử. Dùng đúng image đã chạy ở dev thì cái mình thử chính là cái mình deploy.</p></details>
+      <details><summary>Vì sao mỗi môi trường nên là một thư mục thay vì một nhánh?</summary><p>Các nhánh dễ lệch nhau và merge xung đột. Thư mục trên cùng một nhánh cho thấy ngay hai môi trường khác nhau chỗ nào, và PR promotion chỉ một dòng.</p></details>
+      <details><summary>Đồng nghiệp đổi tên thư mục overlays/prod thành overlays/production. Chuyện gì xảy ra với ApplicationSet ở trên?</summary><p>Application shop-api-prod bị xóa kéo theo app đang chạy, rồi sinh ra shop-api-production. Trừ khi có preserveResourcesOnDeletion, đây là một lần downtime.</p></details>
+      <details><summary>Cài Traefik bằng Argo CD xong, helm ls không thấy gì. Vì sao?</summary><p>Argo CD chỉ dùng helm template để sinh YAML rồi tự áp, không tạo release của Helm.</p></details>
+    </div>
+  </section>
+
+
+  <section class="lesson" id="argocd-quy-trinh" data-part="3 · Argo CD (GitOps)" data-title="Quy trình thật: CI, repo private và secret" data-minutes="18" data-practice="30" data-updated="2026-12-23" data-done="false" data-summary="Nối CI với Argo CD qua Git, cho Argo CD đọc repo private, để secret ở đâu khi mọi thứ đều nằm trong Git, và chạy migration trước khi lên bản mới.">
+    <div class="callout note" data-title="Cần nhớ">    <ul>
+    <li>CI kết thúc ở <strong>Git</strong>: build image, push, rồi sửa <code>newTag</code> trong repo cấu hình. CI không chạm vào cluster.</li>
+    <li>Hai repo: một cho <strong>code</strong>, một cho <strong>cấu hình</strong>.</li>
+    <li><strong>Secret không vào Git</strong> dạng thường. base64 không phải mã hóa. Dùng External Secrets hoặc Sealed Secrets.</li>
+    </ul></div>
+
+    <h2>Bức tranh đầy đủ</h2>
+    <p>Tới giờ mình tự tay sửa <code>newTag</code>. Đi làm thì image mới sinh ra mỗi lần merge code, nên CI sửa thay:</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 300" role="img" aria-label="Quy trình đầy đủ với hai repo: code và cấu hình"><defs><marker id="gx11h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="box" x="14" y="34" width="150" height="60" rx="8"/>
+<text x="89.0" y="60.0" class="b" text-anchor="middle">Repo code</text>
+<text x="89.0" y="77.0" class="s m" text-anchor="middle">shop-api</text>
+<rect class="acc" x="214" y="34" width="190" height="60" rx="8"/>
+<text x="309.0" y="60.0" class="b" text-anchor="middle">CI (GitHub Actions)</text>
+<text x="309.0" y="77.0" class="s" text-anchor="middle">test, build, push</text>
+<rect class="box" x="470" y="34" width="236" height="60" rx="8"/>
+<text x="588.0" y="60.0" class="b" text-anchor="middle">Image registry</text>
+<text x="588.0" y="77.0" class="s m" text-anchor="middle">ghcr.io/…/shop-api:3f9c2ab</text>
+<path class="ln-a" d="M164,64 H210" marker-end="url(#gx11a)"/>
+<path class="ln-a" d="M404,64 H466" marker-end="url(#gx11a)"/>
+<text x="187" y="55" class="s a" text-anchor="middle">①</text>
+<text x="435" y="55" class="s a" text-anchor="middle">②</text>
+<rect class="box" x="214" y="144" width="190" height="60" rx="8"/>
+<text x="309.0" y="170.0" class="b" text-anchor="middle">Repo cấu hình</text>
+<text x="309.0" y="187.0" class="s m" text-anchor="middle">k8s-lab</text>
+<path class="ln-a" d="M309,94 V140" marker-end="url(#gx11a)"/>
+<text x="319" y="122" class="s a">③ sửa newTag</text>
+<rect class="zone" x="470" y="136" width="236" height="150" rx="10"/>
+<text x="486" y="156" class="s">Cluster</text>
+<rect class="acc" x="486" y="164" width="96" height="46" rx="8"/>
+<text x="534.0" y="191.5" class="b" text-anchor="middle">Argo CD</text>
+<rect class="ok" x="486" y="226" width="204" height="48" rx="8"/>
+<text x="588.0" y="246.0" class="b" text-anchor="middle">Pod</text>
+<text x="588.0" y="263.0" class="s m" text-anchor="middle">shop-api:3f9c2ab</text>
+<path class="ln-a" d="M482,180 H408" marker-end="url(#gx11a)"/>
+<text x="440" y="172" class="s a" text-anchor="middle">④ kéo</text>
+<path class="ln-a" d="M534,210 V222" marker-end="url(#gx11a)"/>
+<text x="546" y="220" class="s a">⑤ sync</text>
+<path class="ln dash" d="M660,94 V222"/>
+<text x="652" y="130" class="s" text-anchor="end">kubelet kéo image</text>
+<text x="14" y="160" class="s">Lập trình viên chỉ</text>
+<text x="14" y="177" class="s">push code và</text>
+<text x="14" y="194" class="s">duyệt PR.</text>
+      </svg>
+      <figcaption>CI chỉ ghi vào Git và registry. Việc chạm vào cluster do Argo CD lo, nên CI không cần kubeconfig.</figcaption>
+    </figure>
+    <p>Điểm bàn giao giữa CI và CD là <strong>một commit</strong>. CI không biết Argo CD tồn tại, Argo CD không biết CI tồn tại. Đổi một bên không ảnh hưởng bên kia.</p>
+    <h3>Vì sao tách hai repo?</h3>
+    <ul>
+    <li><strong>Đổi số Pod không phải build lại app.</strong> Để chung thì mỗi commit cấu hình lại chạy cả pipeline build.</li>
+    <li><strong>Tránh vòng lặp vô tận.</strong> CI push commit vào chính repo của nó sẽ tự kích hoạt lại nó.</li>
+    <li><strong>Tách quyền.</strong> Ai cũng sửa được code, nhưng ít người được duyệt thay đổi prod.</li>
+    </ul>
+    <p>Dự án nhỏ một người thì để chung cũng được. Tách khi có người thứ hai.</p>
+
+    <h2>Phần CI: build xong thì sửa Git</h2>
+    <p>Ví dụ với GitHub Actions, đặt trong repo code. Bước 1, build và push image, đặt tag theo commit SHA:</p>
+<pre data-file=".github/workflows/deploy.yaml"><code class="language-yaml">name: build-and-deploy
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/&lt;tai-khoan&gt;/shop-api
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }}</code></pre>
+    <p>Bước 2, thêm hai step nữa: lấy repo cấu hình về, sửa <code>newTag</code>, commit:</p>
+<pre data-file=".github/workflows/deploy.yaml (thêm vào cuối steps)"><code class="language-yaml">      - uses: actions/checkout@v7
+        with:
+          repository: &lt;tai-khoan&gt;/k8s-lab
+          token: ${{ secrets.CONFIG_REPO_TOKEN }}
+          path: config
+      - name: Cập nhật tag cho dev
+        working-directory: config/shop-api/overlays/dev
+        run: |
+          kustomize edit set image "ghcr.io/stefanprodan/podinfo=${IMAGE}:${GITHUB_SHA}"
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git commit -am "dev: shop-api ${GITHUB_SHA::7}"
+          git push</code></pre>
+    <ul>
+    <li>Tag bằng <strong>commit SHA</strong>, không dùng <code>latest</code>. Với <code>latest</code>, YAML không đổi thì Git không đổi, và Argo CD chẳng thấy gì để sync.</li>
+    <li><code>kustomize edit set image TÊN_GỐC=TÊN_MỚI:TAG</code> sửa khối <code>images</code> giúp mình. Tên bên trái là tên image đang viết trong <code>base</code>. Lệnh này có thể xếp lại thứ tự các dòng trong file, không sao.</li>
+    <li><code>CONFIG_REPO_TOKEN</code> là token chỉ có quyền ghi vào đúng repo cấu hình. <code>GITHUB_TOKEN</code> có sẵn không ghi được sang repo khác.</li>
+    <li>Dev thì CI commit thẳng. <strong>Prod thì CI chỉ mở PR</strong>, để có người bấm duyệt.</li>
+    </ul>
+    <div class="callout note" data-title="Phần này chưa chạy thử trên GitHub">    <p>Workflow này cần repo và token thật, nên ở đây mới chỉ kiểm tra được lệnh <code>kustomize edit</code>. Chạy lần đầu nhớ xem log từng step. Image đẩy lên ghcr.io lần đầu mặc định là <strong>private</strong>: cluster sẽ báo <code>ImagePullBackOff</code> cho tới khi mình đổi package sang public hoặc khai <code>imagePullSecrets</code>. Webhook ở mục dưới và External Secrets cũng vậy: chỉ giải thích theo tài liệu, chưa chạy thử.</p></div>
+    <h3>Bỏ khoảng chờ 3 phút: webhook</h3>
+    <p>Mặc định Argo CD đi hỏi Git. Webhook làm ngược lại: GitHub báo ngay khi có push. Vào Settings → Webhooks của repo cấu hình, thêm địa chỉ <code>https://&lt;argocd của mình&gt;/api/webhook</code>, Content type chọn <code>application/json</code>. GitHub phải gọi tới được Argo CD, nên trên kind ở laptop thì không dùng được; cứ bấm REFRESH.</p>
+
+    <h2>Repo private</h2>
+    <p>Đổi <code>k8s-lab</code> thành private là gặp ngay:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app get shop-api-dev --refresh
+...
+CONDITION        MESSAGE
+ComparisonError  Failed to load target state: ... failed to list refs: <span class="err">authentication required: Repository not found.</span></pre></div>
+    <p>GitHub trả lời “không tìm thấy” thay vì “không có quyền”, để người lạ không dò được repo nào tồn tại. Tạo một token <strong>chỉ đọc</strong>, giới hạn đúng repo này (GitHub: fine-grained token, quyền <em>Contents: Read-only</em>), rồi đưa cho Argo CD:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd repo add https://github.com/&lt;tai-khoan&gt;/k8s-lab.git --username git
+Password:
+Repository 'https://github.com/&lt;tai-khoan&gt;/k8s-lab.git' added
+
+$ argocd repo list
+TYPE  NAME  REPO                                          INSECURE  OCI    LFS    CREDS  STATUS      MESSAGE  PROJECT
+git         https://github.com/&lt;tai-khoan&gt;/k8s-lab.git    false     false  false  true   <span class="ok">Successful</span></pre></div>
+    <p>Dán token vào chỗ hỏi <code>Password</code>. Phía sau, lệnh này chỉ tạo một Secret bình thường có dán một nhãn đặc biệt. Biết dạng này để đọc hiểu cấu hình ở công ty:</p>
+<pre data-file="Secret mà Argo CD đọc (đừng commit)"><code class="language-yaml">apiVersion: v1
+kind: Secret
+metadata:
+  name: repo-k8s-lab
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: repository
+stringData:
+  type: git
+  url: https://github.com/&lt;tai-khoan&gt;/k8s-lab.git
+  username: git
+  password: &lt;token chỉ đọc&gt;</code></pre>
+    <p>Nhãn <code>secret-type: repository</code> là thứ khiến Argo CD chú ý tới Secret này. <code>url</code> phải khớp với <code>repoURL</code> trong Application. Muốn dùng SSH thì thay bằng deploy key: <code>argocd repo add git@github.com:… --ssh-private-key-path …</code>.</p>
+
+    <h2>Secret của app để ở đâu?</h2>
+    <p>GitOps nói “mọi thứ trong Git”. Bài 6 nói “mật khẩu không bao giờ vào Git”. Mâu thuẫn này ai mới vào cũng gặp. Lời giải: trong Git chỉ để <strong>thứ không dùng được một mình</strong>, là bản mã hóa hoặc một lời chỉ đường.</p>
+    <table>
+    <thead><tr><th>Cách</th><th>Trong Git có gì</th><th>Khi nào</th></tr></thead>
+    <tbody>
+    <tr><td>Tạo tay bằng <code>kubectl create secret</code></td><td>Không có gì</td><td>Lab, dự án một người. Dựng lại cluster phải nhớ tạo lại</td></tr>
+    <tr><td><strong>Sealed Secrets</strong></td><td>Bản <em>mã hóa</em>. Chỉ controller trong cluster giải được</td><td>Team nhỏ, chưa có kho secret</td></tr>
+    <tr><td><strong>External Secrets Operator</strong></td><td>Lời <em>chỉ đường</em>: “lấy key X trong AWS Secrets Manager / Vault”</td><td>Công ty đã có kho secret. Phổ biến nhất</td></tr>
+    </tbody>
+    </table>
+    <p>Với External Secrets, thứ nằm trong Git trông như sau. Đọc là: <em>“Mỗi giờ, vào kho <code>company-vault</code>, lấy <code>shop/prod/db</code>, tạo Secret tên <code>shop-api-secret</code>.”</em></p>
+<pre data-file="shop-api/overlays/prod/external-secret.yaml"><code class="language-yaml">apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: shop-api-secret
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: company-vault
+  target:
+    name: shop-api-secret
+  data:
+    - secretKey: DB_PASSWORD
+      remoteRef:
+        key: shop/prod/db
+        property: password</code></pre>
+    <p>File này chỉ để đọc hiểu, đừng thêm vào repo lab: cluster chưa cài External Secrets nên sync sẽ hỏng.</p>
+    <h3>Trên lab: tạo tay là đủ</h3>
+    <p>Trả <code>secretRef</code> của bài 9 về cho app. Tạo Secret <strong>trước</strong>, sửa YAML <strong>sau</strong>; ngược lại thì Pod mới sẽ kẹt ở <code>CreateContainerConfigError</code>. Và nhớ bài 20: sửa <code>base</code> là đụng cả prod, nên cả hai namespace đều phải có Secret:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl create secret generic shop-api-secret -n shop-dev --from-literal=DB_PASSWORD='mat-khau-dev'
+secret/shop-api-secret created
+
+$ kubectl create secret generic shop-api-secret -n shop-prod --from-literal=DB_PASSWORD='mat-khau-prod'
+secret/shop-api-secret created</pre></div>
+<pre data-file="shop-api/base/shop-api.yaml (cuối phần Deployment)" data-add="4-5"><code class="language-yaml">          envFrom:
+            - configMapRef:
+                name: shop-api-config
+            - secretRef:
+                name: shop-api-secret</code></pre>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ git commit -am "base: đọc DB_PASSWORD từ Secret" &amp;&amp; git push
+
+$ argocd app get shop-api-dev --refresh | grep Status
+Sync Status:        OutOfSync from main (8e08104)
+Health Status:      Healthy
+
+# vài giây sau
+$ kubectl get applications -n argocd shop-api-dev
+NAME           SYNC STATUS   HEALTH STATUS
+shop-api-dev   Synced        <span class="ok">Healthy</span>
+
+$ kubectl get secret -n shop-dev
+NAME              TYPE     DATA   AGE
+shop-api-secret   Opaque   1      42s</pre></div>
+    <p>App vẫn <code>Synced</code> dù trên cluster có một Secret mà Git không biết, và <code>prune</code> cũng không xóa nó. Đó là nhờ cái tem ở bài 18: Secret này không có tem nên Argo CD không động vào.</p>
+
+    <h2>Chạy migration trước khi lên bản mới: PreSync hook</h2>
+    <p>Bản mới cần thêm cột trong database, nên migration phải chạy <em>trước</em> khi Pod mới lên. Argo CD có <strong>hook</strong>: một Job bình thường (bài 11) dán thêm annotation nói lúc nào chạy.</p>
+<pre data-file="shop-api/overlays/dev/db-migrate.yaml" data-add="6-7"><code class="language-yaml">apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: ghcr.io/stefanprodan/podinfo:6.7.1
+          command: ["sh", "-c", "echo 'chay migration...'; sleep 3; echo xong"]</code></pre>
+    <p>Thêm <code>- db-migrate.yaml</code> vào <code>resources</code> của overlay dev rồi push. Job chạy xong, Pod mới mới được tạo. Giờ cho migration hỏng: thay <code>echo xong</code> bằng <code>exit 1</code> và đổi lời chào để có một bản mới:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app get shop-api-dev --refresh
+...
+GROUP  KIND        NAMESPACE  NAME                        STATUS     HEALTH   HOOK     MESSAGE
+batch  Job         shop-dev   db-migrate                  <span class="err">Failed</span>     Synced   PreSync  Job has reached the specified backoff limit
+apps   Deployment  shop-dev   shop-api                    <span class="hl">OutOfSync</span>  Healthy</pre></div>
+    <p>Migration hỏng thì <strong>bản mới không lên</strong>, bản cũ vẫn chạy. Dọn thí nghiệm trước khi đi tiếp: xóa <code>db-migrate.yaml</code> và dòng <code>- db-migrate.yaml</code> trong <code>resources</code>, push, rồi:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app terminate-op shop-api-dev
+Application 'shop-api-dev' operation terminating
+
+$ argocd app get shop-api-dev --refresh &gt; /dev/null
+
+# vài giây sau
+$ kubectl get applications -n argocd shop-api-dev
+NAME           SYNC STATUS   HEALTH STATUS
+shop-api-dev   Synced        <span class="ok">Healthy</span>
+
+$ kubectl delete job db-migrate -n shop-dev
+job.batch "db-migrate" deleted</pre></div>
+    <p>Vì sao cần <code>terminate-op</code>? Lượt sync hỏng còn đang tự thử lại, và trong lúc đó Argo CD <strong>chưa áp commit mới</strong>, kể cả commit sửa lỗi. Dừng lượt cũ thì bản sửa mới được áp ngay.</p>
+    <p>Hai điều phải nhớ khi viết hook:</p>
+    <ul>
+    <li>Hook chạy lại ở <strong>mỗi lần sync</strong>, nên migration phải chạy hai lần vẫn an toàn (<em>idempotent</em>). Các công cụ như Flyway, Alembic đã lo sẵn việc này.</li>
+    <li>Bản cũ vẫn chạy trong lúc migration, nên thay đổi database phải tương thích với code cũ: <em>thêm</em> cột trước, <em>xóa</em> cột ở một lần deploy sau.</li>
+    </ul>
+
+    <h2>Tự kiểm tra</h2>
+    <div class="qa-list">
+      <details><summary>CI cần những quyền gì trong mô hình này?</summary><p>Push image lên registry và ghi vào repo cấu hình. Không cần quyền nào trên cluster.</p></details>
+      <details><summary>Vì sao tag image là latest thì Argo CD không deploy bản mới?</summary><p>Argo CD so YAML trong Git với cluster. Tag vẫn là latest thì YAML không đổi, không có gì khác biệt để sync, dù image phía sau đã khác.</p></details>
+      <details><summary>Commit một Secret Kubernetes vào repo private có an toàn không?</summary><p>Không. Giá trị chỉ được base64, ai đọc được repo là đọc được mật khẩu, và nó nằm mãi trong lịch sử Git. Dùng Sealed Secrets hoặc External Secrets.</p></details>
+      <details><summary>PreSync hook thất bại thì app đang chạy có bị ảnh hưởng không?</summary><p>Không. Sync dừng trước khi áp phần chính, nên bản cũ vẫn chạy.</p></details>
+    </div>
+  </section>
+
+
+  <section class="lesson" id="argocd-debug" data-part="3 · Argo CD (GitOps)" data-title="Debug Argo CD: đọc lỗi và sửa" data-minutes="15" data-practice="30" data-updated="2026-12-23" data-done="false" data-summary="Nhìn hai trạng thái để biết hỏng ở chặng nào, bảng lỗi thật và cách sửa, app kẹt Progressing vì Ingress, và xóa Application cho đúng.">
+    <div class="callout note" data-title="Cần nhớ — đọc trạng thái trước, tìm nguyên nhân sau">    <ul>
+    <li><code>Unknown</code> → Argo CD <strong>không đọc hoặc không build được Git</strong>.</li>
+    <li><code>OutOfSync</code> và sync báo Failed → <strong>API server từ chối</strong> YAML.</li>
+    <li><code>Synced</code> mà không <code>Healthy</code> → Argo CD xong việc rồi, <strong>app có lỗi</strong>. Quay về bài 8.</li>
+    </ul></div>
+
+    <h2>Hỏng ở chặng nào?</h2>
+    <p>Từ Git tới một Pod chạy được có ba chặng: <em>đọc Git</em> → <em>áp lên cluster</em> → <em>app khởi động</em>. Bài 8 mình học debug chặng cuối. Argo CD thêm hai chặng phía trước, và may là hai trạng thái Sync/Health cho biết ngay đang kẹt ở đâu:</p>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 300" role="img" aria-label="Cây quyết định khi một Application có vấn đề"><defs><marker id="gx12h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="acc" x="250" y="14" width="220" height="44" rx="8"/>
+<text x="360.0" y="32.0" class="b" text-anchor="middle">argocd app get &lt;tên&gt;</text>
+<text x="360.0" y="49.0" class="s" text-anchor="middle">đọc Sync Status trước</text>
+<rect class="warn" x="14" y="96" width="216" height="44" rx="8"/>
+<text x="122.0" y="122.5" class="b" text-anchor="middle">Unknown</text>
+<rect class="box" x="14" y="160" width="216" height="70" rx="8"/>
+<text x="122.0" y="182.5" class="b" text-anchor="middle">Không đọc được Git</text>
+<text x="122.0" y="199.5" class="s" text-anchor="middle">Sai path, nhánh, quyền,</text>
+<text x="122.0" y="216.5" class="s" text-anchor="middle">hoặc kustomize lỗi</text>
+<rect class="ok" x="14" y="250" width="216" height="36" rx="8"/>
+<text x="122.0" y="272.5" class="b" text-anchor="middle">Xem CONDITION</text>
+<path class="ln" d="M122,140 V156" marker-end="url(#gx12h)"/>
+<path class="ln-a" d="M122,230 V246" marker-end="url(#gx12a)"/>
+<rect class="warn" x="252" y="96" width="216" height="44" rx="8"/>
+<text x="360.0" y="122.5" class="b" text-anchor="middle">OutOfSync, sync hỏng</text>
+<rect class="box" x="252" y="160" width="216" height="70" rx="8"/>
+<text x="360.0" y="182.5" class="b" text-anchor="middle">API server từ chối</text>
+<text x="360.0" y="199.5" class="s" text-anchor="middle">Thiếu namespace, field</text>
+<text x="360.0" y="216.5" class="s" text-anchor="middle">không sửa được, hook lỗi</text>
+<rect class="ok" x="252" y="250" width="216" height="36" rx="8"/>
+<text x="360.0" y="272.5" class="b" text-anchor="middle">Xem cột MESSAGE</text>
+<path class="ln" d="M360,140 V156" marker-end="url(#gx12h)"/>
+<path class="ln-a" d="M360,230 V246" marker-end="url(#gx12a)"/>
+<rect class="warn" x="490" y="96" width="216" height="44" rx="8"/>
+<text x="598.0" y="122.5" class="b" text-anchor="middle">Synced, chưa Healthy</text>
+<rect class="box" x="490" y="160" width="216" height="70" rx="8"/>
+<text x="598.0" y="182.5" class="b" text-anchor="middle">Đã giống Git, app hỏng</text>
+<text x="598.0" y="199.5" class="s" text-anchor="middle">Image sai, probe lỗi,</text>
+<text x="598.0" y="216.5" class="s" text-anchor="middle">Ingress chưa có địa chỉ</text>
+<rect class="ok" x="490" y="250" width="216" height="36" rx="8"/>
+<text x="598.0" y="272.5" class="b" text-anchor="middle">Quay về bài 8: Debug</text>
+<path class="ln" d="M598,140 V156" marker-end="url(#gx12h)"/>
+<path class="ln-a" d="M598,230 V246" marker-end="url(#gx12a)"/>
+<path class="ln" d="M300,58 L126,92" marker-end="url(#gx12h)"/>
+<path class="ln" d="M360,58 V92" marker-end="url(#gx12h)"/>
+<path class="ln" d="M420,58 L594,92" marker-end="url(#gx12h)"/>
+      </svg>
+      <figcaption>Đọc hai trạng thái trước để biết hỏng ở chặng nào, rồi mới tìm nguyên nhân.</figcaption>
+    </figure>
+    <p>Một lệnh là đủ để bắt đầu, vì nó in cả trạng thái, <code>CONDITION</code> lẫn <code>MESSAGE</code> của từng object:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app get shop-api-dev</pre></div>
+
+    <h2>Chặng 1: Unknown, không đọc được Git</h2>
+    <p>Mình cố tình gõ sai <code>path</code> để xem:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app get shop-api-dev
+...
+Sync Status:        <span class="err">Unknown</span>
+Health Status:      <span class="hl">Healthy</span>
+
+CONDITION        MESSAGE
+ComparisonError  Failed to load target state: failed to generate manifest for source 1 of 1: rpc error: code = Unknown desc = <span class="err">shop-api/overlays/dve: app path does not exist</span></pre></div>
+    <p>Câu lỗi dài, nhưng chỉ cần đọc <strong>phần cuối cùng</strong>. Để ý Health vẫn ghi <code>Healthy</code>: đừng để màu xanh đánh lừa. App đang chạy thì vẫn chạy, nhưng từ giờ mọi commit đều không tới được cluster.</p>
+    <table>
+    <thead><tr><th>Phần cuối của lỗi</th><th>Nguyên nhân</th><th>Sửa</th></tr></thead>
+    <tbody>
+    <tr><td><code>app path does not exist</code></td><td>Sai <code>path</code>, hoặc chưa push thư mục đó</td><td>So <code>path</code> với cây thư mục trên GitHub</td></tr>
+    <tr><td><code>unable to resolve 'mian' to a commit SHA</code></td><td>Sai tên nhánh ở <code>targetRevision</code></td><td>Sửa tên nhánh</td></tr>
+    <tr><td><code>authentication required: Repository not found</code></td><td>Repo private chưa có token, hoặc sai URL</td><td>Thêm repo như bài 21</td></tr>
+    <tr><td><code>kustomize build … failed exit status 1: … did not find expected '-' indicator</code></td><td>YAML hỏng, thường do thụt lề</td><td>Chạy <code>kubectl kustomize</code> trên máy, sửa tới khi ra YAML</td></tr>
+    <tr><td><code>InvalidSpecError: … do not match any of the allowed destinations in project</code></td><td>Project không cho đặt vào namespace này</td><td>Đổi namespace, hoặc nhờ người quản project mở thêm</td></tr>
+    </tbody>
+    </table>
+
+    <h2>Chặng 2: sync Failed, API server từ chối</h2>
+    <p>Đọc cột <code>MESSAGE</code> của object bị lỗi. Ví dụ mình đổi nhãn trong <code>selector</code> của Deployment:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app get shop-api-dev
+...
+apps  Deployment  shop-dev  shop-api  OutOfSync  Healthy  error when patching "/dev/shm/3815927569": Deployment.apps "shop-api" is invalid: spec.selector: Invalid value: {"matchLabels":{"app":"shop"}}: <span class="err">field is immutable</span></pre></div>
+    <table>
+    <thead><tr><th>Lỗi</th><th>Nghĩa là</th><th>Sửa</th></tr></thead>
+    <tbody>
+    <tr><td><code>namespaces "…" not found</code></td><td>Namespace chưa có</td><td><code>CreateNamespace=true</code> (bài 18)</td></tr>
+    <tr><td><code>field is immutable</code></td><td>Trường không cho sửa sau khi tạo: <code>selector</code> của Deployment, template của Job</td><td>Trả lại giá trị cũ, hoặc đặt tên mới cho object. Xóa object cũ để tạo lại thì có downtime</td></tr>
+    <tr><td><code>PreSync … Job has reached the specified backoff limit</code></td><td>Hook thất bại</td><td>Đọc log của Job đó: <code>kubectl logs job/db-migrate -n shop-dev</code></td></tr>
+    <tr><td><code>waiting for completion of hook …</code></td><td>Hook chưa xong. Nếu quá lâu thì nó treo</td><td>Xem Pod của Job; dừng lượt sync bằng <code>argocd app terminate-op</code></td></tr>
+    <tr><td><code>Make sure the "…" CRD is installed on the destination cluster</code></td><td>Dùng một loại object mà CRD chưa cài</td><td>Cài operator có CRD đó trước</td></tr>
+    </tbody>
+    </table>
+    <div class="callout warning" data-title="Đã push bản sửa mà lỗi cũ vẫn còn">    <p>Sync tự động hỏng thì Argo CD tự thử lại 5 lần, mỗi lần chờ lâu hơn (<code>Retrying attempt #1 at…</code>). Trong lúc đó nó vẫn cầm <strong>commit cũ</strong>, nên bản sửa vừa push chưa được áp và thông báo lỗi cũ vẫn nằm đó. Dừng lượt cũ đi: <code>argocd app terminate-op shop-api-dev</code>.</p></div>
+
+    <h2>Chặng 3: Synced nhưng Progressing hoặc Degraded</h2>
+    <p>Mở cây object xem <strong>ô nào đỏ hoặc xanh dương</strong>. Trên CLI:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app get shop-api-prod --output tree
+...
+Deployment/shop-api                   Synced  <span class="hl">Progressing</span>
+├─ReplicaSet/shop-api-6bd65bf844              Healthy
+│ ├─Pod/shop-api-6bd65bf844-hxx96             Healthy
+│ └─...
+└─ReplicaSet/shop-api-c4dd8bdcb               Progressing
+  └─Pod/shop-api-c4dd8bdcb-x4q97              <span class="err">Degraded</span></pre></div>
+    <p>Lần xuống tới Pod hỏng rồi thì làm y như bài 8: <code>describe</code>, <code>logs</code>. Trên web, bấm vào Pod đó sẽ có sẵn tab EVENTS và LOGS.</p>
+
+    <h3>App chạy ngon mà cứ Progressing mãi: thủ phạm là Ingress</h3>
+    <p>Rất hay gặp trên kind. Nếu cài Traefik mà <strong>không có</strong> mấy dòng <code>valuesObject</code> ở bài 20, rồi thêm một Ingress vào overlay dev, thì mọi thứ chạy được, nhưng:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ argocd app get shop-api-dev
+...
+Health Status:      <span class="hl">Progressing</span>
+apps               Deployment  shop-dev  shop-api  Synced  Healthy
+networking.k8s.io  Ingress     shop-dev  shop-api  Synced  <span class="hl">Progressing</span>
+
+$ kubectl get ingress -n shop-dev
+NAME       CLASS     HOSTS            ADDRESS   PORTS   AGE
+shop-api   traefik   shop-dev.local   <span class="hl">       </span>   80      15s</pre></div>
+    <p>Argo CD chỉ coi Ingress là khỏe khi cột <code>ADDRESS</code> có giá trị. Trên cloud, load balancer điền địa chỉ vào đó. Trên kind không có load balancer nên cột này trống mãi, và Service kiểu <code>LoadBalancer</code> của Traefik cũng kẹt ở <code>&lt;pending&gt;</code> vì cùng lý do. Mấy dòng ở bài 20 chính là để chữa chuyện này: đổi Service sang <code>ClusterIP</code>, và bảo Traefik cứ điền <code>localhost</code>. Có chúng rồi thì:</p>
+    <div class="term" data-title="zsh — k8s-lab"><pre>$ kubectl get ingress -n shop-dev
+NAME       CLASS     HOSTS            ADDRESS     PORTS   AGE
+shop-api   traefik   shop-dev.local   <span class="ok">localhost</span>   80      35s
+
+$ kubectl get applications -n argocd shop-api-dev
+NAME           SYNC STATUS   HEALTH STATUS
+shop-api-dev   Synced        <span class="ok">Healthy</span></pre></div>
+    <p>Bài học chung: <em>Progressing mãi không hết</em> thường có nghĩa là một object đang chờ ai đó điền vào <code>status</code>, mà người đó không tồn tại.</p>
+
+    <h2>OutOfSync hoài, sync bao nhiêu lần cũng vậy</h2>
+    <p>Chạy <code>argocd app diff</code> xem đúng trường nào khác, rồi tra:</p>
+    <table>
+    <thead><tr><th>Diff cho thấy</th><th>Nguyên nhân</th><th>Sửa</th></tr></thead>
+    <tbody>
+    <tr><td><code>replicas</code></td><td>HPA đang quản số Pod</td><td>Bỏ <code>replicas</code> khỏi Git (bài 19)</td></tr>
+    <tr><td>Object chỉ có ở cluster, <code>requires pruning</code></td><td>Git đã bỏ, prune đang tắt</td><td>Bật <code>prune</code>, hoặc sync <code>--prune</code></td></tr>
+    <tr><td>Trường mình không hề viết</td><td>Một controller khác tự thêm vào (service mesh, webhook)</td><td><code>ignoreDifferences</code> đúng trường đó</td></tr>
+    <tr><td>Cảnh báo <code>SharedResourceWarning</code></td><td>Hai Application cùng quản một object</td><td>Để một Application quản thôi (bài 18)</td></tr>
+    </tbody>
+    </table>
+
+    <h2>Khi cần đào sâu hơn</h2>
+    <div class="term" data-title="zsh — k8s-lab"><pre># YAML mà Argo CD build ra từ Git
+$ argocd app manifests shop-api-dev
+
+# bỏ cả bộ nhớ tạm, build lại từ đầu
+$ argocd app get shop-api-dev --hard-refresh
+
+# lỗi đọc Git, build YAML
+$ kubectl logs -n argocd deploy/argocd-repo-server --tail=50
+
+# lỗi so sánh, sync
+$ kubectl logs -n argocd argocd-application-controller-0 --tail=50</pre></div>
+    <p><code>--hard-refresh</code> cần khi thứ mình trỏ tới đổi nội dung mà Git của mình không đổi, ví dụ một Helm chart bị phát hành đè lên cùng số phiên bản.</p>
+
+    <h2>Xóa Application cho đúng</h2>
+    <p>Cùng một lệnh xóa, hai kết quả trái ngược, tùy Application có <strong>finalizer</strong> hay không:</p>
+    <table>
+    <thead><tr><th>Application</th><th><code>kubectl delete application</code></th></tr></thead>
+    <tbody>
+    <tr><td>Không có finalizer (như file ở bài 18)</td><td>Chỉ mất tờ phiếu. <strong>App vẫn chạy</strong>, không còn ai quản</td></tr>
+    <tr><td>Có <code>resources-finalizer.argocd.argoproj.io</code></td><td><strong>Mất cả app</strong>: Deployment, Service, ConfigMap</td></tr>
+    </tbody>
+    </table>
+    <p>Application do ApplicationSet sinh ra mặc định <strong>có</strong> finalizer. Xóa bằng web hay <code>argocd app delete</code> mặc định cũng xóa cả app. Muốn giữ app thì chọn <em>Non-Cascading</em> trên web, hoặc <code>argocd app delete &lt;tên&gt; --cascade=false</code>.</p>
+    <div class="callout warning" data-title="Mình đã bị dính chỗ này">    <p>Mình xóa một Application có finalizer trong lúc YAML trong repo đang hỏng. Lệnh xóa treo mãi. Argo CD phải build được YAML mới biết cần dọn những gì, mà build thì đang lỗi. Hai cách thoát: sửa repo cho build được rồi chờ, hoặc gỡ finalizer (<code>kubectl patch application &lt;tên&gt; -n argocd --type merge -p '{"metadata":{"finalizers":null}}'</code>) và tự dọn object còn lại.</p></div>
+
+    <h2>Thí nghiệm: tự gây ba lỗi</h2>
+    <p>Mỗi lỗi push một lần, đoán trạng thái <em>trước khi</em> nhìn, rồi revert trước khi sang lỗi tiếp theo. Lỗi 2 cần thêm <code>terminate-op</code> cho cả <code>shop-api-dev</code> lẫn <code>shop-api-prod</code>, vì mình sửa ở base:</p>
+    <ol>
+    <li>Trong overlay dev, đổi <code>resources: - ../../base</code> thành <code>- ../../bse</code>. Kẹt ở chặng nào?</li>
+    <li>Đổi <code>app: shop-api</code> trong <code>selector</code> và nhãn của base. Lỗi nói gì?</li>
+    <li>Đổi <code>path: /readyz</code> thành <code>/khong-co</code>. Bao lâu thì thành <code>Degraded</code>?</li>
+    </ol>
+    <p>Đáp án: 1. <code>Unknown</code>, kustomize build lỗi. 2. Sync Failed, <code>field is immutable</code>. 3. <code>Synced</code> + <code>Progressing</code>, sau 10 phút thành <code>Degraded</code>.</p>
+
+    <h2>Tự kiểm tra</h2>
+    <div class="qa-list">
+      <details><summary>App báo Unknown nhưng Health vẫn Healthy. Có cần lo không?</summary><p>Có. App đang chạy thì chưa sao, nhưng Argo CD không đọc được Git nữa nên mọi thay đổi, kể cả bản vá gấp, đều không lên được.</p></details>
+      <details><summary>Ingress kẹt Progressing trên kind dù curl vào vẫn được. Vì sao?</summary><p>Argo CD chờ status của Ingress có địa chỉ. kind không có load balancer để điền vào đó. Cấu hình ingress controller tự điền một địa chỉ.</p></details>
+      <details><summary>Xóa một Application, làm sao biết app có bị xóa theo không?</summary><p>Xem finalizer: có resources-finalizer.argocd.argoproj.io thì xóa cả app. Application do ApplicationSet sinh ra mặc định có.</p></details>
+      <details><summary>Sync báo field is immutable. Vì sao Argo CD không tự giải quyết?</summary><p>Kubernetes không cho sửa trường đó trên object đang tồn tại. Cách duy nhất là xóa rồi tạo lại, tức là có downtime, nên phải do người quyết định.</p></details>
+    </div>
+  </section>
+
+
+  <section class="lesson" id="argocd-ghep-lai" data-part="3 · Argo CD (GitOps)" data-title="Ghép lại: từ cluster trống tới GitOps" data-minutes="15" data-practice="50" data-updated="2026-12-23" data-done="false" data-summary="Dựng cả hệ thống từ số 0 bằng một file root, diễn tập ra bản mới, rollback và mất cluster, kèm checklist cho ngày đầu đi làm.">
+    <div class="callout note" data-title="Mục tiêu bài này">    <p>Bắt đầu với một cluster trống, kết thúc với <code>shop-api</code> chạy ở dev và prod, Traefik ở cổng, tất cả nằm trong Git. Mỗi bước chỉ có việc cần làm và cách kiểm tra. Vướng ở đâu thì quay lại đúng bài đó.</p></div>
+
+    <h2>Bước 0: Cluster trống</h2>
+    <div class="term" data-title="zsh"><pre>$ kind delete cluster --name lab &amp;&amp; kind create cluster --name lab</pre></div>
+
+    <h2>Bước 1: Repo ở trạng thái cuối</h2>
+<pre data-file="k8s-lab"><code class="language-text">k8s-lab/
+├── bootstrap/root.yaml              ← thứ duy nhất áp bằng tay
+├── argocd/
+│   ├── shop-appset.yaml             ← bài 20
+│   └── traefik.yaml                 ← bài 20
+└── shop-api/
+    ├── base/                        ← có secretRef (bài 21)
+    └── overlays/
+        ├── dev/  kustomization.yaml, ingress.yaml
+        └── prod/ kustomization.yaml, ingress.yaml</code></pre>
+    <p>Hai thứ mới. Thứ nhất, Ingress cho từng môi trường (bản prod đổi host thành <code>shop.local</code>), nhớ thêm <code>- ingress.yaml</code> vào <code>resources</code> của overlay:</p>
+<pre data-file="shop-api/overlays/dev/ingress.yaml"><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shop-api
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: shop-dev.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: shop-api
+                port:
+                  number: 80</code></pre>
+    <p>Thứ hai, <strong>root Application</strong>: một Application trông coi thư mục chứa các Application khác. Đây là App of Apps ở bài 20.</p>
+<pre data-file="bootstrap/root.yaml"><code class="language-yaml">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/&lt;tai-khoan&gt;/k8s-lab.git
+    targetRevision: main
+    path: argocd
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true</code></pre>
+    <figure class="diagram">
+      <svg class="dg" viewBox="0 0 720 214" role="img" aria-label="Một root Application dựng lại toàn bộ cluster"><defs><marker id="gx13h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="gx13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker></defs>
+<rect class="acc" x="14" y="72" width="136" height="64" rx="8"/>
+<text x="82.0" y="100.0" class="b" text-anchor="middle">kubectl apply</text>
+<text x="82.0" y="117.0" class="s m" text-anchor="middle">root.yaml</text>
+<rect class="acc" x="196" y="72" width="132" height="64" rx="8"/>
+<text x="262.0" y="91.5" class="b" text-anchor="middle">root</text>
+<text x="262.0" y="108.5" class="s" text-anchor="middle">Application, đọc</text>
+<text x="262.0" y="125.5" class="s" text-anchor="middle">thư mục argocd/</text>
+<rect class="box" x="376" y="20" width="148" height="58" rx="8"/>
+<text x="450.0" y="45.0" class="b" text-anchor="middle">shop-appset.yaml</text>
+<text x="450.0" y="62.0" class="s" text-anchor="middle">ApplicationSet</text>
+<rect class="box" x="376" y="136" width="148" height="58" rx="8"/>
+<text x="450.0" y="161.0" class="b" text-anchor="middle">traefik.yaml</text>
+<text x="450.0" y="178.0" class="s" text-anchor="middle">Application (Helm)</text>
+<rect class="ok" x="570" y="14" width="136" height="40" rx="8"/>
+<text x="638.0" y="38.5" class="b m" text-anchor="middle">shop-api-dev</text>
+<rect class="warn" x="570" y="62" width="136" height="40" rx="8"/>
+<text x="638.0" y="86.5" class="b m" text-anchor="middle">shop-api-prod</text>
+<rect class="ok" x="570" y="145" width="136" height="40" rx="8"/>
+<text x="638.0" y="169.5" class="b m" text-anchor="middle">traefik</text>
+<path class="ln-a" d="M150,104 H192" marker-end="url(#gx13a)"/>
+<path class="ln-a" d="M328,94 L372,56" marker-end="url(#gx13a)"/>
+<path class="ln-a" d="M328,114 L372,158" marker-end="url(#gx13a)"/>
+<path class="ln-a" d="M524,44 L566,34" marker-end="url(#gx13a)"/>
+<path class="ln-a" d="M524,54 L566,78" marker-end="url(#gx13a)"/>
+<path class="ln-a" d="M524,165 H566" marker-end="url(#gx13a)"/>
+      </svg>
+      <figcaption>Áp tay đúng một file. Phần còn lại Argo CD tự dựng theo Git.</figcaption>
+    </figure>
+    <p>Qua mấy bài thí nghiệm, repo dễ còn sót đồ. Đưa về đúng trạng thái này:</p>
+    <ul>
+    <li><code>overlays/</code> chỉ còn <code>dev</code> và <code>prod</code>, không còn <code>staging</code>.</li>
+    <li>Không còn <code>db-migrate.yaml</code> trong overlay dev, cả file lẫn dòng trong <code>resources</code>.</li>
+    <li>Không còn <code>argocd/shop-api-dev.yaml</code> và <code>argocd/shop-api-prod.yaml</code>.</li>
+    <li>Base có <code>secretRef</code>. Prod đặt lại <code>newTag: 6.7.0</code>, để lát nữa có cái mà nâng cấp.</li>
+    </ul>
+    <p>✓ Kiểm tra: <code>kubectl kustomize shop-api/overlays/dev</code> và <code>…/prod</code> đều ra YAML. Commit, push.</p>
+
+    <h2>Bước 2: Cài Argo CD</h2>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ kubectl create namespace argocd
+$ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
+$ kubectl wait -n argocd --for=condition=Available deployment --all --timeout=300s
+deployment.apps/argocd-applicationset-controller condition met
+...
+deployment.apps/argocd-server condition met</pre></div>
+    <p>✓ Kiểm tra: <code>kubectl get pods -n argocd</code> ra 7 Pod, đều <code>1/1 Running</code>. (Chờ <em>Deployment</em> chứ không chờ <em>Pod</em>: ngay sau khi apply thì Pod chưa kịp sinh ra, <code>kubectl wait pod --all</code> sẽ báo <code>no matching resources found</code>.)</p>
+
+    <p>Cluster mới nên đăng nhập cũ của CLI không dùng được nữa. Dùng luôn quyền kubectl cho nhanh (bài 17):</p>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ kubectl config set-context --current --namespace=argocd
+Context "kind-lab" modified.
+
+$ argocd login --core
+Context 'kubernetes' updated</pre></div>
+
+    <h2>Bước 3: Những thứ không nằm trong Git</h2>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ kubectl create namespace shop-dev
+$ kubectl create namespace shop-prod
+$ kubectl create secret generic shop-api-secret -n shop-dev --from-literal=DB_PASSWORD='mat-khau-dev'
+$ kubectl create secret generic shop-api-secret -n shop-prod --from-literal=DB_PASSWORD='mat-khau-prod'
+
+# nếu repo đã để private (bài 21), dán lại token chỉ đọc
+$ argocd repo add https://github.com/&lt;tai-khoan&gt;/k8s-lab.git --username git</pre></div>
+    <p>Danh sách này càng ngắn càng tốt. Ở công ty, External Secrets rút nó xuống còn đúng một thứ: chìa khóa vào kho secret.</p>
+
+    <h2>Bước 4: Áp một file, rồi ngồi nhìn</h2>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ kubectl apply -f bootstrap/root.yaml
+application.argoproj.io/root created
+
+$ kubectl get applications -n argocd --watch
+NAME            SYNC STATUS   HEALTH STATUS
+root            Synced        Healthy
+shop-api-dev    OutOfSync     Missing
+shop-api-prod   OutOfSync     Missing
+shop-api-dev    Synced        Progressing
+shop-api-prod   Synced        Progressing
+traefik         OutOfSync     Missing
+traefik         Synced        Progressing
+shop-api-prod   Synced        <span class="ok">Healthy</span>
+shop-api-dev    Synced        <span class="ok">Healthy</span>
+traefik         Synced        <span class="ok">Healthy</span></pre></div>
+    <p>✓ Kiểm tra: bốn app đều <code>Synced</code> và <code>Healthy</code>. Rồi gọi thử qua cửa trước:</p>
+    <div class="term" data-title="terminal 2"><pre>$ kubectl port-forward -n traefik service/traefik 8000:80</pre></div>
+    <div class="term" data-title="zsh — kind-lab"><pre>$ curl -s -H "Host: shop-dev.local" localhost:8000 | grep -E 'version|message'
+  "version": "6.7.1",
+  "message": "Shop API - dev",
+
+$ curl -s -H "Host: shop.local" localhost:8000 | grep -E 'version|message'
+  "version": "6.7.0",
+  "message": "Shop API - prod",</pre></div>
+
+    <h2>Bước 5: Ba buổi diễn tập</h2>
+    <h3>Ra bản mới</h3>
+    <p>Mở PR đổi <code>newTag</code> của prod từ <code>6.7.0</code> sang <code>6.7.1</code>, merge, refresh. ✓ <code>curl</code> ra <code>"version": "6.7.1"</code>.</p>
+    <h3>Ra bản lỗi</h3>
+    <p>Đổi sang <code>6.7.99</code>, push. ✓ App <code>Progressing</code> nhưng <code>curl</code> vẫn trả lời bình thường. Rồi <code>git revert</code>. ✓ <code>Healthy</code> trở lại.</p>
+    <h3>Mất cả cluster</h3>
+    <p>Buổi diễn tập đáng làm nhất. Xóa cluster, rồi làm lại đúng bước 0, 2, 3, 4:</p>
+    <div class="term" data-title="zsh"><pre>$ kind delete cluster --name lab
+Deleting cluster "lab" ...</pre></div>
+    <p>Mình đo hai lần trên laptop: <strong>khoảng hai phút rưỡi</strong> (149 và 157 giây) từ lúc xóa cluster tới khi cả bốn app <code>Healthy</code>, phần lớn là chờ tải image. Không phải nhớ đã từng <code>kubectl apply</code> những gì, vì tất cả nằm trong Git. Đây là câu trả lời cho nỗi lo “cluster hỏng thì sao” ở bài 16. Một lưu ý quan trọng: Git chỉ dựng lại <em>cấu hình</em>. <strong>Dữ liệu</strong> trong database phải có backup riêng.</p>
+
+    <h2>Checklist trước khi dùng cho production</h2>
+    <ul>
+    <li>Ghim phiên bản: Argo CD, Helm chart, image tag. Không <code>stable</code>, không <code>latest</code>, không <code>*</code>.</li>
+    <li>Repo cấu hình tách khỏi repo code, nhánh <code>main</code> bắt buộc PR và có người duyệt.</li>
+    <li>Prod bật <code>prune</code> và <code>selfHeal</code>; database thì <code>Prune=false</code>.</li>
+    <li>ApplicationSet của prod có <code>preserveResourcesOnDeletion: true</code>.</li>
+    <li>Không có Secret dạng thường trong Git, kể cả trong lịch sử.</li>
+    <li>Có thông báo về Slack khi app <code>Degraded</code> hoặc sync hỏng. Không ai ngồi nhìn giao diện cả ngày.</li>
+    <li>Team không dùng project <code>default</code>; mỗi team một project, giới hạn repo và namespace.</li>
+    <li>User <code>admin</code> đã tắt, mọi người đăng nhập qua SSO.</li>
+    </ul>
+
+    <h2>Ngày đầu ở team đã có Argo CD</h2>
+    <p>Phần lớn trường hợp mình không phải cài gì, chỉ cần biết hỏi gì:</p>
+    <ol>
+    <li>Repo cấu hình nằm ở đâu? App của mình ở thư mục nào? (Mở app trên web, ô <em>Repository</em> và <em>Path</em> có câu trả lời.)</li>
+    <li>Prod sync tự động hay có người bấm? Ai duyệt PR?</li>
+    <li>Bản mới lên dev bằng cách nào: CI tự commit, hay mình sửa tay?</li>
+    <li>Secret lấy từ đâu? Muốn thêm một biến bí mật thì làm gì?</li>
+    <li>App lỗi thì báo ở kênh nào?</li>
+    </ol>
+
+    <h2>Bản đồ: gặp thì tra</h2>
+    <p>Đây là phần 20% ít dùng hơn. Chưa cần học, chỉ cần biết tên để tra khi gặp đúng bài toán:</p>
+    <table>
+    <thead><tr><th>Gặp bài toán</th><th>Tra từ khóa</th><th>Là gì</th></tr></thead>
+    <tbody>
+    <tr><td>Nhiều team chung một Argo CD, cần chia quyền</td><td><strong>AppProject</strong>, RBAC</td><td>Giới hạn repo, namespace, loại object cho từng nhóm app</td></tr>
+    <tr><td>Trong một app, thứ này phải lên trước thứ kia</td><td><strong>Sync wave</strong></td><td>Annotation đánh số thứ tự; số nhỏ lên trước, chờ khỏe rồi tới số sau</td></tr>
+    <tr><td>Chạy kiểm tra sau khi deploy</td><td><strong>PostSync hook</strong></td><td>Như PreSync ở bài 21, nhưng chạy khi app đã <code>Healthy</code></td></tr>
+    <tr><td>Cấm deploy cuối tuần, cấm giờ cao điểm</td><td><strong>Sync window</strong></td><td>Lịch cho phép hoặc chặn sync</td></tr>
+    <tr><td>Báo Slack khi hỏng</td><td><strong>Notifications</strong></td><td>Có sẵn trong bản cài, chỉ cần khai kênh và điều kiện</td></tr>
+    <tr><td>Một Argo CD quản nhiều cluster</td><td><code>argocd cluster add</code>, <strong>cluster generator</strong></td><td>Khai thêm cluster; ApplicationSet sinh app cho từng cluster</td></tr>
+    <tr><td>Môi trường tạm cho mỗi PR</td><td><strong>Pull request generator</strong></td><td>ApplicationSet sinh app theo danh sách PR đang mở</td></tr>
+    <tr><td>Đẩy bản mới cho 10% người dùng trước</td><td><strong>Argo Rollouts</strong></td><td>Canary và blue-green, dự án riêng</td></tr>
+    <tr><td>Không muốn CI commit tag</td><td><strong>Argo CD Image Updater</strong></td><td>Theo dõi registry, tự cập nhật tag</td></tr>
+    <tr><td>Chart ở một repo, values ở repo khác</td><td><strong>Multiple sources</strong></td><td>Một Application lấy từ nhiều nguồn</td></tr>
+    </tbody>
+    </table>
+
+    <h2>Tự kiểm tra</h2>
+    <div class="qa-list">
+      <details><summary>Áp một file root.yaml mà ra cả hệ thống. Chuỗi sự kiện là gì?</summary><p>root đọc thư mục argocd/, tạo ApplicationSet và Application traefik. ApplicationSet đọc các thư mục overlay, sinh shop-api-dev và shop-api-prod. Mỗi Application lại áp Deployment, Service, Ingress của nó.</p></details>
+      <details><summary>Những gì không khôi phục được từ Git khi mất cluster?</summary><p>Dữ liệu trong database và volume, cùng với secret tạo tay. Cần backup dữ liệu và một kho secret bên ngoài.</p></details>
+      <details><summary>Thêm một app mới tên shop-web vào hệ thống này cần làm gì?</summary><p>Tạo shop-web/base và shop-web/overlays/dev, prod rồi push. ApplicationSet tự sinh shop-web-dev và shop-web-prod.</p></details>
+    </div>
+
+    <h2>Hỏi AI để đi sâu hơn</h2>
+    <ul>
+    <li>“Viết AppProject cho team shop: chỉ được lấy từ repo k8s-lab, chỉ được đặt vào namespace shop-*, không được tạo ClusterRole. Giải thích từng dòng.”</li>
+    <li>“Cấu hình Argo CD Notifications gửi Slack khi app Degraded hoặc sync thất bại. Token Slack để ở đâu cho đúng?”</li>
+    <li>“Deploy database, rồi migration, rồi app bằng sync wave và hook. Vẽ thứ tự chạy và chuyện gì xảy ra khi từng bước hỏng.”</li>
+    </ul>
+    <div class="callout tip" data-title="Xong Phần 3">    <p>Từ bài 1 tới đây là trọn một vòng: hiểu Kubernetes giữ app chạy thế nào, tự viết cấu hình, rồi để Git điều khiển tất cả. Làm bài quiz bên dưới để xem mình nắm được phần “vì sao” tới đâu.</p></div>
+  </section>
+
+  <section class="lesson" id="quiz-argocd" data-kind="quiz" data-part="3 · Argo CD (GitOps)" data-title="Quiz: Argo CD và GitOps" data-minutes="10" data-practice="0" data-updated="2026-12-23" data-done="false" data-summary="10 câu hỏi “tại sao” ôn bài 16 tới 23.">
+<div class="quiz">
+<div class="q">
+<p class="q-text">Tại sao mô hình pull (Argo CD) an toàn hơn để CI chạy <code>kubectl apply</code>?</p>
+<ul class="q-opts">
+<li data-correct>Quyền vào cluster chỉ nằm trong cluster; CI lộ token cũng không chạm được vào production.</li>
+<li>Argo CD mã hóa toàn bộ YAML trước khi áp, còn <code>kubectl</code> thì gửi YAML dạng đọc được.</li>
+<li>Argo CD chạy nhanh hơn CI nên kẻ tấn công có ít thời gian hơn để chen vào giữa.</li>
+<li>CI không hỗ trợ nhiều cluster cùng lúc, nên phải mở thêm cổng ra ngoài Internet.</li>
+</ul>
+<div class="q-why"><p>Với push, mọi thứ chạy được trong CI đều dùng được chìa khóa production: một thư viện độc hại, một PR lạ. Với pull, CI chỉ ghi được vào Git, và Git có người duyệt. Chìa khóa cluster không bao giờ ra khỏi cluster.</p><p class="q-ref">Ôn lại: <a href="#argocd-gitops">GitOps và Argo CD là gì</a></p></div>
+</div>
+<div class="q">
+<p class="q-text">Tại sao một app có thể <code>Synced</code> mà vẫn không chạy được?</p>
+<ul class="q-opts">
+<li>Vì Argo CD chỉ kiểm tra app một lần duy nhất ngay sau khi sync rồi ngừng theo dõi.</li>
+<li>Vì <code>Synced</code> chỉ nói Git đã được tải về, chưa nói gì tới chuyện áp lên cluster.</li>
+<li data-correct>Vì <code>Synced</code> chỉ so cluster với Git; nếu Git ghi sai image thì cluster cũng sai y như vậy.</li>
+<li>Vì Argo CD mất tới 10 phút để tính lại trạng thái <code>Synced</code> sau mỗi lần deploy.</li>
+</ul>
+<div class="q-why"><p>Sync và Health trả lời hai câu hỏi khác nhau. Sync: cluster có giống Git không? Health: app có chạy không? Làm đúng theo một bản vẽ sai vẫn là làm đúng. Vì vậy sau khi deploy phải nhìn cả hai.</p><p class="q-ref">Ôn lại: <a href="#argocd-gitops">GitOps và Argo CD là gì</a></p></div>
+</div>
+<div class="q">
+<p class="q-text">Tại sao Argo CD mặc định không tự xóa object mà Git đã bỏ?</p>
+<ul class="q-opts">
+<li>Vì Kubernetes không cho phép chương trình bên trong cluster xóa object của namespace khác.</li>
+<li data-correct>Vì xóa nhầm khó cứu hơn tạo nhầm, nên phải có người cho phép bằng <code>prune</code>.</li>
+<li>Vì object đã bỏ khỏi Git vẫn có thể còn được dùng để rollback về các commit cũ hơn.</li>
+<li>Vì Argo CD không có cách nào biết object nào trên cluster là do nó tạo ra trước đó.</li>
+</ul>
+<div class="q-why"><p>Tạo thừa một ConfigMap thì vô hại, xóa nhầm một PVC thì mất dữ liệu. Argo CD chọn mặc định an toàn: báo <code>requires pruning</code> rồi chờ. Nó biết rõ object nào của mình nhờ annotation <code>tracking-id</code>.</p><p class="q-ref">Ôn lại: <a href="#argocd-application">Application đầu tiên: từ Git lên cluster</a></p></div>
+</div>
+<div class="q">
+<p class="q-text">Tại sao Argo CD từ chối <code>argocd app rollback</code> khi auto-sync đang bật?</p>
+<ul class="q-opts">
+<li>Vì lịch sử các lần sync chỉ được lưu lại khi app ở chế độ sync bằng tay.</li>
+<li>Vì rollback cần quyền admin, còn auto-sync chạy bằng một tài khoản có ít quyền hơn.</li>
+<li>Vì Kubernetes không cho đổi image của Deployment hai lần liên tiếp trong thời gian ngắn.</li>
+<li data-correct>Vì Git vẫn ghi bản lỗi, nên vừa rollback xong auto-sync sẽ áp bản lỗi trở lại.</li>
+</ul>
+<div class="q-why"><p>Khi Git là nguồn sự thật, sửa ở cluster chỉ là sửa phần ngọn. Lần so sánh tiếp theo sẽ thấy “khác Git” và đưa về đúng như Git, tức là bản lỗi. Vì vậy rollback trong GitOps là <code>git revert</code>: sửa ở gốc, có luôn lịch sử và lý do.</p><p class="q-ref">Ôn lại: <a href="#argocd-auto-sync">Auto-sync, prune, self-heal và rollback</a></p></div>
+</div>
+<div class="q">
+<p class="q-text">Đưa lên một image không tồn tại, tại sao người dùng vẫn vào app bình thường?</p>
+<ul class="q-opts">
+<li>Vì Argo CD kiểm tra image có tồn tại hay không trước khi cho phép bắt đầu sync.</li>
+<li data-correct>Vì rolling update giữ Pod cũ phục vụ cho tới khi có Pod mới sẵn sàng.</li>
+<li>Vì <code>selfHeal</code> phát hiện Pod lỗi và tự quay về phiên bản trước đó.</li>
+<li>Vì Service tự động chuyển traffic sang môi trường dev trong lúc chờ sửa lỗi.</li>
+</ul>
+<div class="q-why"><p>Đây là công của Deployment (bài 4), không phải của Argo CD. Pod mới không bao giờ <code>Ready</code> nên Pod cũ không bị tắt. <code>selfHeal</code> không giúp gì ở đây: cluster đang giống hệt Git, không có gì để “heal”.</p><p class="q-ref">Ôn lại: <a href="#argocd-auto-sync">Auto-sync, prune, self-heal và rollback</a></p></div>
+</div>
+<div class="q">
+<p class="q-text">Dùng HPA cùng <code>selfHeal</code>, tại sao phải bỏ <code>replicas</code> khỏi Git?</p>
+<ul class="q-opts">
+<li data-correct>Vì hai bên cùng ghi một trường: HPA đổi số Pod, Argo CD lại kéo về số trong Git.</li>
+<li>Vì HPA chỉ hoạt động với những Deployment chưa từng được khai báo số Pod ban đầu.</li>
+<li>Vì Argo CD không đọc được trường <code>replicas</code> khi trong namespace có object HPA.</li>
+<li>Vì số Pod ghi trong Git sẽ được cộng dồn với số Pod mà HPA tính ra mỗi lần sync.</li>
+</ul>
+<div class="q-why"><p>Nguyên tắc chung: mỗi trường chỉ nên có một người quản. HPA quản số Pod theo tải, nên Git không được ghi số đó nữa. Nếu không sửa được YAML thì dùng <code>ignoreDifferences</code> để Argo CD nhường.</p><p class="q-ref">Ôn lại: <a href="#argocd-auto-sync">Auto-sync, prune, self-heal và rollback</a></p></div>
+</div>
+<div class="q">
+<p class="q-text">Tại sao nên để mỗi môi trường là một thư mục thay vì một nhánh Git?</p>
+<ul class="q-opts">
+<li>Vì Argo CD chỉ theo dõi được nhánh <code>main</code>, không đọc được các nhánh khác.</li>
+<li>Vì mỗi nhánh cần một cluster riêng, còn các thư mục thì dùng chung được một cluster.</li>
+<li data-correct>Vì khác biệt giữa các môi trường nằm cùng một chỗ, dễ so sánh và không phải merge qua lại.</li>
+<li>Vì Kustomize chỉ build được những overlay nằm trên cùng nhánh với file cấu hình của Argo CD.</li>
+</ul>
+<div class="q-why"><p>Argo CD theo dõi nhánh nào cũng được. Vấn đề nằm ở con người: hai nhánh sống lâu sẽ lệch nhau ở cả chỗ nên khác lẫn chỗ không nên khác. Với thư mục, mở hai overlay cạnh nhau là thấy hết, và đưa bản mới lên prod là PR một dòng.</p><p class="q-ref">Ôn lại: <a href="#argocd-nhieu-moi-truong">Dev và prod: ApplicationSet và Helm</a></p></div>
+</div>
+<div class="q">
+<p class="q-text">Tại sao tag image nên là commit SHA thay vì <code>latest</code> khi dùng GitOps?</p>
+<ul class="q-opts">
+<li>Vì registry tự xóa các image mang tag <code>latest</code> sau một thời gian nhất định.</li>
+<li>Vì image mang tag <code>latest</code> luôn nặng hơn do chứa mọi phiên bản cũ bên trong.</li>
+<li>Vì Argo CD từ chối sync những Deployment có dùng tag <code>latest</code> trong YAML.</li>
+<li data-correct>Vì với <code>latest</code>, Git không đổi khi có bản mới, nên không có gì để sync hay revert.</li>
+</ul>
+<div class="q-why"><p>GitOps chỉ thấy những gì đổi trong Git. Tag cố định theo SHA làm mỗi bản mới thành một commit: biết đang chạy code nào, ai đưa lên, và quay lại được. Với <code>latest</code>, cùng một YAML nhưng hôm nay và ngày mai chạy hai thứ khác nhau.</p><p class="q-ref">Ôn lại: <a href="#argocd-quy-trinh">Quy trình thật: CI, repo private và secret</a></p></div>
+</div>
+<div class="q">
+<p class="q-text">Tại sao không commit Secret của Kubernetes vào Git, kể cả repo private?</p>
+<ul class="q-opts">
+<li>Vì Argo CD không sync được object loại Secret nên app sẽ thiếu biến môi trường.</li>
+<li>Vì Secret bị giới hạn dung lượng, còn Git thì không kiểm soát được dung lượng file.</li>
+<li data-correct>Vì base64 ai cũng đọc ngược được, và giá trị đó nằm lại mãi trong lịch sử Git.</li>
+<li>Vì mỗi lần sync, Argo CD sẽ sinh lại giá trị ngẫu nhiên mới cho mọi Secret trong Git.</li>
+</ul>
+<div class="q-why"><p>base64 là cách <em>viết lại</em>, không phải mã hóa. Ai clone được repo, kể cả người đã nghỉ việc hay một công cụ CI, đều đọc được. Xóa ở commit sau cũng vô ích vì lịch sử còn đó. Trong Git chỉ để bản mã hóa (Sealed Secrets) hoặc lời chỉ đường tới kho secret (External Secrets).</p><p class="q-ref">Ôn lại: <a href="#argocd-quy-trinh">Quy trình thật: CI, repo private và secret</a></p></div>
+</div>
+<div class="q">
+<p class="q-text">App báo <code>Unknown</code> nhưng Health vẫn xanh. Tại sao vẫn phải xử lý sớm?</p>
+<ul class="q-opts">
+<li data-correct>Vì Argo CD không đọc được Git nữa, nên mọi bản vá sau này đều không lên được cluster.</li>
+<li>Vì sau 10 phút ở trạng thái <code>Unknown</code>, Argo CD sẽ tự xóa app khỏi cluster.</li>
+<li>Vì <code>Unknown</code> nghĩa là app đã ngừng chạy nhưng giao diện web chưa kịp cập nhật.</li>
+<li>Vì ở trạng thái này, các Pod sẽ không được Kubernetes khởi động lại khi gặp lỗi.</li>
+</ul>
+<div class="q-why"><p>App đang chạy thì Kubernetes vẫn lo như thường, nên người dùng chưa thấy gì. Nhưng đường từ Git tới cluster đã đứt, và mình chỉ phát hiện ra lúc cần vá gấp nhất. Đó là lý do nên có thông báo khi sync hỏng.</p><p class="q-ref">Ôn lại: <a href="#argocd-debug">Debug Argo CD: đọc lỗi và sửa</a></p></div>
+</div>
+</div>
+  </section>
 </main>
 </body>
 </html>
