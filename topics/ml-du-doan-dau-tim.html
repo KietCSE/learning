@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261220">
-<script src="../assets/common.js?v=20261220"></script>
-<script src="../assets/data.js?v=20261220"></script>
+<link rel="stylesheet" href="../assets/style.css?v=20261220-2">
+<script src="../assets/common.js?v=20261220-2"></script>
+<script src="../assets/data.js?v=20261220-2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="../assets/topic.js?v=20261220"></script>
+<script src="../assets/topic.js?v=20261220-2"></script>
 </head>
 <body data-topic="ml-du-doan-dau-tim">
 <main id="lessons">
@@ -940,6 +940,7 @@ memory usage: 33.3 KB</pre></div>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 3 – Preparation for Exploratory Data Analysis:</strong> Examining Missing Values · Examining Unique Values.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-nan">ô trống rõ ràng</a> · <a href="#st-thieu-an">thiếu bị giấu</a> · <a href="#st-nguong-thieu">ngưỡng thiếu bao nhiêu thì điền / bỏ</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Vì sao phải kiểm tra trước</h2>
     <p>Model học đúng những gì có trong dữ liệu, kể cả lỗi. Nếu huyết áp của một bệnh nhân bị nhập nhầm thành 0, model sẽ coi đó là sự thật và học theo. Trong nghề có câu <strong>“garbage in, garbage out”</strong>: dữ liệu rác vào thì kết quả rác ra.</p>
@@ -1061,6 +1062,7 @@ target                      2</pre></div>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 3 – Preparation for Exploratory Data Analysis:</strong> Separating variables (Numeric or Categorical) · Examining Statistics of Variables.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#sotay-15-phut">đọc dataset trong 15 phút</a> · <a href="#st-nguong-skew">ngưỡng skew</a> · <a href="#st-ma-nhom">mã nhóm trông như số</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Vì sao phải tách hai loại biến</h2>
     <p>Trong code backend, mình không cộng hai mã bưu điện với nhau dù chúng là số. Với dữ liệu cũng vậy: phép tính nào có nghĩa phụ thuộc vào <strong>ý nghĩa</strong> của cột, không phải kiểu lưu trữ. Việc tách ảnh hưởng tới mọi bước sau:</p>
@@ -1309,6 +1311,7 @@ print(round(df.loc[df["chol"] &lt; 564, "chol"].skew(), 3))</code></pre>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 4 – EDA, Uni-variate Analysis:</strong> Numeric Variables (Analysis with Distplot): Lesson 1 · Lesson 2.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#sotay-hinh-dang">5 hình dạng phân phối</a> · <a href="#st-nguong-outlier">ngưỡng outlier</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Vì sao xem từng biến một mình trước</h2>
     <p>Bài 6 đã <em>đoán</em> hình dạng của từng cột từ vài con số thống kê. Con số tóm tắt che mất chi tiết: hai cột có cùng mean và std vẫn có thể trông hoàn toàn khác nhau. Vẽ ra là cách kiểm chứng. Cụ thể mình cần biết ba điều trước khi đi tiếp:</p>
@@ -1425,6 +1428,7 @@ oldpeak 0–1,5 : 71.9 % | bằng 0: 99 người | trên 4: 5 người</pre></di
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 4 – EDA, Uni-variate Analysis:</strong> Categoric Variables (Analysis with Pie Chart): Lesson 1 · Lesson 2 · Examining the Missing Data According to the Analysis Result.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-thieu-an">thiếu bị giấu</a> · <a href="#st-nhom-hiem">nhóm hiếm</a> · <a href="#st-nguong-target">ngưỡng lệch class</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Vì sao và các bước chuẩn</h2>
     <p>Với biến phân loại không có “hình dạng phân phối” để xem. Câu hỏi đổi thành: <strong>có những nhóm nào, mỗi nhóm bao nhiêu người?</strong> Từ đó biết ba điều:</p>
@@ -1649,6 +1653,7 @@ thal
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 5 – EDA, Bi-variate Analysis:</strong> Numeric Variables – Target Variable (Analysis with FacetGrid): Lesson 1 · Lesson 2.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-nguong-r">ngưỡng tương quan với target</a> · <a href="#st-qua-tot">feature “tốt bất thường”</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Vì sao cần phân tích hai biến</h2>
     <p>Phần 4 cho biết mỗi cột trông thế nào. Nhưng một cột có phân phối đẹp vẫn có thể vô dụng cho việc dự đoán. Câu hỏi của phần 5: <strong>trong 13 feature, cột nào thực sự giúp phân biệt nhóm 0 với nhóm 1?</strong> Trả lời được thì:</p>
@@ -1784,6 +1789,7 @@ target    1.000</pre></div>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 5 – EDA, Bi-variate Analysis:</strong> Categoric Variables – Target Variable (Analysis with Count Plot): Lesson 1 · Lesson 2.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-nhom-hiem">nhóm hiếm</a> · <a href="#st-nhan">nhãn đáng ngờ</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Các bước chuẩn</h2>
     <ol>
@@ -1940,6 +1946,7 @@ target     1.000</pre></div>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 5 – EDA, Bi-variate Analysis:</strong> Examining Numeric Variables Among Themselves (Analysis with Pair Plot): Lesson 1 · Lesson 2.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-trung-feature">feature trùng thông tin</a> · <a href="#st-hai-dinh">hai đỉnh</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Vì sao xem các feature với nhau</h2>
     <p>Hai bài trước so feature với target. Bài này so <strong>feature với feature</strong>, vì ba lý do:</p>
@@ -2024,6 +2031,7 @@ oldpeak  0.21    0.19  0.05    -0.34     1.00</pre></div>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 5 – EDA, Bi-variate Analysis:</strong> Feature Scaling with the Robust Scaler Method · Creating a New DataFrame with the Melt() Function · Numerical - Categorical Variables (Analysis with Swarm Plot): Lesson 1 · Lesson 2 · Numerical - Categorical Variables (Analysis with Box Plot): Lesson 1 · Lesson 2.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-thang-do">thang đo chênh nhau</a> · <a href="#st-outlier">outlier</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Mục tiêu và các bước chuẩn</h2>
     <p>Còn một loại cặp chưa xem: <strong>biến số × biến phân loại</strong>. Ví dụ: nhịp tim tối đa của người có đau khi gắng sức khác người không đau thế nào? Khóa học muốn vẽ cả 5 biến số cạnh nhau trong một hình, tách màu theo nhóm. Để làm được cần ba bước chuẩn bị:</p>
@@ -2185,6 +2193,7 @@ fbs
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 5 – EDA, Bi-variate Analysis:</strong> Relationships between variables (Analysis with Heatmap): Lesson 1 · Lesson 2.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-nguong-rff">ngưỡng tương quan giữa feature</a> · <a href="#st-trung-feature">feature trùng thông tin</a> · <a href="#st-qua-tot">nghi leakage</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Vì sao kết thúc EDA bằng heatmap</h2>
     <p>Bốn bài trước xem từng loại cặp một. Heatmap gom tất cả vào <strong>một hình</strong>: 14 cột cho 91 cặp khác nhau. Đây là bước tổng kết của EDA, và là chỗ đưa ra quyết định đầu tiên ảnh hưởng tới model: giữ cột nào.</p>
@@ -2398,6 +2407,7 @@ print(np.allclose(df_new2.corr(), df[df_new2.columns].corr()))</code></pre>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 6 – Preparation for Modelling:</strong> Dropping Columns with Low Correlation · Visualizing Outliers.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#sotay-khong-chac">thí nghiệm: bỏ 3 cột có thật sự giúp?</a> · <a href="#st-outlier">outlier</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Vì sao cần cả một phần để chuẩn bị</h2>
     <p>Thuật toán ML là những phép tính trên số, và chúng có những “khẩu vị” riêng:</p>
@@ -2510,6 +2520,7 @@ plt.show()</code></pre>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 6 – Preparation for Modelling:</strong> Dealing with Outliers – Trtbps Variable: Lesson 1 · Lesson 2 · Dealing with Outliers – Thalach Variable · Dealing with Outliers – Oldpeak Variable.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#sotay-outlier">sơ đồ quyết định khi gặp outlier</a> · <a href="#st-nguong-outlier">ngưỡng outlier</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Các bước chuẩn để xử lý outlier</h2>
     <ol>
@@ -2663,6 +2674,7 @@ sau khi kẹp về 10: 10.0</pre></div>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 6 – Preparation for Modelling:</strong> Determining Distributions of Numeric Variables · Transformation Operations on Unsymmetrical Data.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#sotay-hinh-dang">5 hình dạng phân phối</a> · <a href="#st-so-0">cột nhiều số 0</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Vì sao phân phối lệch là vấn đề</h2>
     <p>Hình dung chấm điểm nhân viên theo “số năm kinh nghiệm × hệ số”. Nếu phần lớn có 1–5 năm nhưng vài người có 40 năm, thì với cùng một hệ số, nhóm 40 năm chi phối hoàn toàn. Logistic Regression và SVM tính đúng kiểu đó: <code>trọng số × giá trị</code>. Một cột có đuôi dài làm vài bệnh nhân có ảnh hưởng quá lớn lên trọng số của cả cột.</p>
@@ -2763,6 +2775,7 @@ df.head(3)</code></pre>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 6 – Preparation for Modelling:</strong> Applying One Hot Encoding Method to Categorical Variables.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-ma-nhom">mã nhóm trông như số</a> · <a href="#st-nhieu-nhom">quá nhiều nhóm</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Các bước chuẩn để mã hóa biến phân loại</h2>
     <ol>
@@ -2865,6 +2878,7 @@ df_copy[["cp_1", "cp_2", "cp_3"]].head()</code></pre>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 6 – Preparation for Modelling:</strong> Feature Scaling with the Robust Scaler Method for Machine Learning Algorithms.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-thang-do">thang đo chênh nhau</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Các bước chuẩn để scale</h2>
     <ol>
@@ -2958,6 +2972,7 @@ scaler  : <span class="hl">0.581818</span></pre></div>
       </ul>
     </div>
     <div class="callout tip" data-title="Bài giảng tương ứng trong khóa Udemy"><p><strong>Section 6 – Preparation for Modelling:</strong> Separating Data into Test and Training Set.</p></div>
+    <div class="callout tip" data-title="Tra nhanh trong sổ tay"><p><a href="#st-lech-class">lệch class</a> · <a href="#st-trung-dong">dòng trùng giữa train và test</a> (<a href="#so-tay-du-lieu">bài 30</a>).</p></div>
 
     <h2>Các bước chuẩn để chia dữ liệu</h2>
     <ol>
@@ -4780,6 +4795,225 @@ xác suất nhóm 1: 0.012</pre></div>
       <details><summary>Muốn xem một biến số khác nhau thế nào giữa các nhóm của một biến phân loại thì dùng biểu đồ gì?</summary><p>Box plot (hoặc swarm plot với dữ liệu nhỏ).</p></details>
       <details><summary>Ba con số nào nên có trong báo cáo kết quả?</summary><p>Điểm cross-validation kèm độ lệch chuẩn, điểm trên test, và mức baseline để so.</p></details>
       <details><summary>Gặp model đạt 100% trên train thì nghĩ tới gì đầu tiên?</summary><p>Overfitting. Kiểm tra điểm cross-validation; nếu thấp hơn hẳn thì giảm độ phức tạp của model.</p></details>
+    </div>
+  </section>
+
+  <section class="lesson" id="so-tay-du-lieu" data-part="8 · Conclusion" data-title="Sổ tay đọc dữ liệu: dấu hiệu, ngưỡng và hành động" data-minutes="25" data-practice="10" data-updated="2026-12-20" data-done="false" data-summary="Bài tra cứu cho EDA: đọc một dataset mới trong 15 phút, bảng ngưỡng tốt / chấp nhận / đáng lo, 19 tình huống hay gặp kèm cách nhận diện và hành động, và áp vào dataset tim.">
+    <div class="callout note" data-title="Cần nhớ">
+      <ul>
+        <li>EDA không có đáp án đúng tuyệt đối. Người có kinh nghiệm dùng một bộ <strong>ngưỡng tham khảo</strong> và một danh sách <strong>tình huống quen</strong>; bài này viết hai thứ đó ra giấy.</li>
+        <li>Ngưỡng giống <strong>khoảng tham chiếu</strong> trên phiếu xét nghiệm: vượt ngưỡng nghĩa là “cần xem kỹ”, không phải “chắc chắn sai”.</li>
+        <li>Mỗi phát hiện đi theo ba câu: <strong>thật hay lỗi?</strong> · <strong>model sắp dùng có nhạy với nó không?</strong> · <strong>có bao nhiêu?</strong></li>
+        <li>Phân vân giữa hai cách xử lý thì <strong>làm cả hai và so bằng cross-validation</strong>. Đây là cách thay kinh nghiệm bằng bằng chứng.</li>
+      </ul>
+    </div>
+    <div class="callout tip" data-title="Cách dùng bài này"><p>Đây là bài <strong>tra cứu</strong>, không cần đọc một lèo. Đọc lướt một lần cho biết có gì, rồi quay lại mỗi khi gặp một dataset mới hoặc một biểu đồ không biết đọc thế nào. Các bài EDA (bài 5–19) đều có dòng “Tra nhanh” trỏ thẳng tới mục liên quan ở đây.</p></div>
+
+    <h2 id="sotay-vi-sao">Vì sao EDA thấy mông lung</h2>
+    <p>Ở các bài trước, mỗi biểu đồ đều có lời giải thích sẵn cho dataset tim. Nhưng khi tự mở một dataset mới, câu hỏi thật là: <em>skew 0,8 là nhiều hay ít? 3% outlier thì sao? Thiếu 20% thì điền hay bỏ cột?</em> Không có định lý nào trả lời, nên người mới thấy mông lung.</p>
+    <p>Ví von: bác sĩ đọc phiếu xét nghiệm không cần “kinh nghiệm 20 năm” để biết cholesterol 300 là cao, vì phiếu có in sẵn <strong>khoảng tham chiếu</strong>. Kinh nghiệm chỉ cần cho phần sau: cao vì sao, và có cần điều trị không. EDA cũng vậy:</p>
+    <ul>
+      <li><strong>Phần đóng hộp được</strong>: ngưỡng tham khảo, các tình huống hay gặp, dấu hiệu nhận diện. Bài này gom lại.</li>
+      <li><strong>Phần cần phán đoán</strong>: giá trị lạ là thật hay lỗi, ngưỡng nào hợp với bài toán này. Phần này có quy trình để tự kiểm chứng (mục <a href="#sotay-khong-chac">Khi không chắc</a>), không phải đoán mò.</li>
+    </ul>
+
+    <h2 id="sotay-15-phut">Đọc một dataset mới trong 15 phút</h2>
+    <p>Thứ tự dưới đây đi từ “file có đọc đúng không” tới “cột nào liên quan tới target”. Mỗi bước dùng kết quả của bước trước, nên đừng nhảy cóc.</p>
+    <table>
+      <thead><tr><th>#</th><th>Lệnh</th><th>Tìm gì</th><th>Bài</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>df.head()</code>, <code>df.shape</code></td><td>File đọc đúng chưa (dấu phân cách, dòng tiêu đề); có cột ID không; đơn vị đo.</td><td><a href="#nap-du-lieu">4</a></td></tr>
+        <tr><td>2</td><td><code>df.info()</code>, <code>df.isnull().sum()</code></td><td>Kiểu dữ liệu (số bị lưu thành chữ?), ô trống rõ ràng.</td><td><a href="#nap-du-lieu">4</a>, <a href="#gia-tri-thieu">5</a></td></tr>
+        <tr><td>3</td><td><code>df.nunique()</code></td><td>Cột nào là mã nhóm; cột hằng số; cột ID (số giá trị = số dòng); số nhóm có khớp tài liệu không.</td><td><a href="#gia-tri-thieu">5</a></td></tr>
+        <tr><td>4</td><td><code>df.duplicated().sum()</code></td><td>Dòng trùng nhau.</td><td>bài này</td></tr>
+        <tr><td>5</td><td><code>df.describe()</code></td><td>Checklist 4 câu: giá trị vô lý, chênh thang đo, đuôi dài / outlier, cột gần hằng số.</td><td><a href="#loai-bien">6</a></td></tr>
+        <tr><td>6</td><td><code>value_counts()</code> từng cột phân loại</td><td>Mã lạ (thiếu bị giấu), nhóm hiếm.</td><td><a href="#bien-phan-loai">8</a></td></tr>
+        <tr><td>7</td><td><code>df["target"].value_counts(normalize=True)</code></td><td>Target có lệch không: quyết định metric và cách chia.</td><td><a href="#bien-phan-loai">8</a></td></tr>
+        <tr><td>8</td><td>Histogram từng biến số</td><td>Hình dạng: đối xứng, lệch, nhiều số 0, hai đỉnh.</td><td><a href="#bien-so">7</a></td></tr>
+        <tr><td>9</td><td>Phân phối theo target, <code>pd.crosstab</code></td><td>Feature nào tách được hai nhóm; tỷ lệ chứ không phải số lượng.</td><td><a href="#so-vs-target">9</a>, <a href="#phan-loai-vs-target">10</a></td></tr>
+        <tr><td>10</td><td><code>df.corr()</code> + heatmap</td><td>Feature trùng thông tin; feature “tốt bất thường” với target.</td><td><a href="#heatmap">13</a></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Đầu ra của 15 phút này</strong> không phải biểu đồ, mà là một danh sách “phát hiện → hành động dự kiến”, giống mục “Kết luận rút ra” cuối mỗi bài EDA. Mục <a href="#sotay-khong-chac">Khi không chắc</a> có mẫu bảng để ghi.</p>
+
+    <h2 id="sotay-nguong">Bảng ngưỡng tham khảo</h2>
+    <p>Các con số dưới đây là <strong>quy ước hay dùng trong ngành</strong> (rule of thumb), đủ để bạn có điểm tựa khi chưa có kinh nghiệm. Cột cuối nói nên làm gì khi rơi vào vùng đáng lo.</p>
+    <table>
+      <thead><tr><th>Đo cái gì</th><th>Ổn</th><th>Chấp nhận, ghi chú lại</th><th>Đáng lo → làm gì</th></tr></thead>
+      <tbody>
+        <tr id="st-nguong-skew"><td><strong>Độ lệch</strong><br><code>skew()</code></td><td>|skew| &lt; 0,5: gần đối xứng</td><td>0,5–1: lệch vừa. Thường để nguyên.</td><td>&gt; 1: lệch mạnh. Với model tuyến tính: xem có outlier không, rồi thử log / căn bậc hai. Cây không cần.</td></tr>
+        <tr id="st-nguong-outlier"><td><strong>Outlier</strong><br>quy tắc IQR</td><td>Không điểm nào ngoài [Q1 − 1,5·IQR, Q3 + 1,5·IQR]</td><td>Dưới ~1% số dòng nằm ngoài: xem từng điểm, hỏi “thật hay lỗi”.</td><td>Ngoài 3·IQR là cực đoan. Trên ~5% số dòng: thường không phải outlier mà là đuôi của phân phối → biến đổi, đừng xóa.</td></tr>
+        <tr><td><strong>z-score</strong></td><td>|z| ≤ 2</td><td>2–3: khá xa (khóa học dùng ngưỡng 2, khá khắt khe).</td><td>|z| &gt; 3: rất xa, với dữ liệu gần hình chuông. Cột lệch thì tin IQR hơn.</td></tr>
+        <tr id="st-nguong-thieu"><td><strong>Thiếu dữ liệu</strong><br>% ô trống mỗi cột</td><td>&lt; 5%: điền median (số) hoặc mode (phân loại)</td><td>5–30%: điền và thêm một cột cờ “bị thiếu” (0/1), vì việc thiếu có thể mang thông tin.</td><td>&gt; 40–50%: cân nhắc bỏ cột, hoặc chỉ giữ cột cờ. Thiếu ở target: bỏ dòng đó.</td></tr>
+        <tr id="st-nguong-target"><td><strong>Tỷ lệ target</strong><br>nhóm nhỏ nhất</td><td>≥ 40%: cân bằng</td><td>20–40%: lệch nhẹ. Chia có <code>stratify</code>, xem thêm recall / precision.</td><td>&lt; 20%: bỏ accuracy làm thước đo chính, dùng recall, precision, F1, AUC; cân nhắc <code>class_weight="balanced"</code>. &lt; 5%: bài toán “tìm cái hiếm”.</td></tr>
+        <tr id="st-nguong-r"><td><strong>Tương quan feature–target</strong><br>|r| Pearson</td><td>0,4–0,6: vừa · &gt; 0,6: mạnh</td><td>0,2–0,4: yếu nhưng vẫn có thể có ích khi kết hợp.</td><td>&lt; 0,2: rất yếu, ứng viên bỏ (kiểm lại bằng cross-validation). <strong>&gt; 0,9: nghi leakage</strong>, hỏi cột đó sinh ra từ đâu.</td></tr>
+        <tr id="st-nguong-rff"><td><strong>Tương quan feature–feature</strong></td><td>&lt; 0,6</td><td>0,6–0,8: để ý, ghi chú.</td><td>&gt; 0,8–0,9: trùng thông tin (multicollinearity). Với model tuyến tính, giữ một cột.</td></tr>
+        <tr id="st-nguong-nhom"><td><strong>Nhóm trong cột phân loại</strong></td><td>Mỗi nhóm ≥ 5% và ≥ ~30 dòng</td><td>Nhóm nhỏ hơn: ghi chú “kết luận kém tin cậy”.</td><td>Vài dòng: đừng kết luận từ tỷ lệ của nhóm; gộp vào nhóm gần nghĩa hoặc nhóm “khác”.</td></tr>
+        <tr><td><strong>Số nhóm</strong> (cardinality)</td><td>2–10: one-hot thoải mái</td><td>10–30: one-hot được, ngó số cột sinh ra.</td><td>Hàng chục–hàng trăm (mã tỉnh, mã sản phẩm): gộp nhóm hiếm, hoặc tìm hiểu target encoding / frequency encoding.</td></tr>
+        <tr><td><strong>Cột gần hằng số</strong></td><td>Nhóm lớn nhất &lt; 95%</td><td>95–99%: rất ít thông tin, ghi chú.</td><td>&gt; 99% hoặc <code>nunique() == 1</code>: bỏ.</td></tr>
+        <tr id="st-nguong-dong"><td><strong>Số dòng so với số feature</strong></td><td>Nhiều chục dòng của nhóm nhỏ hơn cho mỗi feature</td><td>Khoảng 10 dòng của nhóm nhỏ hơn cho mỗi feature (quy tắc EPV hay dùng với Logistic Regression): vừa đủ.</td><td>Ít hơn: ưu tiên model đơn giản, ít feature, regularization, và luôn dùng cross-validation.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning" data-title="Ngưỡng là khoảng tham chiếu, không phải luật"><p>Ba thứ làm ngưỡng dịch đi: <strong>lĩnh vực</strong> (dữ liệu y tế, con người thì |r| = 0,4 đã đáng kể; dữ liệu vật lý thì thấp), <strong>cỡ dữ liệu</strong> (dữ liệu nhỏ thì bảo thủ hơn: ít xóa, ít feature), và <strong>model</strong> (cây gần như không quan tâm lệch, outlier, thang đo). Khi một con số nằm sát ranh giới, đừng cãi nhau về ngưỡng: thử cả hai cách và để cross-validation trả lời.</p></div>
+
+    <h2 id="sotay-hinh-dang">Nhận diện hình dạng phân phối</h2>
+    <p>Hầu hết cột số rơi vào một trong năm hình dưới đây. Mỗi hình có một dấu hiệu bằng số để đoán trước khi vẽ, và một hướng xử lý quen thuộc.</p>
+    <figure class="diagram"><svg class="dg" viewBox="0 0 720 200" role="img" aria-label="Năm hình dạng phân phối hay gặp"><rect class="box" x="14" y="8" width="128" height="148" rx="8"/><text x="78.0" y="26" class="b" text-anchor="middle">Đối xứng</text><polyline class="ln-a" points="22.0,117.7 22.6,117.6 23.1,117.6 23.7,117.5 24.2,117.5 24.8,117.4 25.4,117.4 25.9,117.3 26.5,117.2 27.0,117.2 27.6,117.1 28.2,117.0 28.7,116.9 29.3,116.7 29.8,116.6 30.4,116.5 31.0,116.3 31.5,116.2 32.1,116.0 32.6,115.8 33.2,115.6 33.8,115.4 34.3,115.1 34.9,114.9 35.4,114.6 36.0,114.3 36.6,114.0 37.1,113.6 37.7,113.3 38.2,112.9 38.8,112.5 39.4,112.0 39.9,111.6 40.5,111.1 41.0,110.5 41.6,110.0 42.2,109.4 42.7,108.7 43.3,108.1 43.8,107.4 44.4,106.6 45.0,105.9 45.5,105.0 46.1,104.2 46.6,103.3 47.2,102.4 47.8,101.4 48.3,100.4 48.9,99.3 49.4,98.2 50.0,97.1 50.6,95.9 51.1,94.6 51.7,93.4 52.2,92.1 52.8,90.7 53.4,89.3 53.9,87.9 54.5,86.5 55.0,85.0 55.6,83.5 56.2,81.9 56.7,80.3 57.3,78.7 57.8,77.1 58.4,75.5 59.0,73.8 59.5,72.1 60.1,70.4 60.6,68.7 61.2,67.1 61.8,65.4 62.3,63.7 62.9,62.0 63.4,60.3 64.0,58.6 64.6,57.0 65.1,55.4 65.7,53.8 66.2,52.3 66.8,50.7 67.4,49.3 67.9,47.8 68.5,46.5 69.0,45.1 69.6,43.9 70.2,42.7 70.7,41.5 71.3,40.5 71.8,39.5 72.4,38.5 73.0,37.7 73.5,36.9 74.1,36.3 74.6,35.7 75.2,35.2 75.8,34.7 76.3,34.4 76.9,34.2 77.4,34.0 78.0,34.0 78.6,34.0 79.1,34.2 79.7,34.4 80.2,34.7 80.8,35.2 81.4,35.7 81.9,36.3 82.5,36.9 83.0,37.7 83.6,38.5 84.2,39.5 84.7,40.5 85.3,41.5 85.8,42.7 86.4,43.9 87.0,45.1 87.5,46.5 88.1,47.8 88.6,49.3 89.2,50.7 89.8,52.3 90.3,53.8 90.9,55.4 91.4,57.0 92.0,58.6 92.6,60.3 93.1,62.0 93.7,63.7 94.2,65.4 94.8,67.1 95.4,68.7 95.9,70.4 96.5,72.1 97.0,73.8 97.6,75.5 98.2,77.1 98.7,78.7 99.3,80.3 99.8,81.9 100.4,83.5 101.0,85.0 101.5,86.5 102.1,87.9 102.6,89.3 103.2,90.7 103.8,92.1 104.3,93.4 104.9,94.6 105.4,95.9 106.0,97.1 106.6,98.2 107.1,99.3 107.7,100.4 108.2,101.4 108.8,102.4 109.4,103.3 109.9,104.2 110.5,105.0 111.0,105.9 111.6,106.6 112.2,107.4 112.7,108.1 113.3,108.7 113.8,109.4 114.4,110.0 115.0,110.5 115.5,111.1 116.1,111.6 116.6,112.0 117.2,112.5 117.8,112.9 118.3,113.3 118.9,113.6 119.4,114.0 120.0,114.3 120.6,114.6 121.1,114.9 121.7,115.1 122.2,115.4 122.8,115.6 123.4,115.8 123.9,116.0 124.5,116.2 125.0,116.3 125.6,116.5 126.2,116.6 126.7,116.7 127.3,116.9 127.8,117.0 128.4,117.1 129.0,117.2 129.5,117.2 130.1,117.3 130.6,117.4 131.2,117.4 131.8,117.5 132.3,117.5 132.9,117.6 133.4,117.6 134.0,117.7"/><line class="ln" x1="22" y1="118" x2="134" y2="118"/><line class="ln-a dash" x1="78.0" y1="32" x2="78.0" y2="118"/><line class="ln" x1="78.0" y1="32" x2="78.0" y2="118"/><text x="78.0" y="136" class="s" text-anchor="middle">mean ≈ median</text><text x="78.0" y="150" class="s a" text-anchor="middle">age</text><rect class="box" x="157" y="8" width="128" height="148" rx="8"/><text x="221.0" y="26" class="b" text-anchor="middle">Lệch phải</text><polyline class="ln-a" points="165.0,118.0 165.6,116.8 166.1,114.6 166.7,111.8 167.2,108.6 167.8,105.1 168.4,101.4 168.9,97.6 169.5,93.8 170.0,89.9 170.6,86.1 171.2,82.4 171.7,78.8 172.3,75.2 172.8,71.8 173.4,68.5 174.0,65.4 174.5,62.4 175.1,59.5 175.6,56.8 176.2,54.3 176.8,52.0 177.3,49.8 177.9,47.7 178.4,45.8 179.0,44.1 179.6,42.5 180.1,41.1 180.7,39.8 181.2,38.7 181.8,37.7 182.4,36.8 182.9,36.1 183.5,35.4 184.0,34.9 184.6,34.6 185.2,34.3 185.7,34.1 186.3,34.0 186.8,34.0 187.4,34.1 188.0,34.3 188.5,34.5 189.1,34.9 189.6,35.3 190.2,35.8 190.8,36.3 191.3,36.9 191.9,37.5 192.4,38.2 193.0,39.0 193.6,39.7 194.1,40.6 194.7,41.4 195.2,42.3 195.8,43.3 196.4,44.2 196.9,45.2 197.5,46.2 198.0,47.2 198.6,48.2 199.2,49.3 199.7,50.4 200.3,51.4 200.8,52.5 201.4,53.6 202.0,54.7 202.5,55.8 203.1,56.9 203.6,58.0 204.2,59.2 204.8,60.3 205.3,61.4 205.9,62.5 206.4,63.6 207.0,64.6 207.6,65.7 208.1,66.8 208.7,67.9 209.2,68.9 209.8,70.0 210.4,71.0 210.9,72.0 211.5,73.0 212.0,74.0 212.6,75.0 213.2,76.0 213.7,77.0 214.3,77.9 214.8,78.8 215.4,79.8 216.0,80.7 216.5,81.6 217.1,82.4 217.6,83.3 218.2,84.2 218.8,85.0 219.3,85.8 219.9,86.6 220.4,87.4 221.0,88.2 221.6,88.9 222.1,89.7 222.7,90.4 223.2,91.1 223.8,91.8 224.4,92.5 224.9,93.2 225.5,93.8 226.0,94.5 226.6,95.1 227.2,95.7 227.7,96.3 228.3,96.9 228.8,97.5 229.4,98.0 230.0,98.6 230.5,99.1 231.1,99.6 231.6,100.1 232.2,100.6 232.8,101.1 233.3,101.6 233.9,102.1 234.4,102.5 235.0,103.0 235.6,103.4 236.1,103.8 236.7,104.2 237.2,104.6 237.8,105.0 238.4,105.4 238.9,105.7 239.5,106.1 240.0,106.4 240.6,106.8 241.2,107.1 241.7,107.4 242.3,107.7 242.8,108.1 243.4,108.3 244.0,108.6 244.5,108.9 245.1,109.2 245.6,109.5 246.2,109.7 246.8,110.0 247.3,110.2 247.9,110.4 248.4,110.7 249.0,110.9 249.6,111.1 250.1,111.3 250.7,111.5 251.2,111.7 251.8,111.9 252.4,112.1 252.9,112.3 253.5,112.5 254.0,112.6 254.6,112.8 255.2,113.0 255.7,113.1 256.3,113.3 256.8,113.4 257.4,113.6 258.0,113.7 258.5,113.8 259.1,114.0 259.6,114.1 260.2,114.2 260.8,114.3 261.3,114.5 261.9,114.6 262.4,114.7 263.0,114.8 263.6,114.9 264.1,115.0 264.7,115.1 265.2,115.2 265.8,115.3 266.4,115.4 266.9,115.4 267.5,115.5 268.0,115.6 268.6,115.7 269.2,115.8 269.7,115.8 270.3,115.9 270.8,116.0 271.4,116.0 272.0,116.1 272.5,116.2 273.1,116.2 273.6,116.3 274.2,116.3 274.8,116.4 275.3,116.4 275.9,116.5 276.4,116.5 277.0,116.6"/><line class="ln" x1="165" y1="118" x2="277" y2="118"/><line class="ln-a dash" x1="199.4" y1="32" x2="199.4" y2="118"/><line class="ln" x1="195.2" y1="32" x2="195.2" y2="118"/><text x="221.0" y="136" class="s" text-anchor="middle">mean > median</text><text x="221.0" y="150" class="s a" text-anchor="middle">chol, thu nhập</text><rect class="box" x="300" y="8" width="128" height="148" rx="8"/><text x="364.0" y="26" class="b" text-anchor="middle">Lệch trái</text><polyline class="ln-a" points="308.0,116.6 308.6,116.5 309.1,116.5 309.7,116.4 310.2,116.4 310.8,116.3 311.4,116.3 311.9,116.2 312.5,116.2 313.0,116.1 313.6,116.0 314.2,116.0 314.7,115.9 315.3,115.8 315.8,115.8 316.4,115.7 317.0,115.6 317.5,115.5 318.1,115.4 318.6,115.4 319.2,115.3 319.8,115.2 320.3,115.1 320.9,115.0 321.4,114.9 322.0,114.8 322.6,114.7 323.1,114.6 323.7,114.5 324.2,114.3 324.8,114.2 325.4,114.1 325.9,114.0 326.5,113.8 327.0,113.7 327.6,113.6 328.2,113.4 328.7,113.3 329.3,113.1 329.8,113.0 330.4,112.8 331.0,112.6 331.5,112.5 332.1,112.3 332.6,112.1 333.2,111.9 333.8,111.7 334.3,111.5 334.9,111.3 335.4,111.1 336.0,110.9 336.6,110.7 337.1,110.4 337.7,110.2 338.2,110.0 338.8,109.7 339.4,109.5 339.9,109.2 340.5,108.9 341.0,108.6 341.6,108.3 342.2,108.1 342.7,107.7 343.3,107.4 343.8,107.1 344.4,106.8 345.0,106.4 345.5,106.1 346.1,105.7 346.6,105.4 347.2,105.0 347.8,104.6 348.3,104.2 348.9,103.8 349.4,103.4 350.0,103.0 350.6,102.5 351.1,102.1 351.7,101.6 352.2,101.1 352.8,100.6 353.4,100.1 353.9,99.6 354.5,99.1 355.0,98.6 355.6,98.0 356.2,97.5 356.7,96.9 357.3,96.3 357.8,95.7 358.4,95.1 359.0,94.5 359.5,93.8 360.1,93.2 360.6,92.5 361.2,91.8 361.8,91.1 362.3,90.4 362.9,89.7 363.4,88.9 364.0,88.2 364.6,87.4 365.1,86.6 365.7,85.8 366.2,85.0 366.8,84.2 367.4,83.3 367.9,82.4 368.5,81.6 369.0,80.7 369.6,79.8 370.2,78.8 370.7,77.9 371.3,77.0 371.8,76.0 372.4,75.0 373.0,74.0 373.5,73.0 374.1,72.0 374.6,71.0 375.2,70.0 375.8,68.9 376.3,67.9 376.9,66.8 377.4,65.7 378.0,64.6 378.6,63.6 379.1,62.5 379.7,61.4 380.2,60.3 380.8,59.2 381.4,58.0 381.9,56.9 382.5,55.8 383.0,54.7 383.6,53.6 384.2,52.5 384.7,51.4 385.3,50.4 385.8,49.3 386.4,48.2 387.0,47.2 387.5,46.2 388.1,45.2 388.6,44.2 389.2,43.3 389.8,42.3 390.3,41.4 390.9,40.6 391.4,39.7 392.0,39.0 392.6,38.2 393.1,37.5 393.7,36.9 394.2,36.3 394.8,35.8 395.4,35.3 395.9,34.9 396.5,34.5 397.0,34.3 397.6,34.1 398.2,34.0 398.7,34.0 399.3,34.1 399.8,34.3 400.4,34.6 401.0,34.9 401.5,35.4 402.1,36.1 402.6,36.8 403.2,37.7 403.8,38.7 404.3,39.8 404.9,41.1 405.4,42.5 406.0,44.1 406.6,45.8 407.1,47.7 407.7,49.8 408.2,52.0 408.8,54.3 409.4,56.8 409.9,59.5 410.5,62.4 411.0,65.4 411.6,68.5 412.2,71.8 412.7,75.2 413.3,78.8 413.8,82.4 414.4,86.1 415.0,89.9 415.5,93.8 416.1,97.6 416.6,101.4 417.2,105.1 417.8,108.6 418.3,111.8 418.9,114.6 419.4,116.8 420.0,118.0"/><line class="ln" x1="308" y1="118" x2="420" y2="118"/><line class="ln-a dash" x1="385.6" y1="32" x2="385.6" y2="118"/><line class="ln" x1="389.8" y1="32" x2="389.8" y2="118"/><text x="364.0" y="136" class="s" text-anchor="middle">mean < median</text><text x="364.0" y="150" class="s a" text-anchor="middle">thalach</text><rect class="box" x="443" y="8" width="128" height="148" rx="8"/><text x="507.0" y="26" class="b" text-anchor="middle">Nhiều số 0</text><polyline class="ln-a" points="451.0,71.8 451.6,72.7 452.1,73.6 452.7,74.5 453.2,75.4 453.8,76.2 454.4,77.0 454.9,77.8 455.5,78.6 456.0,79.4 456.6,80.2 457.2,80.9 457.7,81.7 458.3,82.4 458.8,83.1 459.4,83.8 460.0,84.5 460.5,85.1 461.1,85.8 461.6,86.4 462.2,87.0 462.8,87.6 463.3,88.2 463.9,88.8 464.4,89.4 465.0,90.0 465.6,90.5 466.1,91.1 466.7,91.6 467.2,92.1 467.8,92.6 468.4,93.1 468.9,93.6 469.5,94.1 470.0,94.6 470.6,95.1 471.2,95.5 471.7,96.0 472.3,96.4 472.8,96.8 473.4,97.2 474.0,97.7 474.5,98.1 475.1,98.4 475.6,98.8 476.2,99.2 476.8,99.6 477.3,100.0 477.9,100.3 478.4,100.7 479.0,101.0 479.6,101.3 480.1,101.7 480.7,102.0 481.2,102.3 481.8,102.6 482.4,102.9 482.9,103.2 483.5,103.5 484.0,103.8 484.6,104.1 485.2,104.4 485.7,104.6 486.3,104.9 486.8,105.2 487.4,105.4 488.0,105.7 488.5,105.9 489.1,106.1 489.6,106.4 490.2,106.6 490.8,106.8 491.3,107.1 491.9,107.3 492.4,107.5 493.0,107.7 493.6,107.9 494.1,108.1 494.7,108.3 495.2,108.5 495.8,108.7 496.4,108.9 496.9,109.0 497.5,109.2 498.0,109.4 498.6,109.6 499.2,109.7 499.7,109.9 500.3,110.1 500.8,110.2 501.4,110.4 502.0,110.5 502.5,110.7 503.1,110.8 503.6,111.0 504.2,111.1 504.8,111.2 505.3,111.4 505.9,111.5 506.4,111.6 507.0,111.7 507.6,111.9 508.1,112.0 508.7,112.1 509.2,112.2 509.8,112.3 510.4,112.5 510.9,112.6 511.5,112.7 512.0,112.8 512.6,112.9 513.2,113.0 513.7,113.1 514.3,113.2 514.8,113.3 515.4,113.4 516.0,113.5 516.5,113.5 517.1,113.6 517.6,113.7 518.2,113.8 518.8,113.9 519.3,114.0 519.9,114.1 520.4,114.1 521.0,114.2 521.6,114.3 522.1,114.4 522.7,114.4 523.2,114.5 523.8,114.6 524.4,114.6 524.9,114.7 525.5,114.8 526.0,114.8 526.6,114.9 527.2,115.0 527.7,115.0 528.3,115.1 528.8,115.1 529.4,115.2 530.0,115.2 530.5,115.3 531.1,115.4 531.6,115.4 532.2,115.5 532.8,115.5 533.3,115.6 533.9,115.6 534.4,115.7 535.0,115.7 535.6,115.7 536.1,115.8 536.7,115.8 537.2,115.9 537.8,115.9 538.4,116.0 538.9,116.0 539.5,116.0 540.0,116.1 540.6,116.1 541.2,116.2 541.7,116.2 542.3,116.2 542.8,116.3 543.4,116.3 544.0,116.3 544.5,116.4 545.1,116.4 545.6,116.4 546.2,116.5 546.8,116.5 547.3,116.5 547.9,116.5 548.4,116.6 549.0,116.6 549.6,116.6 550.1,116.7 550.7,116.7 551.2,116.7 551.8,116.7 552.4,116.8 552.9,116.8 553.5,116.8 554.0,116.8 554.6,116.9 555.2,116.9 555.7,116.9 556.3,116.9 556.8,116.9 557.4,117.0 558.0,117.0 558.5,117.0 559.1,117.0 559.6,117.0 560.2,117.1 560.8,117.1 561.3,117.1 561.9,117.1 562.4,117.1 563.0,117.2"/><rect class="acc" x="451" y="34" width="10" height="84"/><line class="ln" x1="451" y1="118" x2="563" y2="118"/><line class="ln-a dash" x1="467.7" y1="32" x2="467.7" y2="118"/><line class="ln" x1="457.7" y1="32" x2="457.7" y2="118"/><text x="507.0" y="136" class="s" text-anchor="middle">Q1 = 0, cột cao ở 0</text><text x="507.0" y="150" class="s a" text-anchor="middle">oldpeak</text><rect class="box" x="586" y="8" width="128" height="148" rx="8"/><text x="650.0" y="26" class="b" text-anchor="middle">Hai đỉnh</text><polyline class="ln-a" points="594.0,117.9 594.6,117.9 595.1,117.9 595.7,117.9 596.2,117.8 596.8,117.8 597.4,117.7 597.9,117.7 598.5,117.6 599.0,117.5 599.6,117.4 600.2,117.2 600.7,117.1 601.3,116.9 601.8,116.7 602.4,116.4 603.0,116.1 603.5,115.7 604.1,115.3 604.6,114.8 605.2,114.3 605.8,113.7 606.3,113.0 606.9,112.2 607.4,111.3 608.0,110.3 608.6,109.2 609.1,108.0 609.7,106.6 610.2,105.1 610.8,103.5 611.4,101.7 611.9,99.8 612.5,97.8 613.0,95.6 613.6,93.2 614.2,90.7 614.7,88.1 615.3,85.4 615.8,82.5 616.4,79.5 617.0,76.5 617.5,73.4 618.1,70.2 618.6,67.1 619.2,63.9 619.8,60.7 620.3,57.6 620.9,54.6 621.4,51.7 622.0,48.9 622.6,46.3 623.1,43.9 623.7,41.7 624.2,39.7 624.8,38.0 625.4,36.6 625.9,35.5 626.5,34.7 627.0,34.2 627.6,34.0 628.2,34.2 628.7,34.7 629.3,35.5 629.8,36.6 630.4,38.0 631.0,39.7 631.5,41.7 632.1,43.9 632.6,46.3 633.2,48.9 633.8,51.7 634.3,54.6 634.9,57.6 635.4,60.7 636.0,63.9 636.6,67.0 637.1,70.2 637.7,73.4 638.2,76.5 638.8,79.5 639.4,82.5 639.9,85.3 640.5,88.1 641.0,90.7 641.6,93.1 642.2,95.5 642.7,97.7 643.3,99.7 643.8,101.6 644.4,103.3 645.0,104.9 645.5,106.3 646.1,107.6 646.6,108.7 647.2,109.7 647.8,110.6 648.3,111.3 648.9,111.9 649.4,112.4 650.0,112.8 650.6,113.0 651.1,113.2 651.7,113.2 652.2,113.1 652.8,112.9 653.4,112.6 653.9,112.2 654.5,111.7 655.0,111.1 655.6,110.3 656.2,109.5 656.7,108.5 657.3,107.4 657.8,106.1 658.4,104.8 659.0,103.3 659.5,101.7 660.1,99.9 660.6,98.1 661.2,96.1 661.8,94.0 662.3,91.8 662.9,89.6 663.4,87.2 664.0,84.8 664.6,82.3 665.1,79.8 665.7,77.2 666.2,74.7 666.8,72.2 667.4,69.7 667.9,67.3 668.5,64.9 669.0,62.7 669.6,60.6 670.2,58.7 670.7,56.9 671.3,55.4 671.8,54.0 672.4,52.9 673.0,52.0 673.5,51.3 674.1,50.9 674.6,50.8 675.2,50.9 675.8,51.3 676.3,52.0 676.9,52.9 677.4,54.0 678.0,55.4 678.6,56.9 679.1,58.7 679.7,60.6 680.2,62.7 680.8,64.9 681.4,67.3 681.9,69.7 682.5,72.2 683.0,74.7 683.6,77.2 684.2,79.8 684.7,82.3 685.3,84.8 685.8,87.2 686.4,89.6 687.0,91.9 687.5,94.1 688.1,96.2 688.6,98.2 689.2,100.1 689.8,101.8 690.3,103.5 690.9,105.0 691.4,106.4 692.0,107.7 692.6,108.9 693.1,110.0 693.7,111.0 694.2,111.9 694.8,112.7 695.4,113.4 695.9,114.0 696.5,114.6 697.0,115.0 697.6,115.5 698.2,115.9 698.7,116.2 699.3,116.5 699.8,116.7 700.4,116.9 701.0,117.1 701.5,117.3 702.1,117.4 702.6,117.5 703.2,117.6 703.8,117.7 704.3,117.7 704.9,117.8 705.4,117.8 706.0,117.9"/><line class="ln" x1="594" y1="118" x2="706" y2="118"/><line class="ln-a dash" x1="648.5" y1="32" x2="648.5" y2="118"/><line class="ln" x1="638.8" y1="32" x2="638.8" y2="118"/><text x="650.0" y="136" class="s" text-anchor="middle">mean ở chỗ trũng</text><text x="650.0" y="150" class="s a" text-anchor="middle">hai nhóm trộn lẫn</text><line class="ln-a dash" x1="14" y1="178" x2="42" y2="178"/><text x="48" y="182" class="s">mean</text><line class="ln" x1="104" y1="178" x2="132" y2="178"/><text x="138" y="182" class="s">median</text><text x="214" y="182" class="s">Dòng xanh dưới mỗi hình: ví dụ trong dataset tim hoặc ngoài đời.</text></svg><figcaption>Năm hình dạng hay gặp. Vạch xanh đứt là mean, vạch xám là median: khoảng cách giữa hai vạch cho biết dữ liệu lệch về phía nào.</figcaption></figure>
+    <table>
+      <thead><tr><th>Hình dạng</th><th>Dấu hiệu bằng số</th><th>Thường gặp ở</th><th>Hướng xử lý (với model tuyến tính)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Đối xứng</strong></td><td>mean ≈ median, |skew| &lt; 0,5, Q1 và Q3 cách đều median</td><td>Tuổi, chiều cao, sai số đo</td><td>Không cần làm gì, chỉ scale.</td></tr>
+        <tr id="st-lech-phai"><td><strong>Lệch phải</strong> (đuôi dài bên phải)</td><td>mean &gt; median, skew &gt; 0, max ≫ Q3</td><td>Thu nhập, giá, thời gian chờ, số lượt mua, cholesterol</td><td>log (hoặc <code>log1p</code> nếu có số 0), căn bậc hai; xem đuôi là outlier hay phân phối tự nhiên.</td></tr>
+        <tr><td><strong>Lệch trái</strong> (đuôi dài bên trái)</td><td>mean &lt; median, skew &lt; 0, min ≪ Q1</td><td>Điểm thi dễ, tuổi lúc nghỉ hưu, nhịp tim tối đa</td><td>Thường nhẹ, để nguyên. Lệch mạnh: lật cột (max − x) rồi xử lý như lệch phải.</td></tr>
+        <tr id="st-so-0"><td><strong>Nhiều số 0</strong> (zero-inflated)</td><td>Q1 (thậm chí median) = 0; một cột rất cao ở 0</td><td>Số tiền chi tiêu, số lần khám, <code>oldpeak</code></td><td>Không dùng <code>log</code> (log 0 = −∞). Dùng căn hoặc <code>log1p</code>; tốt hơn: thêm feature cờ “= 0?” để model tách hai nhóm.</td></tr>
+        <tr id="st-hai-dinh"><td><strong>Hai đỉnh</strong> (bimodal)</td><td>Histogram có hai đỉnh; mean rơi vào chỗ trũng ít người</td><td>Hai nhóm bị trộn: nam / nữ, hai nguồn dữ liệu, hai loại sản phẩm</td><td>Tìm biến tách hai nhóm (vẽ histogram theo từng nhóm). Biến đó thường là feature quan trọng.</td></tr>
+      </tbody>
+    </table>
+    <p>Một dạng thứ sáu cũng hay gặp: <strong>dồn ở mép</strong>. Một giá trị ở đầu hoặc cuối có số lượng bất thường, ví dụ nhiều người cùng đúng 100 điểm, hoặc máy đo chỉ đo tới 200. Đó thường là giới hạn của cách đo, hoặc dữ liệu đã bị kẹp từ trước (như <code>trtbps</code> sau khi winsorize ở <a href="#xu-ly-outlier">bài 15</a>).</p>
+
+    <h2 id="sotay-tinh-huong">19 tình huống hay gặp</h2>
+    <p>Mỗi dòng gồm: dấu hiệu để nhận ra, hành động hay làm, và chỗ cần cẩn thận. Chia theo năm nhóm.</p>
+
+    <h3 id="st-nhom-thieu">Nhóm 1 · Thiếu và sai</h3>
+    <table>
+      <thead><tr><th>Tình huống</th><th>Dấu hiệu nhận diện</th><th>Hành động hay làm</th><th>Lưu ý</th></tr></thead>
+      <tbody>
+        <tr id="st-nan"><td><strong>1. Ô trống rõ ràng</strong> (NaN)</td><td><code>isnull().sum()</code> &gt; 0</td><td>Theo <a href="#st-nguong-thieu">ngưỡng thiếu</a>: điền median / mode, thêm cột cờ, hoặc bỏ cột.</td><td>Hỏi vì sao thiếu. Con số dùng để điền (median, mode) phải học từ tập train.</td></tr>
+        <tr id="st-thieu-an"><td><strong>2. Thiếu bị giấu</strong></td><td>Mã 0, −1, 99, 999, "?", "N/A", chuỗi rỗng; giá trị ngoài data dictionary; một giá trị lặp lại nhiều bất thường</td><td>Đổi về NaN (<code>replace(mã, np.nan)</code>), rồi xử lý như tình huống 1.</td><td><code>isnull()</code> không bao giờ bắt được. Phải so <code>value_counts()</code>, min, max với tài liệu.</td></tr>
+        <tr id="st-vo-ly"><td><strong>3. Giá trị vô lý</strong> hoặc sai đơn vị</td><td>min / max ngoài khoảng có thể (tuổi 200, huyết áp 0); hai cụm cách nhau đúng một hệ số (mét với cm, nghìn với đồng)</td><td>Biết quy luật thì sửa (chia 100); không thì đổi thành NaN.</td><td>Khác outlier: vô lý là <em>chắc chắn</em> sai, outlier thì <em>có thể</em> thật.</td></tr>
+        <tr id="st-kieu"><td><strong>4. Sai kiểu dữ liệu</strong></td><td><code>info()</code> báo <code>object</code> ở cột lẽ ra là số; ngày tháng ở dạng chuỗi</td><td><code>pd.to_numeric(df[c], errors="coerce")</code>, rồi xem dòng nào thành NaN.</td><td>Những dòng thành NaN chính là chỗ dữ liệu bẩn (dấu phẩy, đơn vị dính vào số…).</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="st-nhom-phan-phoi">Nhóm 2 · Phân phối và outlier</h3>
+    <table>
+      <thead><tr><th>Tình huống</th><th>Dấu hiệu nhận diện</th><th>Hành động hay làm</th><th>Lưu ý</th></tr></thead>
+      <tbody>
+        <tr id="st-outlier"><td><strong>5. Outlier</strong></td><td>Ngoài ngưỡng IQR; chấm lẻ ngoài râu box plot; max cách xa Q3</td><td>Đi theo <a href="#sotay-outlier">sơ đồ outlier</a>: lỗi → sửa / NaN; thật → ít thì xóa hoặc kẹp, nhiều thì biến đổi.</td><td>Model cây gần như miễn nhiễm. Ngưỡng tính trên train, không trên cả bảng.</td></tr>
+        <tr><td><strong>6. Lệch mạnh</strong></td><td>|skew| &gt; 1, mean cách xa median</td><td>Với model tuyến tính: log / <code>log1p</code> / căn. Cây: để nguyên.</td><td>Kiểm tra lệch vì cả cột hay vì vài điểm (<a href="#loai-bien">bài 6</a>: bỏ một người, skew của <code>chol</code> giảm một nửa).</td></tr>
+        <tr><td><strong>7. Nhiều số 0</strong></td><td>Q1 = 0, một cột cao ở 0</td><td>Căn hoặc <code>log1p</code>; thêm cột cờ “= 0?”.</td><td><code>np.log</code> sẽ ra −∞ (<a href="#phan-phoi">bài 16</a>).</td></tr>
+        <tr><td><strong>8. Hai đỉnh</strong></td><td>Histogram hai đỉnh</td><td>Tìm biến tách hai nhóm; cân nhắc thêm nó làm feature.</td><td>Đừng xử lý như outlier: cả hai đỉnh đều là dữ liệu thật.</td></tr>
+        <tr id="st-thang-do"><td><strong>9. Thang đo chênh nhau</strong></td><td>max của các cột chênh hàng chục, hàng trăm lần</td><td>Scale (RobustScaler nếu có outlier) cho Logistic Regression, SVM, KNN, mạng neural.</td><td>Cây không cần. Fit scaler trên train (<a href="#chia-train-test">bài 19</a>).</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="st-nhom-cot">Nhóm 3 · Cột vô dụng hoặc nguy hiểm</h3>
+    <table>
+      <thead><tr><th>Tình huống</th><th>Dấu hiệu nhận diện</th><th>Hành động hay làm</th><th>Lưu ý</th></tr></thead>
+      <tbody>
+        <tr><td><strong>10. Cột hằng số</strong></td><td><code>nunique() == 1</code>, nhóm lớn nhất &gt; 99%, std ≈ 0</td><td>Bỏ.</td><td>Không mang thông tin, chỉ thêm nhiễu.</td></tr>
+        <tr><td><strong>11. Cột ID</strong></td><td><code>nunique()</code> = số dòng; giá trị tăng dần</td><td>Bỏ.</td><td>Model sẽ học thuộc ID, hoặc học thứ tự nhập liệu: overfitting chắc chắn.</td></tr>
+        <tr id="st-trung-dong"><td><strong>12. Dòng trùng</strong></td><td><code>df.duplicated().sum()</code> &gt; 0</td><td>Nhập hai lần → bỏ bản trùng. Hai bản ghi thật giống hệt nhau (hiếm) → giữ.</td><td>Bản trùng rơi vào cả train lẫn test thì model “đã thấy đề”: điểm test đẹp giả.</td></tr>
+        <tr id="st-trung-feature"><td><strong>13. Feature trùng thông tin</strong></td><td>|r| giữa hai feature &gt; 0,8–0,9</td><td>Model tuyến tính: giữ một cột (cột dễ hiểu hơn).</td><td>Không làm model đoán sai, chỉ làm trọng số khó diễn giải (<a href="#heatmap">bài 13</a>).</td></tr>
+        <tr id="st-qua-tot"><td><strong>14. Feature “tốt bất thường”</strong></td><td>|r| với target &gt; 0,9; model đạt gần 100% ngay lần đầu</td><td>Hỏi: lúc dự đoán thật, cột này đã có chưa? Nếu được ghi <em>sau khi</em> biết kết quả → bỏ.</td><td>Đây là <strong>data leakage</strong> qua feature. Ví dụ: đoán bệnh nhân có nhập viện không, mà dữ liệu có cột “số ngày nằm viện”.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="st-nhom-phan-loai">Nhóm 4 · Biến phân loại</h3>
+    <table>
+      <thead><tr><th>Tình huống</th><th>Dấu hiệu nhận diện</th><th>Hành động hay làm</th><th>Lưu ý</th></tr></thead>
+      <tbody>
+        <tr id="st-ma-nhom"><td><strong>15. Mã nhóm trông như số</strong></td><td>Kiểu số nguyên, ít giá trị, lấy trung bình vô nghĩa</td><td>Không thứ tự (nominal) → one-hot. Có thứ tự (ordinal) → giữ số theo đúng thứ tự.</td><td>Để nguyên, model tuyến tính hiểu “mã 3 gấp ba mã 1” (<a href="#one-hot">bài 17</a>).</td></tr>
+        <tr id="st-nhom-hiem"><td><strong>16. Nhóm hiếm</strong></td><td>Nhóm &lt; 5% hoặc vài chục dòng trở xuống</td><td>Không kết luận từ tỷ lệ của nhóm; gộp vào nhóm gần nghĩa / “khác”; dùng <code>handle_unknown="ignore"</code>.</td><td>Một người đổi kết quả là tỷ lệ nhảy hàng chục điểm (<a href="#phan-loai-vs-target">bài 10</a>).</td></tr>
+        <tr id="st-nhieu-nhom"><td><strong>17. Quá nhiều nhóm</strong></td><td>Hàng chục đến hàng trăm giá trị khác nhau</td><td>Gộp nhóm hiếm; tìm hiểu target encoding, frequency encoding.</td><td>One-hot ra quá nhiều cột so với số dòng → dễ overfit.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="st-nhom-target">Nhóm 5 · Target</h3>
+    <table>
+      <thead><tr><th>Tình huống</th><th>Dấu hiệu nhận diện</th><th>Hành động hay làm</th><th>Lưu ý</th></tr></thead>
+      <tbody>
+        <tr id="st-lech-class"><td><strong>18. Lệch class</strong></td><td>Nhóm nhỏ nhất &lt; 20%</td><td><code>stratify=y</code> khi chia; metric recall / precision / AUC; <code>class_weight="balanced"</code>; chỉnh ngưỡng.</td><td>Luôn so với baseline “luôn đoán nhóm đông” (<a href="#logistic-regression">bài 20</a>).</td></tr>
+        <tr id="st-nhan"><td><strong>19. Nhãn đáng ngờ</strong></td><td>Quan hệ ngược với hiểu biết lĩnh vực; mô tả không khớp dữ liệu</td><td>Dừng lại hỏi người cấp dữ liệu, tìm tài liệu gốc. Ghi rõ giả định trong báo cáo.</td><td>Model vẫn học được, nhưng diễn giải có thể ngược hoàn toàn (<a href="#phan-loai-vs-target">bài 10</a>).</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="sotay-outlier">Gặp outlier: đi theo sơ đồ này</h2>
+    <p>Outlier là chỗ người mới hay bối rối nhất, vì có tới ba lựa chọn (xóa, kẹp, giữ) và lựa chọn nào cũng có lý. Sơ đồ biến nó thành ba câu hỏi theo thứ tự:</p>
+    <figure class="diagram"><svg class="dg" viewBox="0 0 720 340" role="img" aria-label="Sơ đồ quyết định khi gặp outlier"><defs><marker id="mst1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs><rect class="box" x="20" y="20" width="150" height="48" rx="6"/><text x="95" y="41" class="b" text-anchor="middle">Thấy giá trị lạ</text><text x="95" y="57" class="s" text-anchor="middle">IQR, box plot, max ≫ Q3</text><path class="ln" d="M170,44 L206,44" marker-end="url(#mst1)"/><rect class="acc" x="210" y="20" width="220" height="48" rx="6"/><text x="320" y="41" class="b" text-anchor="middle">Có thể xảy ra ngoài đời?</text><text x="320" y="57" class="s" text-anchor="middle">tuổi 200, huyết áp 0 thì không</text><path class="ln" d="M430,44 L466,44" marker-end="url(#mst1)"/><text x="448" y="36" class="s" text-anchor="middle">không</text><rect class="warn" x="470" y="20" width="230" height="48" rx="6"/><text x="585" y="41" class="b" text-anchor="middle">Lỗi nhập hoặc sai đơn vị</text><text x="585" y="57" class="s" text-anchor="middle">sửa nếu biết đúng, không thì → NaN</text><path class="ln" d="M320,68 L320,106" marker-end="url(#mst1)"/><text x="330" y="92" class="s">có / không chắc</text><rect class="acc" x="210" y="110" width="220" height="48" rx="6"/><text x="320" y="131" class="b" text-anchor="middle">Model nhạy với độ lớn?</text><text x="320" y="147" class="s" text-anchor="middle">tính trọng số × giá trị, khoảng cách</text><path class="ln" d="M430,134 L466,134" marker-end="url(#mst1)"/><text x="448" y="126" class="s" text-anchor="middle">không</text><rect class="ok" x="470" y="110" width="230" height="48" rx="6"/><text x="585" y="131" class="b" text-anchor="middle">Cây, Random Forest</text><text x="585" y="147" class="s" text-anchor="middle">thường giữ nguyên</text><path class="ln" d="M320,158 L320,196" marker-end="url(#mst1)"/><text x="330" y="182" class="s">có (LR, SVM, KNN)</text><rect class="acc" x="210" y="200" width="220" height="56" rx="6"/><text x="320" y="223" class="b" text-anchor="middle">Bao nhiêu điểm?</text><text x="320" y="240" class="s" text-anchor="middle">đếm theo % số dòng</text><path class="ln" d="M430,220 L466,196" marker-end="url(#mst1)"/><path class="ln" d="M430,238 L466,256" marker-end="url(#mst1)"/><rect class="box" x="470" y="172" width="230" height="44" rx="6"/><text x="585" y="190" class="b" text-anchor="middle">Vài điểm (dưới ~1%)</text><text x="585" y="206" class="s" text-anchor="middle">xóa nếu rất ít, hoặc kẹp (winsorize)</text><rect class="box" x="470" y="236" width="230" height="44" rx="6"/><text x="585" y="254" class="b" text-anchor="middle">Nhiều (trên ~5%)</text><text x="585" y="270" class="s" text-anchor="middle">đó là đuôi: biến đổi log/căn hoặc kẹp</text><rect class="ghost" x="20" y="296" width="680" height="34" rx="6"/><text x="360" y="318" class="s a" text-anchor="middle">Phân vân giữa hai cách xử lý → làm cả hai, so điểm cross-validation, ghi lại quyết định.</text></svg>
+<figcaption>Ba câu hỏi: thật hay lỗi, model có nhạy không, có bao nhiêu điểm. Dataset tim: <code>trtbps</code> nhiều điểm → kẹp; <code>thalach</code> một điểm → xóa; <code>oldpeak</code> vừa kẹp vừa biến đổi.</figcaption></figure>
+
+    <h2 id="sotay-khong-chac">Khi không chắc thì làm gì</h2>
+    <h3>1. Thử cả hai cách, để cross-validation trả lời</h3>
+    <p>Đây là thứ thay được nhiều năm kinh nghiệm nhất. Không cần biết trước “bỏ cột yếu có tốt không”: đo nó. Ví dụ kiểm lại quyết định ở <a href="#bo-cot">bài 14</a> (bỏ <code>chol</code>, <code>fbs</code>, <code>rest_ecg</code>), dùng Pipeline như <a href="#tong-ket">bài 28</a> để không bị leakage:</p>
+<pre data-file="thu_bo_cot.py"><code class="language-python"># df: bảng gốc sau khi đổi tên cột (bài 4); import giống train.py ở bài 28
+df["thal"] = df["thal"].replace(0, 2)
+cv = StratifiedKFold(n_splits=10, shuffle=True, random_state=0)
+
+def diem_cv(cot_so, cot_phan_loai):
+    pre = ColumnTransformer([("so", RobustScaler(), cot_so),
+                             ("pl", OneHotEncoder(drop="first", handle_unknown="ignore"), cot_phan_loai)])
+    pipe = make_pipeline(pre, LogisticRegression(max_iter=1000))
+    s = cross_val_score(pipe, df[cot_so + cot_phan_loai], df["target"], cv=cv)
+    return round(s.mean(), 3), round(s.std(), 3)
+
+print("Đủ 13 cột      :", diem_cv(["age", "trtbps", "chol", "thalach", "oldpeak"],
+                                   ["sex", "cp", "fbs", "rest_ecg", "exang", "slope", "ca", "thal"]))
+print("Bỏ 3 cột yếu   :", diem_cv(["age", "trtbps", "thalach", "oldpeak"],
+                                   ["sex", "cp", "exang", "slope", "ca", "thal"]))</code></pre>
+<div class="term" data-title="Output"><pre>Đủ 13 cột      : (0.852, 0.049)
+Bỏ 3 cột yếu   : (0.845, 0.058)</pre></div>
+    <p>Cách đọc: mỗi dòng là (điểm trung bình, độ lệch chuẩn) qua 10 fold, chạy trên cả 303 dòng vì ở đây chỉ so hai cách với nhau, chưa cần tập test. Bỏ ba cột làm điểm <strong>giảm 0,7 điểm phần trăm</strong>, trong khi độ lệch chuẩn là 5–6 điểm. Chênh lệch nhỏ hơn nhiều so với độ dao động, tức là <span class="hl">hai cách ngang nhau</span>: quyết định bỏ cột của khóa không làm model tốt lên, nhưng cũng không làm tệ đi. Khi ngang nhau, chọn bản gọn hơn (10 cột) cũng hợp lý, miễn là mình biết đó là lựa chọn vì đơn giản, không phải vì “bỏ cột thì điểm cao hơn”.</p>
+    <div class="callout tip" data-title="Mình ghi nhớ thế này"><p>EDA cho <strong>giả thuyết</strong> (“cột này yếu, chắc bỏ được”). Cross-validation cho <strong>phán quyết</strong>. Người có kinh nghiệm đoán giả thuyết đúng nhanh hơn; người mới thì bù bằng cách đo nhiều hơn. Cả hai đều phải đo.</p></div>
+
+    <h3>2. Hỏi đúng ba câu trước mỗi quyết định</h3>
+    <ol>
+      <li><strong>Thật hay lỗi?</strong> Giá trị này có thể xảy ra ngoài đời không? Không chắc thì hỏi người hiểu lĩnh vực.</li>
+      <li><strong>Model sắp dùng có nhạy không?</strong> Logistic Regression, SVM, KNN nhạy với thang đo, outlier, lệch. Cây và rừng gần như không. Nếu dự định thử cả hai họ, xử lý theo họ nhạy hơn (như khóa học), hoặc làm hai pipeline riêng.</li>
+      <li><strong>Lúc dự đoán thật có dữ liệu này không?</strong> Cột ghi sau khi biết kết quả, hay thống kê tính trên cả bảng, đều là leakage.</li>
+    </ol>
+
+    <h3>3. Ghi nhật ký quyết định (decision log)</h3>
+    <p>Mỗi quyết định trong EDA là một giả định. Ghi lại để sau này biết sửa ở đâu khi model chạy thật kém đi:</p>
+    <table>
+      <thead><tr><th>Phát hiện</th><th>Bằng chứng</th><th>Quyết định</th><th>Lý do</th><th>Kiểm lại bằng</th></tr></thead>
+      <tbody>
+        <tr><td><code>thal</code> có mã 0</td><td>2 dòng, tài liệu chỉ có 1–3</td><td>Đổi thành NaN, điền mode</td><td>Thiếu bị giấu, quá ít để bỏ cột</td><td>—</td></tr>
+        <tr><td>3 cột tương quan yếu</td><td>|r| &lt; 0,15</td><td>Bỏ</td><td>Model gọn hơn</td><td>CV: ngang nhau (0,852 so với 0,845)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4. Dữ liệu nhỏ thì bảo thủ</h3>
+    <p>Với vài trăm dòng như dataset tim: hạn chế xóa dòng (mỗi dòng đều quý), ít feature, model đơn giản, luôn báo điểm cross-validation kèm độ lệch chuẩn. Dữ liệu càng lớn thì càng có “chỗ” để thử những xử lý mạnh tay hơn.</p>
+
+    <h2 id="sotay-ap-dung">Áp vào dataset tim</h2>
+    <p>Đi lại từng cột của dataset, xem nó rơi vào tình huống nào, bằng chứng là gì, và khóa học đã xử lý ra sao. Đây cũng là bản tóm tắt toàn bộ phần EDA và chuẩn bị dữ liệu.</p>
+    <table>
+      <thead><tr><th>Cột</th><th>Tình huống</th><th>Bằng chứng</th><th>Khóa đã làm</th><th>Bài</th></tr></thead>
+      <tbody>
+        <tr><td><code>thal</code></td><td>2 · Thiếu bị giấu</td><td>2 dòng = 0, tài liệu chỉ có 1–3</td><td>Đổi thành NaN, điền mode (2)</td><td><a href="#bien-phan-loai">8</a></td></tr>
+        <tr><td><code>ca</code></td><td>2 · Thiếu bị giấu + 16 · Nhóm hiếm</td><td>5 dòng = 4, tài liệu chỉ có 0–3</td><td>Giữ nguyên (khóa không xử lý)</td><td><a href="#bien-phan-loai">8</a>, <a href="#phan-loai-vs-target">10</a></td></tr>
+        <tr><td><code>age</code></td><td>Đối xứng, ổn</td><td>skew −0,20, mean 54,4 ≈ median 55</td><td>Giữ, scale</td><td><a href="#loai-bien">6</a></td></tr>
+        <tr><td><code>trtbps</code></td><td>5 · Outlier thật, khá nhiều</td><td>13 người có z &gt; 2 (170–200)</td><td>Kẹp về 165</td><td><a href="#xu-ly-outlier">15</a></td></tr>
+        <tr><td><code>chol</code></td><td>6 · Lệch mạnh + 5 · Outlier + feature yếu</td><td>skew 1,143; max 564 so với Q3 274,5; r −0,09</td><td>Bỏ cột</td><td><a href="#loai-bien">6</a>, <a href="#bo-cot">14</a></td></tr>
+        <tr><td><code>thalach</code></td><td>Lệch trái nhẹ + 5 · Outlier</td><td>skew −0,54; 1 người = 71 dưới ngưỡng IQR</td><td>Xóa 1 dòng</td><td><a href="#xu-ly-outlier">15</a></td></tr>
+        <tr><td><code>oldpeak</code></td><td>7 · Nhiều số 0 + 6 · Lệch mạnh + 5 · Outlier</td><td>99 người = 0; skew 1,27; 5 người từ 4,2 trở lên</td><td>Kẹp về 4,0, lấy căn bậc hai</td><td><a href="#xu-ly-outlier">15</a>, <a href="#phan-phoi">16</a></td></tr>
+        <tr><td><code>cp</code>, <code>slope</code>, <code>ca</code>, <code>thal</code>, …</td><td>15 · Mã nhóm trông như số</td><td>Số nguyên, 2–5 giá trị, nominal</td><td>One-hot, <code>drop_first</code></td><td><a href="#one-hot">17</a></td></tr>
+        <tr><td><code>rest_ecg</code></td><td>16 · Nhóm hiếm + feature yếu</td><td>Mức 2 chỉ 4 người; r 0,14</td><td>Bỏ cột</td><td><a href="#bien-phan-loai">8</a>, <a href="#bo-cot">14</a></td></tr>
+        <tr><td><code>fbs</code></td><td>Feature rất yếu</td><td>r −0,03</td><td>Bỏ cột</td><td><a href="#heatmap">13</a>, <a href="#bo-cot">14</a></td></tr>
+        <tr><td>Các cột số</td><td>9 · Thang đo chênh nhau</td><td><code>chol</code> tới 564, <code>oldpeak</code> tới 6,2</td><td>RobustScaler</td><td><a href="#scaling">18</a></td></tr>
+        <tr><td>Cả bảng</td><td>12 · Dòng trùng</td><td>1 cặp trùng hệt nhau (dòng 163 và 164)</td><td>Không xử lý. Ít ảnh hưởng, nhưng nên bỏ bản trùng.</td><td>bài này</td></tr>
+        <tr><td>Cặp feature</td><td>13 · Trùng thông tin?</td><td>Cặp mạnh nhất <code>age</code>–<code>thalach</code> chỉ −0,40</td><td>Không cần bỏ</td><td><a href="#heatmap">13</a></td></tr>
+        <tr><td><code>target</code></td><td>18 · Lệch class?</td><td>165 / 138 (54% / 46%)</td><td>Cân bằng, accuracy dùng được</td><td><a href="#bien-phan-loai">8</a></td></tr>
+        <tr><td><code>target</code></td><td>19 · Nhãn đáng ngờ</td><td>Nhóm 1 mang dấu hiệu của người khỏe hơn</td><td>Ghi chú: nhãn nhiều khả năng bị đảo so với bản UCI</td><td><a href="#phan-loai-vs-target">10</a></td></tr>
+      </tbody>
+    </table>
+    <div class="callout tip" data-title="Mình hiểu sai lúc đầu"><p>Mình tưởng EDA là “vẽ thật nhiều biểu đồ”. Nhìn bảng trên mới thấy: mỗi biểu đồ chỉ đáng vẽ khi nó trả lời một câu trong danh sách tình huống, và mỗi phát hiện phải dẫn tới một hành động ở phần chuẩn bị dữ liệu. Biểu đồ không dẫn tới quyết định nào là biểu đồ thừa.</p></div>
+
+    <h2>Hỏi AI để đi sâu hơn</h2>
+    <ul>
+      <li>“Đây là kết quả <code>df.describe()</code> và <code>df.info()</code> của dataset của tôi [dán vào]. Theo checklist: giá trị vô lý, thang đo, đuôi dài / outlier, cột hằng số, hãy chỉ ra cột nào đáng lo và vì sao.”</li>
+      <li>“Giải thích MCAR, MAR, MNAR (ba loại dữ liệu thiếu) bằng ví dụ y tế, và mỗi loại nên xử lý thế nào.”</li>
+      <li>“So sánh target encoding và one-hot cho cột có 200 nhóm. Target encoding gây leakage thế nào và cách tránh?”</li>
+    </ul>
+
+    <h2>Tự kiểm tra</h2>
+    <div class="qa-list">
+      <details><summary>Vì sao ngưỡng như “skew &gt; 1 là lệch mạnh” không nên áp như luật?</summary><p>Vì nó là quy ước, và còn phụ thuộc lĩnh vực, cỡ dữ liệu, model. Cây gần như không quan tâm độ lệch. Khi sát ngưỡng thì thử cả hai cách và so bằng cross-validation.</p></details>
+      <details><summary>Một cột có 8% giá trị nằm ngoài ngưỡng IQR. Vì sao không nên xóa hết như outlier?</summary><p>Nhiều tới vậy thường không phải vài điểm lạ mà là đuôi tự nhiên của một phân phối lệch. Xóa sẽ mất nhiều dữ liệu và bóp méo cột; nên biến đổi (log, căn) hoặc kẹp.</p></details>
+      <details><summary>Vì sao một feature có |r| = 0,95 với target lại đáng lo hơn là đáng mừng?</summary><p>Dữ liệu thật hiếm khi có quan hệ mạnh như vậy. Thường là leakage: cột được ghi sau khi biết kết quả, nên lúc dự đoán thật sẽ không có. Phải hỏi cột đó sinh ra từ đâu.</p></details>
+      <details><summary>Thí nghiệm bỏ 3 cột yếu cho CV 0,845 so với 0,852 khi giữ đủ. Kết luận gì?</summary><p>Chênh lệch nhỏ hơn nhiều so với độ lệch chuẩn (5–6 điểm), nên hai cách ngang nhau. Bỏ cột không làm model tốt lên; giữ bản gọn hơn là lựa chọn vì đơn giản, không phải vì điểm.</p></details>
+      <details><summary>Vì sao nên thêm cột cờ “bị thiếu” khi điền giá trị cho cột thiếu 5–30%?</summary><p>Vì việc thiếu có thể mang thông tin (ví dụ chỉ người bệnh nặng mới bỏ một xét nghiệm). Điền giá trị điển hình sẽ xóa mất tín hiệu đó; cột cờ giữ nó lại cho model.</p></details>
     </div>
   </section>
 

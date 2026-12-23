@@ -59,9 +59,9 @@ window.LEARNING = {
       status: "learning",
       desc: "ML cổ điển qua một project từ đầu tới cuối, theo đúng 8 section của khóa Udemy (Oak Academy): hiểu dữ liệu, EDA từng biến và hai biến, chuẩn bị dữ liệu, train 4 model và đánh giá đúng cách. Cuối mỗi phần có quiz trắc nghiệm.",
       file: "topics/ml-du-doan-dau-tim.html",
-      lessons: 29,
+      lessons: 30,
       done: 0,
-      estimate: "≈ 15,5 giờ",
+      estimate: "≈ 16 giờ",
       updated: "2026-12-20"
     }
   ]
