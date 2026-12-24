@@ -1,0 +1,1296 @@
+Hỏi: Data science và machine learning khác nhau thế nào?
+Đáp: Data science là cả quá trình rút ra hiểu biết từ dữ liệu: thu thập, làm sạch, phân tích, trực quan hóa, dự đoán. Machine learning là phần “dự đoán bằng model” trong đó. Project này có cả hai: phần 2–5 thiên về phân tích dữ liệu, phần 6–7 là machine learning.
+
+Hỏi: Vì sao dùng Python?
+Đáp: Hệ thư viện cho dữ liệu của Python (pandas, scikit-learn, PyTorch) là chuẩn của ngành. R mạnh về thống kê nhưng ít dùng để đưa model vào sản phẩm.
+
+Hỏi: ML được dùng ở đâu?
+Đáp: Chẩn đoán y khoa, lọc spam, gợi ý sản phẩm, phát hiện gian lận, nhận diện ảnh và giọng nói, dự báo nhu cầu. Điểm chung: có nhiều dữ liệu cũ kèm kết quả, và luật quá phức tạp để viết tay.
+
+Hỏi: Cần giỏi toán tới mức nào?
+Đáp: Để dùng ML như trong topic này: hiểu trung bình, phần trăm, đồ thị là đủ. Để nghiên cứu thuật toán mới mới cần đại số tuyến tính, xác suất và giải tích sâu.
+
+Hỏi: Cần bao nhiêu dữ liệu?
+Đáp: Không có con số chung; phụ thuộc độ khó của bài toán và độ phức tạp của model. Vài trăm dòng như project này đủ để học khái niệm và dùng model đơn giản, nhưng con số đánh giá sẽ dao động lớn. Deep learning thường cần hàng chục nghìn mẫu trở lên.
+
+Hỏi: ML khác lập trình thường ở điểm nào?
+Đáp: Lập trình thường: người viết luật, máy áp dụng lên dữ liệu để ra kết quả. ML: người đưa dữ liệu kèm kết quả đã biết, máy tự tìm ra luật (model).
+
+Hỏi: Project này thuộc loại ML nào?
+Đáp: Supervised learning (có đáp án), loại binary classification (đáp án có hai nhóm).
+
+Hỏi: Parameter khác hyperparameter thế nào?
+Đáp: Parameter do máy học được trong lúc train (ví dụ trọng số). Hyperparameter do người đặt trước khi train (ví dụ độ sâu tối đa của cây).
+
+Hỏi: Feature engineering gồm những việc gì?
+Đáp: Làm sạch, mã hóa, biến đổi, scale, tạo feature mới và chọn feature: mọi việc biến dữ liệu thô thành feature model học tốt.
+
+Hỏi: Trong thí nghiệm đa thức, vì sao model bậc 14 có sai số train gần 0 lại là model tệ nhất?
+Đáp: Nó uốn qua từng điểm train, tức học thuộc cả nhiễu. Trên 25 điểm chưa thấy, sai số lên tới 27,5. Đó là overfitting.
+
+Hỏi: Validation set và test set khác nhau thế nào?
+Đáp: Validation dùng nhiều lần để so sánh model và chọn thiết lập. Test chỉ dùng một lần cuối để báo cáo kết quả.
+
+Hỏi: Data drift là gì và vì sao nguy hiểm?
+Đáp: Dữ liệu đầu vào khi chạy thật thay đổi so với lúc train. Model xuống cấp dần mà không báo lỗi, nên cần giám sát.
+
+Hỏi: ML engineer khác data scientist ở đâu?
+Đáp: Data scientist tìm ra model tốt (EDA, thử nghiệm). ML engineer đưa model đó vào chạy thật: pipeline, API phục vụ, giám sát, train lại.
+
+Hỏi: Bốn câu hỏi để phát biểu một bài toán ML là gì?
+Đáp: Đoán cái gì (target), đoán từ cái gì (feature), thế nào là đoán tốt (metric), sai thì hậu quả gì.
+
+Hỏi: Vì sao cần hiểu lĩnh vực trước khi phân tích dữ liệu?
+Đáp: Để biết một giá trị là bình thường hay vô lý, và đánh giá được kết luận của model có hợp lý không.
+
+Hỏi: Vì sao notebook của khóa viết “Analysis Outputs” sau mỗi nhóm ô code?
+Đáp: Biểu đồ không tự nói. Viết kết luận ra chữ buộc mình quyết định bước tiếp theo và để sau này đọc lại vẫn hiểu vì sao đã làm vậy.
+
+Hỏi: Data dictionary ghi những gì cho mỗi cột?
+Đáp:  nghĩa, đơn vị, kiểu (số đo hay mã nhóm) và khoảng giá trị hợp lệ.
+
+Hỏi: Ba cột nào đến từ bài test gắng sức?
+Đáp: thalach (nhịp tim tối đa), oldpeak (mức chênh đoạn ST) và slope (hướng dốc đoạn ST).
+
+Hỏi: Vì sao cp = 3 không có nghĩa là “đau gấp ba lần” cp = 1?
+Đáp: cp là mã của bốn kiểu đau ngực khác nhau, không phải thang đo mức độ.
+
+Hỏi: Vì sao ghi lại điểm nghi ngờ trước khi xem dữ liệu?
+Đáp: Để biết cần kiểm chứng gì khi phân tích. Mô tả dữ liệu có thể sai hoặc mâu thuẫn, nên phải coi nó là giả thuyết.
+
+Hỏi: df.shape trả về (303, 14) nghĩa là gì?
+Đáp: 303 dòng (bệnh nhân) và 14 cột (13 feature và 1 target).
+
+Hỏi: Vì sao luôn chạy head() ngay sau khi đọc file?
+Đáp: Để chắc file được đọc đúng: đúng dấu phân cách, đúng dòng tiêu đề, giá trị nằm đúng cột.
+
+Hỏi: Cột “Non-Null Count” trong df.info() cho biết gì?
+Đáp: Số ô có giá trị trong mỗi cột. Nếu nhỏ hơn tổng số dòng thì cột đó có ô trống.
+
+Hỏi: Vì sao sex có kiểu int64 nhưng không phải số đo được?
+Đáp: 0 và 1 chỉ là mã cho hai nhóm nữ và nam. Kiểu dữ liệu nói về cách lưu, không nói về ý nghĩa.
+
+Hỏi: Index của DataFrame là gì?
+Đáp: Nhãn của từng dòng, mặc định là số thứ tự 0, 1, 2… do pandas tự gắn, không có trong file CSV.
+
+Hỏi: df.isnull().sum() làm gì?
+Đáp: isnull() đổi mỗi ô thành True nếu trống, False nếu có giá trị; sum() cộng theo cột, nên ra số ô trống của từng cột.
+
+Hỏi: Kết quả toàn 0 có đảm bảo dữ liệu đầy đủ không?
+Đáp: Không. Nó chỉ nói không có ô bỏ trống. Giá trị thiếu có thể được ghi bằng một mã như 0 hoặc −1.
+
+Hỏi: Cardinality của một cột là gì và dùng để làm gì?
+Đáp: Là số giá trị khác nhau của cột. Dùng để đoán cột là số đo hay mã nhóm, phát hiện cột vô dụng, và so với tài liệu mô tả.
+
+Hỏi: Phân biệt cột numeric và categorical bằng cách nào?
+Đáp: Numeric đo đếm được và lấy trung bình có nghĩa (tuổi, huyết áp). Categorical là mã của nhóm, chỉ đếm được số lượng mỗi nhóm (giới tính, kiểu đau ngực).
+
+Hỏi: Q1, median, Q3 trong describe() là gì?
+Đáp: Các mốc mà 25%, 50% và 75% dữ liệu nằm dưới. Khoảng từ Q1 tới Q3 chứa nửa dữ liệu ở giữa, gọi là IQR.
+
+Hỏi: mean lớn hơn median nhiều thì phân phối thế nào?
+Đáp: Lệch phải: có một số giá trị rất lớn kéo mean lên, trong khi median không bị ảnh hưởng.
+
+Hỏi: Vì sao chol được nghi là có outlier chỉ từ bảng describe()?
+Đáp: Q3 là 274,5 nhưng max là 564: giá trị lớn nhất cách rất xa phần lớn dữ liệu, và mean thấp hơn điểm giữa gần 100 đơn vị.
+
+Hỏi: Đọc thống kê là để chiều thuật toán đúng không?
+Đáp: Chủ yếu không. Mục đích là bắt lỗi dữ liệu (model không báo lỗi khi dữ liệu sai) và gom thông tin cho các bước sau: scale, outlier, biến đổi. Thuật toán chỉ quyết định một phần việc phải làm sau khi đọc, ví dụ cây không cần scale.
+
+Hỏi: skew của chol là 1,143. Bỏ một người có chol = 564 thì còn 0,523. Điều này nói gì?
+Đáp: Độ lệch của chol phần lớn do một outlier chứ không phải cả cột lệch. Skew dùng lũy thừa bậc ba nên rất nhạy với vài giá trị cực đoan; muốn biết lệch vì sao phải nhìn describe() hoặc histogram.
+
+Hỏi: Histogram được dựng thế nào?
+Đáp: Chia trục giá trị thành các bin liền nhau, đếm số dòng rơi vào mỗi bin, vẽ mỗi bin một cột có chiều cao bằng số đếm.
+
+Hỏi: Nhìn một histogram, cần đọc bốn thứ gì?
+Đáp: Tâm (dữ liệu tập trung ở đâu), độ rải, hình dạng (số đỉnh, đối xứng hay lệch) và giá trị lạ.
+
+Hỏi: Vì sao cần plt.figure() trong vòng lặp?
+Đáp: Để mỗi vòng mở một hình mới. Không có nó, các biểu đồ sẽ vẽ chồng lên cùng một hình.
+
+Hỏi: Ở bước EDA, gặp outlier thì làm gì?
+Đáp: Ghi nhận: cột nào, phía nào, bao nhiêu giá trị. Việc xử lý để sau, khi chuẩn bị dữ liệu cho model.
+
+Hỏi: value_counts() trả về gì?
+Đáp: Một Series: index là các giá trị (nhóm) của cột, giá trị là số dòng của mỗi nhóm, xếp giảm dần.
+
+Hỏi: Vì sao df.isnull().sum() ra toàn 0 mà dữ liệu vẫn có giá trị thiếu?
+Đáp: Vì giá trị thiếu được ghi bằng mã 0 trong cột thal. Với pandas, 0 là số hợp lệ nên isnull() không coi là trống.
+
+Hỏi: Vì sao điền thal bằng mode chứ không bằng mean?
+Đáp: thal là cột phân loại, các số 1, 2, 3 chỉ là mã nhóm. Trung bình của mã nhóm không có nghĩa; mode là nhóm phổ biến nhất nên là lựa chọn hợp lý.
+
+Hỏi: Một nhóm chỉ có 4 người thì có vấn đề gì?
+Đáp: Mọi tỷ lệ tính trên nhóm đó dao động rất mạnh theo từng người, nên kết luận về nhóm đó không đáng tin, và model cũng khó học được gì ổn định.
+
+Hỏi: Class imbalance là gì?
+Đáp: Hai nhóm của target lệch nhau nhiều về số lượng. Khi đó một model luôn đoán nhóm đông sẽ có accuracy cao mà không học được gì, nên cần chỉ số khác như recall, precision.
+
+Hỏi: Hai phân phối của một feature theo target chồng khít lên nhau thì kết luận gì?
+Đáp: Feature đó gần như không giúp phân biệt hai nhóm, như chol trong dữ liệu này.
+
+Hỏi: FacetGrid với hue="target" làm gì?
+Đáp: Tách dữ liệu theo giá trị của target và vẽ mỗi nhóm một màu trên cùng một khung, để so hai nhóm trực tiếp.
+
+Hỏi: r = −0,43 giữa oldpeak và target nghĩa là gì?
+Đáp: Quan hệ ngược chiều, độ mạnh vừa: oldpeak càng lớn thì càng hay thuộc nhóm target 0.
+
+Hỏi: Vì sao loại biểu đồ phụ thuộc vào loại biến?
+Đáp: Biến số có phân phối liên tục nên vẽ được đường mật độ; biến phân loại chỉ có vài nhóm nên phải đếm số lượng từng nhóm.
+
+Hỏi: Vì sao so tỷ lệ chứ không so số lượng?
+Đáp: Các nhóm có cỡ khác nhau. Nam đông gấp đôi nữ nên có nhiều người target 1 hơn về số lượng, nhưng tỷ lệ chỉ 45% so với 75% ở nữ.
+
+Hỏi: Vì sao không kết luận gì từ ca = 4?
+Đáp: Nhóm chỉ có 5 người; tỷ lệ tính trên đó thay đổi 20 điểm phần trăm chỉ vì một người.
+
+Hỏi: EDA cho thấy điều gì bất thường về target?
+Đáp: Nhóm target 1 mang các dấu hiệu của người khỏe hơn (nhịp tim tối đa cao, không đau khi gắng sức, ít mạch bị ảnh hưởng), trái với mô tả “nguy cơ cao”. Nhãn nhiều khả năng bị đảo so với bản gốc.
+
+Hỏi: Mỗi chấm trên scatter plot là gì?
+Đáp: Một dòng dữ liệu (một bệnh nhân), đặt theo giá trị của hai biến trên hai trục.
+
+Hỏi: Ô trên đường chéo của pair plot vẽ gì?
+Đáp: Phân phối của riêng biến đó (ở đây là đường KDE), vì scatter của một biến với chính nó không có ý nghĩa.
+
+Hỏi: Vì sao quan tâm tới tương quan giữa các feature?
+Đáp: Hai feature tương quan mạnh mang thông tin trùng lặp (multicollinearity), làm trọng số của model tuyến tính khó diễn giải.
+
+Hỏi: r gần 0 có chắc là hai biến không liên quan?
+Đáp: Không. r chỉ đo quan hệ đường thẳng. Quan hệ hình cong hoặc chữ U có thể cho r gần 0; phải nhìn scatter plot.
+
+Hỏi: Vì sao phải scale trước khi vẽ 5 biến số chung một trục?
+Đáp: Các biến có thang đo rất khác nhau (chol tới 564, oldpeak tới 6,2). Không scale thì biến số nhỏ bị ép dẹt, không đọc được.
+
+Hỏi: pd.melt() làm gì?
+Đáp: Đổi bảng rộng thành bảng dài: các cột biến được gom thành hai cột, một cột chứa tên biến và một cột chứa giá trị; các cột trong id_vars được giữ nguyên.
+
+Hỏi: Khi nào dùng box plot thay cho swarm plot?
+Đáp: Khi dữ liệu đông (swarm không xếp nổi các chấm) hoặc khi mục đích là so sánh nhanh giữa các nhóm.
+
+Hỏi: Hai hộp của hai nhóm gần như trùng nhau thì kết luận gì?
+Đáp: Biến số đó không khác nhau đáng kể giữa hai nhóm.
+
+Hỏi: Hai phân phối của một feature theo target chồng khít lên nhau thì kết luận gì?
+Đáp: Feature đó gần như không giúp phân biệt hai nhóm, như chol trong dữ liệu này.
+
+Hỏi: r = −0,43 giữa oldpeak và target nghĩa là gì?
+Đáp: Quan hệ ngược chiều, độ mạnh vừa: oldpeak càng lớn thì càng hay thuộc nhóm target 0.
+
+Hỏi: Vì sao hệ số Pearson không đáng tin với cột cp?
+Đáp: cp là cột phân loại không có thứ tự; các số 0–3 chỉ là mã. Pearson coi chúng như thang đo, nên kết quả phụ thuộc vào cách đánh số.
+
+Hỏi: Bỏ bớt feature yếu có lợi gì khi dữ liệu nhỏ?
+Đáp: Model đơn giản hơn, ít cơ hội học vẹt những trùng hợp ngẫu nhiên, nên thường ổn định hơn trên dữ liệu mới.
+
+Hỏi: Sáu việc của phần chuẩn bị dữ liệu là gì?
+Đáp: Bỏ cột yếu, xử lý outlier, sửa phân phối lệch, one-hot encoding, scaling, chia train/test.
+
+Hỏi: Bỏ bớt feature yếu có lợi gì khi dữ liệu nhỏ?
+Đáp: Model đơn giản hơn, ít cơ hội học vẹt những trùng hợp ngẫu nhiên, nên thường ổn định hơn trên dữ liệu mới.
+
+Hỏi: Trên box plot, outlier được vẽ thế nào?
+Đáp: Là các chấm rời nằm ngoài hai râu, tức xa hộp hơn 1,5 lần IQR.
+
+Hỏi: Vì sao cây quyết định ít bị outlier ảnh hưởng?
+Đáp: Cây chỉ so giá trị với một ngưỡng. Giá trị lớn hơn ngưỡng bao nhiêu cũng cho cùng một câu trả lời.
+
+Hỏi: -score bằng 2,2 nghĩa là gì?
+Đáp: Giá trị đó lớn hơn mean 2,2 lần độ lệch chuẩn.
+
+Hỏi: Quy tắc IQR coi giá trị nào là outlier?
+Đáp: Giá trị nhỏ hơn Q1 − 1,5 × IQR hoặc lớn hơn Q3 + 1,5 × IQR, với IQR = Q3 − Q1.
+
+Hỏi: Winsorize khác xóa dòng thế nào?
+Đáp: Winsorize giữ lại dòng và chỉ kẹp giá trị cực đoan về một giá trị trần, nên không mất các cột khác của bệnh nhân đó.
+
+Hỏi: Vì sao thalach bị xóa dòng còn trtbps thì kẹp?
+Đáp: thalach chỉ có một outlier nên xóa gần như không mất dữ liệu; trtbps có 13, xóa sẽ mất 4% bệnh nhân.
+
+Hỏi: Vì sao IQR thường được ưa hơn z-score để tìm outlier?
+Đáp: -score dùng mean và std, là hai thứ bị chính outlier kéo lệch. IQR dùng tứ phân vị nên không bị ảnh hưởng.
+
+Hỏi: Skewness bằng 0,996 nói gì về cột?
+Đáp: Cột lệch phải ở mức vừa tới mạnh: có đuôi dài về phía giá trị lớn.
+
+Hỏi: Vì sao không dùng log cho oldpeak?
+Đáp: Cột có 99 giá trị 0, mà log(0) là âm vô cực. Căn bậc hai tính được với 0 nên được chọn.
+
+Hỏi: Vì sao model dạng cây không cần bước biến đổi này?
+Đáp: Cây chỉ so giá trị với ngưỡng, tức chỉ dùng thứ tự. Log và căn bậc hai giữ nguyên thứ tự nên cây chia y như cũ.
+
+Hỏi: Skew giảm còn 0,11 có nghĩa cột đã thành hình chuông chưa?
+Đáp: Chưa chắc. Skew chỉ nói hai bên cân nhau. Với oldpeak, vẫn còn một cột rất cao ở 0; phải vẽ ra mới thấy.
+
+Hỏi: Vì sao không để nguyên cột cp với giá trị 0–3?
+Đáp: Model sẽ coi đó là thang đo có thứ tự và khoảng cách đều, trong khi đây là bốn kiểu đau ngực không có thứ tự. One-hot cho mỗi kiểu một trọng số riêng.
+
+Hỏi: drop_first=True để làm gì?
+Đáp: Bỏ một trong k cột vì nó suy ra được từ các cột còn lại, tránh dummy variable trap. Nhóm bị bỏ thành nhóm tham chiếu.
+
+Hỏi: Cột sex sau one-hot với drop_first thành gì?
+Đáp: Một cột sex_1, giống hệt cột gốc. Với biến hai nhóm, one-hot không đổi gì.
+
+Hỏi: Khi nào không nên dùng one-hot?
+Đáp: Khi biến có thứ tự rõ ràng (dùng ordinal encoding), hoặc có quá nhiều nhóm (số cột phình to).
+
+Hỏi: Vì sao phải scale trước khi dùng SVM?
+Đáp: SVM dựa vào khoảng cách giữa các điểm. Không scale thì cột có số lớn (nhịp tim) quyết định gần hết khoảng cách, cột số nhỏ (oldpeak) bị bỏ qua.
+
+Hỏi: RobustScaler khác StandardScaler ở đâu?
+Đáp: RobustScaler dùng median và IQR thay cho mean và std, nên ít bị outlier kéo lệch.
+
+Hỏi: fit và transform khác nhau thế nào?
+Đáp: fit học các thống kê (median, IQR) từ dữ liệu. transform dùng các thống kê đó để đổi giá trị. fit_transform làm cả hai trên cùng một dữ liệu.
+
+Hỏi: Vì sao không scale các cột one-hot?
+Đáp: Chúng chỉ nhận 0 hoặc 1, đã cùng thang đo với nhau và gần với các cột số sau khi scale.
+
+Hỏi: Vì sao không để nguyên cột cp với giá trị 0–3?
+Đáp: Model sẽ coi đó là thang đo có thứ tự và khoảng cách đều, trong khi đây là bốn kiểu đau ngực không có thứ tự. One-hot cho mỗi kiểu một trọng số riêng.
+
+Hỏi: drop_first=True để làm gì?
+Đáp: Bỏ một trong k cột vì nó suy ra được từ các cột còn lại, tránh dummy variable trap. Nhóm bị bỏ thành nhóm tham chiếu.
+
+Hỏi: RobustScaler khác StandardScaler ở đâu?
+Đáp: RobustScaler dùng median và IQR thay cho mean và std, nên ít bị outlier kéo lệch.
+
+Hỏi: Data leakage trong bài này xảy ra ở bước nào?
+Đáp: Scale (và tính ngưỡng outlier) trên toàn bộ dữ liệu trước khi chia, nên thống kê của tập test đã lọt vào dữ liệu train.
+
+Hỏi: random_state dùng để làm gì?
+Đáp: Cố định cách xáo trộn ngẫu nhiên để mỗi lần chạy đều chia giống nhau, kết quả lặp lại được.
+
+Hỏi: Logistic Regression biến feature thành dự đoán qua những bước nào?
+Đáp: Nhân mỗi feature với trọng số rồi cộng lại thành điểm z; sigmoid đổi z thành xác suất; so với ngưỡng 0,5 để ra 0 hoặc 1.
+
+Hỏi: Loss là gì, và gradient descent làm gì với nó?
+Đáp: Loss là con số đo mức sai của bộ trọng số hiện tại. Gradient descent sửa trọng số từng bước nhỏ theo hướng làm loss giảm, lặp lại tới khi loss không giảm nữa.
+
+Hỏi: Vì sao 87,1% chưa chắc là tốt?
+Đáp: Vì luôn đoán nhóm 1 đã đúng 71% trên tập test này. Phải so với baseline, và xem thêm confusion matrix.
+
+Hỏi: Recall 0,955 nghĩa là gì?
+Đáp: Trong 22 người thật sự thuộc nhóm 1, model nhận ra 21 người và bỏ sót 1.
+
+Hỏi: Nâng ngưỡng từ 0,5 lên 0,7 thì precision và recall đổi thế nào?
+Đáp: Model khắt khe hơn khi báo 1: báo nhầm ít đi (precision tăng) nhưng bỏ sót nhiều hơn (recall giảm).
+
+Hỏi: Vì sao accuracy đổi từ 83,9% tới 96,8% khi chỉ đổi random_state?
+Đáp: Tập test chỉ có 31 người nên mỗi người nặng 3,2 điểm phần trăm. Mỗi cách chia cho một nhóm 31 người khác nhau, dễ hoặc khó đoán hơn.
+
+Hỏi: Cross-validation chạy trên tập nào và để làm gì?
+Đáp: Trên tập train. Nó cho nhiều điểm số thay vì một, để ước lượng chất lượng model ổn định hơn và so sánh các model, trong khi tập test vẫn chưa bị động tới.
+
+Hỏi: Dấu hiệu của overfitting là gì?
+Đáp: Điểm trên train cao hơn hẳn điểm cross-validation hoặc test.
+
+Hỏi: Stratified k-fold khác k-fold thường ở đâu?
+Đáp: Nó chia sao cho mỗi fold giữ đúng tỷ lệ các nhóm của target, nên điểm giữa các fold ít dao động hơn với bài toán phân loại.
+
+Hỏi: Khóa học chạy cross_val_score trên X_test thì sai ở đâu?
+Đáp: Hàm đó train lại model trên các phần của tập test (khoảng 28 người) và chấm trên 3–4 người mỗi lượt. Nó không đánh giá model đã train trên 271 người, và làm tập test mất vai trò dữ liệu chưa thấy.
+
+Hỏi: Hai trục của ROC curve là gì?
+Đáp: Trục dọc là True Positive Rate (recall): tỷ lệ người nhóm 1 được bắt đúng. Trục ngang là False Positive Rate: tỷ lệ người nhóm 0 bị báo nhầm.
+
+Hỏi: Mỗi điểm trên đường ROC ứng với cái gì?
+Đáp: Một ngưỡng quyết định. Hạ ngưỡng thì đi dần từ góc dưới trái lên góc trên phải.
+
+Hỏi: AUC = 0,5 và AUC = 1 nghĩa là gì?
+Đáp: 0,5 là model không phân biệt được hai nhóm, ngang đoán bừa. 1 là model luôn cho người nhóm 1 điểm cao hơn người nhóm 0.
+
+Hỏi: Vì sao AUC hữu ích hơn accuracy khi so hai model?
+Đáp: AUC không phụ thuộc vào ngưỡng quyết định và ít bị ảnh hưởng khi hai nhóm lệch nhau về số lượng.
+
+Hỏi: Hyperparameter khác parameter thế nào?
+Đáp: Parameter do máy học trong lúc fit (trọng số, ngưỡng chia). Hyperparameter do người đặt trước khi train, và được chọn bằng cách thử rồi so bằng cross-validation.
+
+Hỏi: L1 và L2 khác nhau ở tác dụng nào?
+Đáp: L2 thu nhỏ mọi trọng số nhưng không đưa về 0. L1 đưa trọng số của feature yếu về đúng 0, tức tự loại feature.
+
+Hỏi: C nhỏ thì model thế nào?
+Đáp: Regularization mạnh: trọng số bị ép nhỏ, model đơn giản hơn, dễ underfit nếu quá nhỏ.
+
+Hỏi: Vì sao GridSearchCV không làm “lộ” tập test?
+Đáp: Nó chấm mỗi tổ hợp bằng cross-validation bên trong tập train. Tập test không tham gia vào việc chọn.
+
+Hỏi: Lưới 3 hyperparameter, mỗi cái 4 giá trị, 5-fold: train bao nhiêu lần?
+Đáp: 4 × 4 × 4 = 64 tổ hợp, nhân 5 fold là 320 lần, cộng một lần train lại cuối cùng.
+
+Hỏi: Decision Tree chọn câu hỏi ở mỗi nút theo tiêu chí gì?
+Đáp: Chọn câu hỏi (feature và ngưỡng) làm hai nhóm con thuần nhất, tức làm Gini impurity giảm nhiều nhất.
+
+Hỏi: Gini impurity bằng 0 và 0,5 nghĩa là gì?
+Đáp: 0: nhóm chỉ gồm một loại target. 0,5: hai loại trộn đều nhau, mức lẫn lộn cao nhất với hai nhóm.
+
+Hỏi: Cây không giới hạn độ sâu đạt 100% trên train. Vì sao đó là tin xấu?
+Đáp: Cây đã chia nhỏ tới mức nhớ riêng từng bệnh nhân. Điểm cross-validation chỉ khoảng 67%, thấp hơn cả cây một tầng: đó là overfitting.
+
+Hỏi: Logistic Regression không học được kiểu luật nào mà cây học được?
+Đáp: Luật lồng nhau, tức ảnh hưởng của một feature phụ thuộc vào giá trị của feature khác (tương tác giữa các feature).
+
+Hỏi: SVM chọn ranh giới theo tiêu chí gì?
+Đáp: Ranh giới có margin rộng nhất, tức cách xa các điểm gần nhất của cả hai nhóm nhất.
+
+Hỏi: Support vector là gì?
+Đáp: Những điểm dữ liệu nằm sát hoặc bên trong lề. Chỉ chúng quyết định vị trí ranh giới.
+
+Hỏi: Vì sao SVM bắt buộc phải scale feature?
+Đáp: SVM tính khoảng cách giữa các điểm. Không scale thì feature có số lớn chi phối khoảng cách.
+
+Hỏi: Kernel linear thắng rbf trên dữ liệu này nói lên điều gì?
+Đáp: Ranh giới thật giữa hai nhóm gần với đường thẳng; ranh giới cong chỉ thêm khả năng học vẹt khi dữ liệu ít.
+
+Hỏi: Random Forest làm các cây khác nhau bằng cách nào?
+Đáp: Mỗi cây học từ một mẫu bootstrap khác nhau của tập train, và ở mỗi lần chia chỉ được xét một phần ngẫu nhiên các feature.
+
+Hỏi: Vì sao lấy trung bình nhiều cây lại tốt hơn một cây?
+Đáp: Mỗi cây học vẹt theo một kiểu khác nhau. Khi bỏ phiếu, sai số riêng của từng cây triệt tiêu lẫn nhau, còn phần tín hiệu chung được giữ lại.
+
+Hỏi: Feature importance của rừng nên đọc thận trọng ở điểm nào?
+Đáp: Nó thiên vị cột số có nhiều giá trị khác nhau. Khi cần chắc chắn nên dùng permutation importance.
+
+Hỏi: Lưới 4 × 2 × 2 × 2 với 5-fold train bao nhiêu lần?
+Đáp: 32 tổ hợp × 5 = 160 lần, cộng một lần train lại cuối cùng.
+
+Hỏi: Vì sao không nên kết luận Random Forest tốt nhất từ 90,3% so với 87,1%?
+Đáp: Hai con số chỉ khác nhau một bệnh nhân trong tập test 31 người, nhỏ hơn nhiều so với dao động do cách chia. Cross-validation trên train lại cho Logistic Regression điểm cao hơn.
+
+Hỏi: Khoảng cách giữa điểm train và điểm CV nói lên điều gì?
+Đáp: Mức overfitting. Ba model dạng cây đạt 100% trên train nhưng CV thấp hơn 20–32 điểm; Logistic Regression chỉ chênh khoảng 1 điểm.
+
+Hỏi: Chọn model theo điểm test thì có vấn đề gì?
+Đáp: Tập test bị dùng để chọn, nên điểm của model thắng lạc quan hơn thực tế. Việc chọn phải dựa vào cross-validation.
+
+Hỏi: Khi hai model ngang nhau về điểm, chọn theo tiêu chí gì?
+Đáp: Model đơn giản hơn, chạy nhanh hơn, dễ diễn giải hơn.
+
+Hỏi: Pipeline ngăn data leakage bằng cách nào?
+Đáp: Mọi bước tiền xử lý nằm trong Pipeline chỉ được fit trên dữ liệu đưa vào pipe.fit(), tức tập train. Khi dự đoán, các bước chỉ transform bằng những gì đã học.
+
+Hỏi: Vì sao lưu cả pipeline thay vì chỉ lưu model?
+Đáp: Dữ liệu mới phải được scale và mã hóa bằng đúng các con số đã học lúc train. Lưu cả pipeline thì các con số đó đi kèm model.
+
+Hỏi: stratify=y làm gì?
+Đáp: Giữ tỷ lệ các nhóm của target như nhau ở tập train và tập test.
+
+Hỏi: Thứ tự chuẩn của một dự án ML là gì?
+Đáp: Làm sạch cố định → chia train/test → cross-validation trên train để chọn model và hyperparameter → train lại trên toàn bộ train → chấm trên test một lần.
+
+Hỏi: Vì sao không nên chỉnh model sau khi đã xem điểm test?
+Đáp: Mỗi lần chỉnh theo điểm test là đưa thông tin của test vào quá trình chọn model. Điểm test khi đó không còn đại diện cho dữ liệu mới.
+
+Hỏi: Trong checklist chuẩn, bước nào phải đứng trước mọi bước tiền xử lý “học từ dữ liệu”?
+Đáp: Chia train/test. Sau đó outlier, mã hóa, scale chỉ được học từ tập train.
+
+Hỏi: Muốn xem một biến số khác nhau thế nào giữa các nhóm của một biến phân loại thì dùng biểu đồ gì?
+Đáp: Box plot (hoặc swarm plot với dữ liệu nhỏ).
+
+Hỏi: Ba con số nào nên có trong báo cáo kết quả?
+Đáp: Điểm cross-validation kèm độ lệch chuẩn, điểm trên test, và mức baseline để so.
+
+Hỏi: Gặp model đạt 100% trên train thì nghĩ tới gì đầu tiên?
+Đáp: Overfitting. Kiểm tra điểm cross-validation; nếu thấp hơn hẳn thì giảm độ phức tạp của model.
+
+Hỏi: Vì sao ngưỡng như “skew > 1 là lệch mạnh” không nên áp như luật?
+Đáp: Vì nó là quy ước, và còn phụ thuộc lĩnh vực, cỡ dữ liệu, model. Cây gần như không quan tâm độ lệch. Khi sát ngưỡng thì thử cả hai cách và so bằng cross-validation.
+
+Hỏi: Một cột có 8% giá trị nằm ngoài ngưỡng IQR. Vì sao không nên xóa hết như outlier?
+Đáp: Nhiều tới vậy thường không phải vài điểm lạ mà là đuôi tự nhiên của một phân phối lệch. Xóa sẽ mất nhiều dữ liệu và bóp méo cột; nên biến đổi (log, căn) hoặc kẹp.
+
+Hỏi: Vì sao một feature có |r| = 0,95 với target lại đáng lo hơn là đáng mừng?
+Đáp: Dữ liệu thật hiếm khi có quan hệ mạnh như vậy. Thường là leakage: cột được ghi sau khi biết kết quả, nên lúc dự đoán thật sẽ không có. Phải hỏi cột đó sinh ra từ đâu.
+
+Hỏi: Thí nghiệm bỏ 3 cột yếu cho CV 0,845 so với 0,852 khi giữ đủ. Kết luận gì?
+Đáp: Chênh lệch nhỏ hơn nhiều so với độ lệch chuẩn (5–6 điểm), nên hai cách ngang nhau. Bỏ cột không làm model tốt lên; giữ bản gọn hơn là lựa chọn vì đơn giản, không phải vì điểm.
+
+Hỏi: Vì sao nên thêm cột cờ “bị thiếu” khi điền giá trị cho cột thiếu 5–30%?
+Đáp: Vì việc thiếu có thể mang thông tin (ví dụ chỉ người bệnh nặng mới bỏ một xét nghiệm). Điền giá trị điển hình sẽ xóa mất tín hiệu đó; cột cờ giữ nó lại cho model.
+
+Hỏi: Supervised và unsupervised learning khác nhau ở điểm nào?
+Đáp: Supervised có đáp án (target) để học và để chấm. Unsupervised không có đáp án: máy tìm cấu trúc trong dữ liệu, còn người phải tự đánh giá cấu trúc đó có nghĩa không.
+
+Hỏi: Vì sao “đoán số người chết năm sau” là regression chứ không phải classification?
+Đáp: Vì đáp án là một con số liên tục, không phải một nhãn trong vài lựa chọn có sẵn.
+
+Hỏi: Panel data là gì?
+Đáp: Dữ liệu theo dõi nhiều đối tượng qua nhiều thời điểm. Ở đây là 5 vùng, mỗi vùng 35 năm.
+
+Hỏi: Vì sao các dòng trong bảng này không độc lập với nhau?
+Đáp: Hai năm liền nhau của cùng một vùng liên quan chặt: xung đột thường kéo dài. Điều này ảnh hưởng tới cách chia train/test và cách đọc p-value.
+
+Hỏi: Kernel là gì, và vì sao nên Restart Kernel and Run All trước khi chia sẻ notebook?
+Đáp: Kernel là tiến trình Python giữ các biến trong bộ nhớ. Chạy các ô lộn xộn thì biến có thể đến từ ô đã xóa hoặc sửa; chạy lại từ đầu chứng minh notebook tự chạy được.
+
+Hỏi: Cài thư viện xong mà notebook vẫn báo không tìm thấy thì kiểm tra gì trước?
+Đáp: Xem sys.executable để biết kernel đang dùng Python nào, rồi cài đúng vào môi trường đó.
+
+Hỏi: Khi nào nên dùng Colab?
+Đáp: Khi không muốn cài đặt, cần chia sẻ nhanh hoặc cần GPU, và dữ liệu không nhạy cảm.
+
+Hỏi: Vì sao nên viết câu hỏi trước khi vẽ biểu đồ?
+Đáp: Để mỗi biểu đồ có mục đích. Không có câu hỏi thì dễ vẽ rất nhiều mà không rút ra được kết luận nào, hoặc chỉ nhặt ra những gì trông thú vị.
+
+Hỏi: Một dòng trong conflict.csv đại diện cho cái gì?
+Đáp: Một vùng (hoặc cả thế giới) trong một năm, kèm số người chết theo năm loại bạo lực.
+
+Hỏi: Balanced panel là gì, vì sao cần kiểm tra?
+Đáp: Mọi đối tượng đều có đủ mọi thời điểm. Nếu thiếu năm ở giữa, các phép tính dựa trên “năm liền trước” sẽ lấy nhầm năm.
+
+Hỏi: Vì sao xem cả tail() chứ không chỉ head()?
+Đáp: File thường được sắp theo nhóm, nên các trường hợp đặc biệt như dòng tổng hay nằm ở cuối.
+
+Hỏi: Một nhóm vũ trang tấn công làng, giết dân thường. Xếp vào cột nào?
+Đáp: One-sided violence, vì bên bị tấn công là thường dân. Non-state dành cho hai nhóm cùng có vũ trang đánh nhau.
+
+Hỏi: Vì sao Extrasystemic toàn số 0?
+Đáp: Đó là loại xung đột giữa một nhà nước và nhóm vũ trang ngoài lãnh thổ, về cơ bản là chiến tranh thuộc địa, đã kết thúc trước 1989.
+
+Hỏi: Số 0 trong bảng có nghĩa là không ai chết không?
+Đáp: Không. Nó nghĩa là không có xung đột nào loại đó đạt ngưỡng 25 người chết trong năm.
+
+Hỏi: Vì sao không thể dùng bảng này để nói vùng nào nguy hiểm nhất cho một người dân?
+Đáp: Vì chưa chia cho dân số. Cần thêm dữ liệu dân số để tính tỷ lệ.
+
+Hỏi: Vì sao kiểm tra trùng khóa cần thiết ngay cả khi không có dòng nào trùng hoàn toàn?
+Đáp: Hai dòng có thể cùng vùng, cùng năm nhưng khác số liệu (ví dụ hai lần cập nhật). duplicated() trên cả dòng không thấy, nhưng phép cộng sẽ tính hai lần.
+
+Hỏi: ero-inflated nghĩa là gì?
+Đáp: Cột có rất nhiều số 0 so với phân phối thường, vì nó trộn hai câu hỏi: hiện tượng có xảy ra không, và nếu có thì lớn bao nhiêu.
+
+Hỏi: Làm sao biết số 0 là thật chứ không phải giá trị thiếu bị giấu?
+Đáp: Tra định nghĩa của nguồn dữ liệu, xem số 0 có hợp lý trong bối cảnh không và có xuất hiện một cách có hệ thống không.
+
+Hỏi: Std lớn hơn mean nhiều lần (với dữ liệu không âm) báo hiệu điều gì?
+Đáp: Phân phối đuôi nặng: vài giá trị cực lớn đang chi phối, nên mean và std không mô tả được một dòng điển hình.
+
+Hỏi: Ba mặt của nhất quán dữ liệu là gì?
+Đáp: Chữ (một thứ chỉ có một cách viết), số (đúng khoảng, đúng đơn vị) và cấp độ (mọi dòng cùng một hạt dữ liệu, không lẫn dòng tổng).
+
+Hỏi: Vì sao lỗi đếm trùng World khó phát hiện khi nhìn biểu đồ?
+Đáp: Vì mọi năm cùng bị nhân đôi nên hình dạng đường không đổi, chỉ con số trên trục sai.
+
+Hỏi: Vì sao giữ World lại ở biến riêng thay vì xóa hẳn?
+Đáp: Để đối soát: tổng năm vùng mình tính ra phải khớp với World.
+
+Hỏi: assert tốt hơn print ở chỗ nào khi kiểm tra dữ liệu?
+Đáp: assert tự dừng chương trình khi sai. print cần người đọc và nhận ra con số không ổn.
+
+Hỏi: Vì sao histogram trên số gốc dồn hết vào một cột?
+Đáp: Vì các bin có độ rộng bằng nhau và độ rộng đó do khoảng min–max quyết định. Một giá trị cực lớn kéo giãn khoảng này, nên mọi giá trị thường rơi chung vào bin đầu.
+
+Hỏi: Vì sao dùng log1p thay vì log?
+Đáp: Vì dữ liệu có số 0, mà log của 0 là âm vô cùng. log1p tính log(1 + x), cho 0 thành 0.
+
+Hỏi: Trên thang log, khoảng cách bằng nhau nghĩa là gì?
+Đáp: Cùng một tỷ lệ. Từ 10 lên 100 và từ 1.000 lên 10.000 cách nhau bằng nhau vì đều là gấp 10.
+
+Hỏi: Skew giảm từ 13 xuống −0,9 nghĩa là gì?
+Đáp: Đuôi dài bên phải đã được nén lại, phân phối gần đối xứng hơn nhiều; chỉ còn hơi kéo về bên trái do các giá trị rất nhỏ và số 0.
+
+Hỏi: Vì sao biểu đồ đường trên trục thường khiến 2005 và 2022 trông gần nhau?
+Đáp: Trục dọc phải kéo tới 823 nghìn để chứa năm 1994, nên chênh lệch giữa 19 nghìn và 310 nghìn chỉ chiếm một phần nhỏ chiều cao.
+
+Hỏi: Mean trượt và median trượt khác nhau thế nào khi có outlier?
+Đáp: Mean trượt lan outlier ra mọi cửa sổ chứa nó, làm cả các năm bình thường bên cạnh cao giả. Median trượt gần như không bị ảnh hưởng.
+
+Hỏi: Vì sao không được dùng center=True khi làm feature cho model dự đoán?
+Đáp: Vì cửa sổ ở giữa dùng cả các năm phía sau, tức là đưa thông tin tương lai vào đầu vào.
+
+Hỏi: Small multiples là gì, và phải cẩn thận điều gì?
+Đáp: Nhiều biểu đồ nhỏ cùng kiểu, mỗi ô một nhóm. Nếu mỗi ô có thang riêng thì chỉ so được hình dạng, không so được độ lớn.
+
+Hỏi: Vì sao hai vùng có thể đổi thứ hạng khi chuyển từ tổng sang median?
+Đáp: Tổng bị vài năm rất lớn kéo lên, median phản ánh năm điển hình. Vùng bùng nổ có tổng cao nhưng median thấp; vùng dai dẳng thì ngược lại.
+
+Hỏi: Robustness check ở bài này làm gì?
+Đáp: Bỏ năm 1994 rồi xếp hạng lại. Thứ tự không đổi nên kết luận không phụ thuộc vào một sự kiện duy nhất.
+
+Hỏi: Ecological fallacy là gì?
+Đáp: Lấy kết luận ở cấp nhóm (vùng) áp cho từng thành viên trong nhóm (quốc gia, con người).
+
+Hỏi: Vì sao vẽ năm vùng trên cùng một trục log tốt hơn mỗi ô một trục riêng?
+Đáp: Chung trục thì so được cả độ lớn; trục log giữ cho vùng nhỏ và vùng lớn đều đọc được.
+
+Hỏi: Vì sao một điểm có thể làm Pearson về gần 0?
+Đáp: Pearson dựa trên khoảng cách tới mean. Điểm cực xa chi phối cả mean lẫn độ lệch chuẩn, nên phần đóng góp của các điểm còn lại trở nên không đáng kể.
+
+Hỏi: Spearman 0,70 nghĩa là gì?
+Đáp: Khi xếp hạng theo cột này và cột kia, hai thứ hạng khá khớp nhau: dòng đứng cao ở cột này thường đứng cao ở cột kia.
+
+Hỏi: Vì sao heatmap có hàng trống khi giữ cột extrasystemic?
+Đáp: Cột không thay đổi thì độ lệch chuẩn bằng 0, phép chia trong công thức tương quan không xác định nên ra NaN.
+
+Hỏi: Nghịch lý Simpson nhắc mình làm gì?
+Đáp: Tính lại quan hệ trong từng nhóm trước khi tin con số gộp.
+
+Hỏi: Khi nào dùng cột nhóm, khi nào dùng cột 100%?
+Đáp: Cột nhóm khi muốn so độ lớn giữa các nhóm. Cột 100% khi muốn so cơ cấu bên trong mỗi nhóm, bất kể tổng lớn nhỏ.
+
+Hỏi: melt làm gì và vì sao seaborn cần nó?
+Đáp: Đổi bảng rộng (mỗi loại một cột) thành bảng dài (mỗi dòng một cặp vùng–loại). Seaborn đọc tên cột để gán vào trục và màu nên cần dạng dài.
+
+Hỏi: Vì sao chia vung_loai cho vung_loai.sum(axis=1) bằng dấu / lại ra NaN?
+Đáp: Vì pandas khớp nhãn của Series (tên vùng) với tên cột (tên loại), không cái nào trùng. Phải dùng div với axis=0 để khớp theo hàng.
+
+Hỏi: Con số 56% interstate của châu Âu cần đọc cẩn thận ở điểm nào?
+Đáp: Nó đến gần như hoàn toàn từ 2022–2023; bỏ hai năm đó thì bằng 0.
+
+Hỏi: nlargest khác sort_values rồi head thế nào?
+Đáp: Kết quả như nhau, nlargest viết gọn hơn và nhanh hơn trên bảng lớn vì không phải sắp xếp toàn bộ.
+
+Hỏi: Vì sao non-state không có trong top 10 dù chiếm đa số ở châu Mỹ?
+Đáp: Vì nó gây thiệt hại đều đặn mỗi năm ở mức vừa phải, không có năm nào cực lớn. Top N chỉ bắt được kiểu bùng nổ.
+
+Hỏi: Một cuộc chiến kéo dài bốn năm xuất hiện thế nào trong bảng này?
+Đáp: Thành bốn dòng khác nhau, mỗi năm một dòng, và có thể lẫn với các cuộc xung đột khác cùng vùng.
+
+Hỏi: Vì sao lớp dưới cùng của cột chồng dễ so nhất?
+Đáp: Vì mọi năm nó đều bắt đầu từ 0, nên so đỉnh cũng là so độ dày. Các lớp trên có chân ở độ cao khác nhau.
+
+Hỏi: Vì sao không nên dùng thang log cho cột chồng?
+Đáp: Trên thang log chiều cao không cộng được: cùng một giá trị sẽ dày mỏng khác nhau tùy nó nằm ở đâu trong chồng.
+
+Hỏi: Dẫn đầu 30/35 năm nhưng tổng chỉ gấp chưa tới hai lần one-sided. Giải thích thế nào?
+Đáp: One-sided dồn gần hết vào năm 1994. Tổng bị một năm kéo lên, còn đếm số năm dẫn đầu thì năm đó chỉ được tính một lần.
+
+Hỏi: Vì sao biến quan trọng nhất nên đặt ở trục chứ không phải kích thước?
+Đáp: Mắt so vị trí chính xác hơn nhiều so với diện tích.
+
+Hỏi: Vòng tròn to mà nằm ở góc thấp của cả hai trục nói lên điều gì?
+Đáp: Tổng lớn nhưng không do hai biến trên trục, nên có một biến khác (ở đây là interstate) tạo ra nó.
+
+Hỏi: Vì sao bật log_x có thể làm mất dữ liệu?
+Đáp: Log của 0 không xác định, nên mọi dòng bằng 0 không vẽ được và biến mất không cảnh báo.
+
+Hỏi: Lọc với tên vùng viết sai thì chuyện gì xảy ra?
+Đáp: Các dòng đó không khớp và bị bỏ qua, không có lỗi nào. Kết quả thiếu nhóm mà vẫn chạy tiếp.
+
+Hỏi: transform khác agg ở chỗ nào?
+Đáp: agg trả về một dòng mỗi nhóm. transform trả về số dòng như cũ, mỗi dòng nhận kết quả của nhóm mình, nên gán thành cột được.
+
+Hỏi: Vì sao phải groupby trước khi rolling?
+Đáp: Để cửa sổ không vượt ranh giới giữa hai vùng, làm trộn số liệu của vùng này vào vùng kia.
+
+Hỏi: Vì sao kết luận “tăng gấp 10” cần thêm số tuyệt đối?
+Đáp: Vì gấp nhiều lần từ một nền nhỏ có thể vẫn là một thay đổi nhỏ về số người.
+
+Hỏi: Vì sao inertia thấp nhất không phải là k tốt nhất?
+Đáp: Inertia luôn giảm khi thêm cụm, tới 0 khi mỗi điểm là một cụm. Phải tìm chỗ thêm cụm không còn giúp nhiều.
+
+Hỏi: Silhouette 0,88 ở k = 2 trên số gốc vì sao vô dụng?
+Đáp: Vì một cụm chỉ có đúng một dòng (châu Phi 1994). Hai cụm tách nhau rất xa về hình học nhưng không nói thêm được gì.
+
+Hỏi: Vì sao phải nhìn kích thước cụm?
+Đáp: Để phát hiện cụm chỉ gồm outlier. Thước đo tổng hợp không cho thấy điều đó.
+
+Hỏi: Phát hiện cụm 2 trùng với interstate > 0 thay đổi cách báo cáo thế nào?
+Đáp: Không trình bày nó như một kiểu mới do máy khám phá, mà nói rõ đó là nhóm có chiến tranh giữa các nước, một điều kiện có/không của một cột.
+
+Hỏi: Adjusted Rand Index dùng để làm gì ở đây?
+Đáp: So kết quả giữa các lần chạy với seed khác nhau để biết cách chia có ổn định không.
+
+Hỏi: Vì sao đối chiếu cụm với vùng và năm là một phép kiểm tra tốt?
+Đáp: Vì hai biến đó không được đưa vào thuật toán. Nếu cụm vẫn khớp với chúng thì cấu trúc tìm được không phải ngẫu nhiên.
+
+Hỏi: Vì sao phân cụm theo tổng lại tách châu Phi ra?
+Đáp: Vì tổng phản ánh quy mô, và châu Phi lớn hơn hẳn ở nhiều cột. Dùng cơ cấu thì quy mô bị loại bỏ, chỉ còn kiểu bạo lực.
+
+Hỏi: Vì sao không nên tin clustering trên 5 dòng?
+Đáp: Quá ít điểm nên kết quả đổi theo từng lựa chọn nhỏ, silhouette thấp, và không có cách nào kiểm tra độ ổn định.
+
+Hỏi: Các dải màu dài theo thời gian gợi ý điều gì cho phần dự đoán?
+Đáp: Năm sau thường giống năm trước, nên dự đoán “giữ nguyên như năm nay” đã là một mốc khá mạnh.
+
+Hỏi: animation_frame và animation_group khác nhau thế nào?
+Đáp: animation_frame là biến tạo ra các khung (năm). animation_group cho biết phần tử nào ở các khung khác nhau là cùng một đối tượng để chuyển động liền mạch.
+
+Hỏi: Không khóa trục thì sai ở đâu?
+Đáp: Mỗi khung có thang riêng, cột dài nhất của năm nào cũng chạm mép. Độ dài không còn so được giữa các năm.
+
+Hỏi: Khi nào nên dùng small multiples thay cho animation?
+Đáp: Khi người xem cần so sánh các thời điểm với nhau, hoặc khi tài liệu được in ra hay đọc mà không có người thuyết trình.
+
+Hỏi: Vì sao màu lấy từ bảng chuẩn hóa mà chữ lấy từ bảng gốc?
+Đáp: Màu cần so được giữa các ô trong cột, còn người đọc cần con số thật có đơn vị.
+
+Hỏi: Hệ số biến thiên dùng khi nào?
+Đáp: Khi muốn so mức độ dao động của các nhóm có quy mô khác nhau; chia std cho mean để bỏ ảnh hưởng của quy mô.
+
+Hỏi: Chuẩn hóa theo hàng trả lời câu hỏi gì?
+Đáp: Mỗi vùng tệ nhất vào lúc nào so với chính nó, bất kể nó lớn hay nhỏ so với vùng khác.
+
+Hỏi: Kurtosis cao nói gì về dữ liệu?
+Đáp: Đuôi dày: các giá trị cực đoan xuất hiện thường xuyên hoặc xa hơn nhiều so với phân phối chuẩn.
+
+Hỏi: p-value 0,018 của Shapiro nghĩa là gì?
+Đáp: Nếu dữ liệu thật sự chuẩn thì chỉ khoảng 1,8% số lần gặp được mẫu lệch từ mức này trở lên. Nên ta bác bỏ giả thuyết chuẩn ở ngưỡng 5%.
+
+Hỏi: Vì sao mẫu rất lớn hầu như luôn cho p nhỏ?
+Đáp: Mẫu càng lớn, kiểm định càng nhạy, phát hiện được cả những độ lệch nhỏ không có ý nghĩa thực tế.
+
+Hỏi: Biết dữ liệu không chuẩn thì thay đổi việc gì?
+Đáp: Dùng median thay mean, Spearman thay Pearson, IQR hoặc log trước khi tìm outlier, và lấy log trước các thuật toán dựa trên khoảng cách.
+
+Hỏi: Vì sao một cột hằng số làm mất toàn bộ dữ liệu khi lọc z < 4?
+Đáp: Std bằng 0 nên z là NaN. NaN so với số nào cũng ra False, và điều kiện all yêu cầu mọi cột đều đúng nên không dòng nào qua được.
+
+Hỏi: Sáu năm liên tiếp của châu Mỹ bị đánh dấu nên hiểu thế nào?
+Đáp: Đó là một mức mới kéo dài, không phải ngoại lệ. Nó bị đánh dấu vì so với phân phối gộp của cả năm vùng.
+
+Hỏi: Vì sao z trên log hợp hơn với dữ liệu này?
+Đáp: Vì sau log dữ liệu gần hình chuông hơn, nên giả định phía sau ngưỡng 3 gần đúng hơn.
+
+Hỏi: Vì sao phải scale lại sau khi bỏ outlier?
+Đáp: Mean và std cũ bị outlier làm phồng. Dùng lại thì các dòng còn lại vẫn bị nén sát nhau.
+
+Hỏi: Vì sao dừng ở k = 2 dù k = 3 có silhouette cao hơn?
+Đáp: Cụm thứ ba chỉ có một dòng, tức là thuật toán lại đi tách outlier mới.
+
+Hỏi: So với bỏ outlier, log có lợi thế gì?
+Đáp: Giữ được mọi dòng, và chuyển khoảng cách từ “chênh bao nhiêu” sang “gấp mấy lần”, nên cụm phản ánh kiểu bạo lực thay vì độ lớn.
+
+Hỏi: Vì sao PCA cần các cột có tương quan với nhau?
+Đáp: Tương quan nghĩa là có thông tin trùng lặp, nên gộp lại được vào một trục. Các cột độc lập thì mỗi trục mang một phần riêng, bỏ trục nào cũng mất.
+
+Hỏi: Explained variance 74% nghĩa là gì?
+Đáp: Hình hai chiều giữ lại 74% tổng phương sai của dữ liệu đã chuẩn hóa; 26% nằm ở các trục không được vẽ.
+
+Hỏi: Vì sao phải scale trước PCA?
+Đáp: PCA đi theo hướng phương sai lớn nhất. Không scale thì cột có con số lớn sẽ tự thành PC1 chỉ vì đơn vị của nó.
+
+Hỏi: Đọc loadings để làm gì?
+Đáp: Để biết mỗi trục pha từ những cột nào, từ đó đặt tên và giải thích biểu đồ.
+
+Hỏi: Vì sao nên phân cụm trên dữ liệu gốc rồi vẽ bằng PCA, thay vì phân cụm trên hình?
+Đáp: Hình đã mất một phần thông tin, hai điểm trông gần có thể thật ra ở xa nhau.
+
+Hỏi: Vì sao dùng pd.cut chứ không dùng pd.qcut để chia mức rủi ro?
+Đáp: Mức rủi ro cần nghĩa cố định theo thời gian. qcut chia theo phân vị nên ngưỡng đổi theo dữ liệu, và luôn có đúng 25% số dòng bị coi là “rất cao”.
+
+Hỏi: Đọc một hàng của bảng chuyển mức thế nào?
+Đáp: Trong tất cả các năm ở mức đó, bao nhiêu phần trăm năm kế tiếp rơi vào từng mức. Mỗi hàng cộng lại bằng 100%.
+
+Hỏi: Vì sao phải groupby theo vùng trước khi shift(-1)?
+Đáp: Để năm 2023 của vùng này không lấy nhầm năm 1989 của vùng kế tiếp làm “năm sau”.
+
+Hỏi: Vì sao không tô màu cả châu lục lên bản đồ thế giới?
+Đáp: Dữ liệu chỉ có cấp vùng; tô như vậy gợi ý sai rằng mọi quốc gia trong vùng có cùng mức rủi ro.
+
+Hỏi: Vì sao +1016% rồi −92% gần như đưa về chỗ cũ?
+Đáp: Phần trăm tính trên nền của năm trước. Sau khi tăng gấp 11 lần, nền rất lớn, nên giảm 92% của nền đó là đủ để quay về mức ban đầu.
+
+Hỏi: inf và NaN trong pct_change đến từ đâu?
+Đáp: Năm trước bằng 0: số dương chia 0 ra inf, 0 chia 0 ra NaN. Năm đầu tiên cũng là NaN vì không có năm trước.
+
+Hỏi: Vì sao không lấy trung bình cộng các phần trăm tăng trưởng?
+Đáp: Vì tăng và giảm không đối xứng nên trung bình bị đẩy lên cao. Dùng CAGR hoặc trung bình log-ratio.
+
+Hỏi: log của tỷ lệ bằng −1 nghĩa là gì?
+Đáp: Còn một nửa so với năm trước.
+
+Hỏi: Vì sao đường lũy kế đi lên không phải là tin xấu?
+Đáp: Vì cộng dồn các số không âm thì luôn tăng hoặc đứng yên. Phải nhìn độ dốc mới biết đang nặng hay nhẹ.
+
+Hỏi: Đường lũy kế cong lên nghĩa là gì?
+Đáp: Mỗi năm cộng thêm nhiều hơn năm trước: nhịp đang nhanh dần.
+
+Hỏi: idxmax trên chuỗi True/False trả về gì?
+Đáp: Nhãn của phần tử True đầu tiên, vì True lớn hơn False và idxmax lấy vị trí đầu tiên đạt giá trị lớn nhất.
+
+Hỏi: Vì sao LinearRegression cho hệ số 1, 1, 1, 1?
+Đáp: Vì target được tạo ra bằng cách cộng bốn cột đó. Model chỉ tìm lại đúng công thức.
+
+Hỏi: Target leakage khác overfitting thế nào?
+Đáp: Overfitting: học thuộc train nên kém trên test. Leakage: cả train lẫn test đều chứa đáp án nên điểm test cũng đẹp, và chỉ lộ ra khi dùng thật.
+
+Hỏi: shift(-1) được dùng ở đâu và vì sao chỉ ở đó?
+Đáp: Chỉ để tạo target, vì nó lấy giá trị của tương lai. Dùng cho feature là rò rỉ.
+
+Hỏi: Vì sao mất 15 dòng khi dropna?
+Đáp: Mỗi vùng mất hai năm đầu vì chưa đủ ba năm cho trung bình trượt, và mất năm 2023 vì chưa có năm sau. 3 × 5 = 15.
+
+Hỏi: Vì sao KFold xáo trộn cho điểm đẹp giả với dữ liệu này?
+Đáp: Vì các năm liền kề rất giống nhau. Xáo trộn thì năm trước và năm sau của dòng test nằm trong train, model chỉ cần nội suy.
+
+Hỏi: Naive forecast là gì?
+Đáp: Dự đoán kỳ sau bằng đúng giá trị kỳ này. Là mốc tối thiểu cho mọi bài toán dự báo.
+
+Hỏi: Vì sao để scaler trong pipeline?
+Đáp: Để mỗi lượt CV chỉ fit scaler trên phần học, không cho thông tin của phần chấm lọt vào.
+
+Hỏi: Đoán phần thay đổi giúp gì khi dữ liệu ít?
+Đáp: Model bắt đầu từ baseline thay vì từ số không. Khi không học được gì, nó trả về gần 0 và kết quả gần bằng baseline thay vì tệ hơn nhiều.
+
+Hỏi: MAE log bằng 0,7 thì lệch khoảng bao nhiêu lần?
+Đáp: e0,7  2 lần: dự đoán điển hình gấp đôi hoặc bằng nửa giá trị thật.
+
+Hỏi: R âm nghĩa là gì?
+Đáp: Model tệ hơn cả việc luôn đoán giá trị trung bình của tập đang chấm.
+
+Hỏi: Vì sao baseline cũng tệ đi ở test?
+Đáp: Baseline không học gì nên không thể overfit. Nó tệ đi vì giai đoạn test biến động mạnh hơn: đó là dấu hiệu dữ liệu đã thay đổi tính chất.
+
+Hỏi: Khi nào nói hai model hòa?
+Đáp: Khi chênh lệch giữa chúng nhỏ hơn mức dao động của điểm số giữa các lượt kiểm tra.
+
+Hỏi: Vì sao thêm cây vào Random Forest thì an toàn, còn vào boosting thì không?
+Đáp: Random Forest lấy trung bình các cây độc lập nên thêm cây chỉ làm kết quả ổn định hơn. Boosting cộng dồn, mỗi cây học phần còn sai, tới lúc phần còn lại chỉ là nhiễu thì nó học luôn nhiễu.
+
+Hỏi: Vì sao CatBoost phải mã hóa cột chữ “theo thứ tự”?
+Đáp: Để dòng hiện tại không dùng target của chính nó khi tính trung bình nhóm, tránh rò rỉ đáp án vào feature.
+
+Hỏi: Cấu hình thắng nằm ở góc “học ít nhất” của lưới nói lên điều gì?
+Đáp: Tín hiệu trong feature rất yếu; học thêm chỉ là học nhiễu.
+
+Hỏi: Vì sao importance có sẵn 40% không có nghĩa feature đó hữu ích?
+Đáp: Vì các con số luôn được chia cho tổng thành 100%. Model chỉ học được rất ít thì 40% của rất ít vẫn là rất ít.
+
+Hỏi: Permutation importance nên đo trên train hay trên dữ liệu chưa học?
+Đáp: Trên dữ liệu chưa học. Đo trên train thì feature giúp học thuộc cũng trông quan trọng.
+
+Hỏi: SHAP khác importance ở điểm nào?
+Đáp: SHAP giải thích từng dự đoán, có dấu cộng trừ, và các phần cộng lại đúng bằng dự đoán.
+
+Hỏi: region có importance gần 0, có nên kết luận vùng không quan trọng?
+Đáp: Không. Thông tin của nó có thể đã nằm trong feature khác, như mức năm nay.
+
+Hỏi: Trong gradient boosting, mỗi cây mới học cái gì?
+Đáp: Phần sai còn lại của tổng các cây trước (residual, hay tổng quát hơn là gradient của hàm lỗi).
+
+Hỏi: Vì sao phải dùng cùng một lưới cho cả hai thuật toán?
+Đáp: Để khác biệt đến từ thuật toán chứ không phải từ việc một bên được chỉnh kỹ hơn.
+
+Hỏi: Vì sao phải cộng importance của các cột one-hot lại?
+Đáp: Vì một cột chữ bị tách thành nhiều cột con, tầm quan trọng bị chia nhỏ. Cộng lại mới ra tầm quan trọng của cột gốc.
+
+Hỏi: Dấu hiệu nào cho thấy overfitting trong bảng train và CV?
+Đáp: Sai số trên train rất thấp trong khi sai số CV cao hơn hẳn, và khoảng cách rộng ra khi model phức tạp hơn.
+
+Hỏi: Khoảng 95% của chênh lệch chứa số 0 nghĩa là gì?
+Đáp: Dữ liệu hiện có không đủ để nói model tốt hơn hay kém hơn baseline.
+
+Hỏi: Vì sao bootstrap theo năm thay vì theo dòng?
+Đáp: Các vùng trong cùng một năm chịu ảnh hưởng chung nên không độc lập. Rút theo năm giữ nguyên sự phụ thuộc đó và cho khoảng trung thực hơn.
+
+Hỏi: Vì sao khi hòa thì chọn cái đơn giản hơn?
+Đáp: Kết quả như nhau mà ít thứ có thể hỏng hơn, dễ giải thích và rẻ hơn khi vận hành.
+
+Hỏi: Model nhận vùng “Atlantis” mà vẫn trả lời. Xử lý thế nào?
+Đáp: Kiểm tra đầu vào ở ngoài model: chỉ nhận các giá trị đã có trong dữ liệu học, còn lại trả lỗi.
+
+Hỏi: Training–serving skew là gì?
+Đáp: Feature được tính khác nhau giữa lúc học và lúc phục vụ, khiến model nhận đầu vào không giống những gì nó đã học.
+
+Hỏi: Vì sao phải học lại trên toàn bộ dữ liệu trước khi lưu?
+Đáp: Việc chia train/test chỉ để đo và chọn. Khi đã chọn xong thì dùng hết dữ liệu, nhất là các năm mới nhất.
+
+Hỏi: Vì sao cẩn thận với file joblib/pickle tải trên mạng?
+Đáp: Nạp file pickle có thể chạy code bất kỳ nằm trong đó.
+
+Hỏi: Data drift khác với model bị lỗi code ở chỗ nào?
+Đáp: Code không đổi, model không đổi, nhưng dữ liệu đầu vào ngoài đời đã khác lúc học, nên kết quả kém dần mà không có lỗi nào.
+
+Hỏi: Kể ba câu phải hỏi trước mọi con số.
+Đáp: Có bị đếm trùng không? Có bị một điểm cực lớn kéo đi không? Model có đang nhìn trước đáp án không?
+
+Hỏi: Nếu được thêm đúng một thứ vào project này, nên thêm gì?
+Đáp: Dữ liệu chi tiết hơn (quốc gia, tháng) và thông tin ngoài số người chết. Cả hai thuật toán đều đã cho thấy tín hiệu hiện có quá yếu.
+
+Hỏi: Vì sao một project kết thúc bằng “không hơn baseline” vẫn là thành công?
+Đáp: Vì nó trả lời được câu hỏi một cách đáng tin, giúp tránh triển khai một hệ thống vô ích và chỉ ra chỗ cần đầu tư tiếp.
+
+Hỏi: “Trạng thái mong muốn” nghĩa là gì, giải thích bằng lời của bạn?
+Đáp: Mình mô tả kết quả cần có (ví dụ 3 bản app đang chạy), không mô tả các bước. Kubernetes liên tục so thực tế với mô tả đó và tự sửa chênh lệch.
+
+Hỏi: Một node bị tắt điện, chuyện gì xảy ra với các Pod trên đó?
+Đáp: Các Pod đó mất. Controller thấy số bản đang chạy ít hơn mong muốn nên tạo Pod mới, scheduler xếp chúng lên các node còn sống.
+
+Hỏi: Ai quyết định Pod chạy ở node nào, ai thực sự khởi động container?
+Đáp: Scheduler quyết định node; kubelet trên node đó kéo image và khởi động container.
+
+Hỏi: Lệnh để xem các Service trong namespace kube-system?
+Đáp: kubectl get services -n kube-system (hoặc viết tắt: kubectl get svc -n kube-system).
+
+Hỏi: Context và namespace khác nhau thế nào?
+Đáp: Context chọn cluster (và user) mà kubectl kết nối tới; namespace chọn vùng bên trong cluster đó.
+
+Hỏi: Một node của kind thực chất là gì?
+Đáp: Một container Docker, bên trong chạy kubelet và container runtime, đóng vai một máy của cluster.
+
+Hỏi: Hai container trong cùng một Pod gọi nhau bằng địa chỉ nào?
+Đáp: localhost — chúng dùng chung một địa chỉ IP (chung network). Vì vậy hai container trong cùng Pod không được mở trùng cổng.
+
+Hỏi: Pod báo READY 0/1, STATUS Running nghĩa là gì?
+Đáp: Container đang chạy nhưng chưa được coi là sẵn sàng (ví dụ app chưa khởi động xong hoặc kiểm tra sẵn sàng chưa qua).
+
+Hỏi: Bốn khối có trong mọi file YAML của Kubernetes là gì?
+Đáp: apiVersion, kind, metadata, spec.
+
+Hỏi: Vì sao IP của Pod không thể dùng làm địa chỉ cố định để app khác gọi tới?
+Đáp: Vì Pod có thể bị xóa và tạo lại bất cứ lúc nào, mỗi lần lại có IP mới.
+
+Hỏi: Deployment biết Pod nào là của nó bằng cách nào?
+Đáp: Bằng selector.matchLabels: mọi Pod có nhãn khớp được tính là của nó. Template gắn đúng nhãn đó cho Pod mới.
+
+Hỏi: Đổi replicas từ 3 thành 5 có tạo ReplicaSet mới không? Đổi image thì sao?
+Đáp: Đổi replicas: không, ReplicaSet hiện tại chỉ tăng số Pod. Đổi image (hay bất cứ gì trong template): có, tạo ReplicaSet mới và rolling update.
+
+Hỏi: Rollout kẹt vì image lỗi, người dùng có bị ảnh hưởng không?
+Đáp: Không — Pod cũ vẫn chạy và phục vụ. Chạy kubectl rollout undo để quay lại.
+
+Hỏi: Readiness probe giúp gì trong lúc rolling update?
+Đáp: Pod mới chỉ được tính là sẵn sàng (và Pod cũ mới bị gỡ) khi app thực sự trả lời được, tránh khoảng thời gian không có Pod nào phục vụ.
+
+Hỏi: Service tìm Pod để gửi traffic bằng cách nào?
+Đáp: Bằng selector: mọi Pod có nhãn khớp (và đang Ready) nằm trong danh sách EndpointSlice của Service.
+
+Hỏi: port và targetPort khác nhau thế nào?
+Đáp: port là cổng bên gọi dùng (cổng của Service); targetPort là cổng container lắng nghe, nơi traffic được chuyển tới.
+
+Hỏi: kubectl get endpointslices cho thấy ENDPOINTS trống, nghi ngờ gì?
+Đáp: Selector của Service không khớp nhãn Pod nào, hoặc các Pod đều chưa Ready.
+
+Hỏi: Sửa ConfigMap (dùng qua envFrom) rồi nhưng app vẫn đọc giá trị cũ. Vì sao, xử lý thế nào?
+Đáp: Biến môi trường chỉ đọc khi container khởi động. Chạy kubectl rollout restart deployment/<tên> để tạo Pod mới.
+
+Hỏi: Secret có an toàn chỉ vì giá trị được base64?
+Đáp: Không. Base64 ai cũng giải được. An toàn đến từ phân quyền, không commit lên Git và cách lưu trữ ở cluster.
+
+Hỏi: envFrom và env + valueFrom khác nhau thế nào?
+Đáp: envFrom đưa mọi key của ConfigMap/Secret thành biến môi trường cùng tên; env + valueFrom lấy từng key, đặt được tên biến tùy ý.
+
+Hỏi: Tạo Ingress xong mà curl không thấy gì khác. Nghi ngờ gì đầu tiên?
+Đáp: Cluster chưa có Ingress controller, hoặc ingressClassName không khớp controller đang có (xem kubectl get ingressclass).
+
+Hỏi: Trong backend của Ingress, port là cổng nào: của Service hay container?
+Đáp: Cổng của Service (ở ví dụ là 80). Service mới chuyển tiếp tới cổng container.
+
+Hỏi: Request tới /api/info khớp cả luật / và /api. Luật nào thắng?
+Đáp: Luật /api — đường dẫn khớp dài hơn được ưu tiên.
+
+Hỏi: Ba khác biệt giữa StatefulSet và Deployment?
+Đáp: Tên Pod cố định theo số thứ tự; mỗi Pod một PVC riêng từ khuôn; tạo/xóa tuần tự.
+
+Hỏi: Xóa StatefulSet postgres thì PVC data-postgres-0 có bị xóa không?
+Đáp: Không, PVC được giữ lại; apply lại là postgres-0 gắn lại ổ cũ. Xóa PVC bằng tay mới mất dữ liệu.
+
+Hỏi: PV và PVC, cái nào có namespace, cái nào mình viết?
+Đáp: PVC có namespace, do mình viết (hoặc StatefulSet sinh). PV thuộc cả cluster, do StorageClass tạo.
+
+Hỏi: Vì sao không chạy migration bằng Deployment?
+Đáp: Deployment luôn giữ Pod chạy: lệnh xong (exit 0) vẫn bị khởi động lại mãi. Job hiểu “xong” và dừng.
+
+Hỏi: Schedule "0 8   " không có timeone chạy lúc mấy giờ Việt Nam?
+Đáp: 15:00 — lịch tính theo UTC, Việt Nam là UTC+7.
+
+Hỏi: Cluster thêm node mới. DaemonSet cần làm gì?
+Đáp: Không cần làm gì: controller tự tạo một Pod trên node mới.
+
+Hỏi: kubectl get hpa hiện cpu: <unknown>/50%. Hai nguyên nhân hay gặp?
+Đáp: Chưa có metrics-server (hoặc chưa sẵn sàng), hoặc container trong Deployment không khai CPU requests nên không tính được phần trăm.
+
+Hỏi: Container vượt memory limit và vượt CPU limit khác nhau thế nào?
+Đáp: Memory: bị giết, trạng thái OOMKilled. CPU: không bị giết, chỉ bị giới hạn nên chạy chậm.
+
+Hỏi: 3 Pod, CPU trung bình 90%, mục tiêu 60%. HPA muốn bao nhiêu Pod?
+Đáp: 3 × 90 / 60 = 4,5 = 5 (nếu maxReplicas cho phép).
+
+Hỏi: Kustomize và Helm, cái nào cho app nội bộ của team, cái nào cho phần mềm bên ngoài?
+Đáp: Thường Kustomize cho app nội bộ, Helm cho phần mềm đóng gói sẵn. Nhiều team dùng cả hai.
+
+Hỏi: Vì sao ConfigMap sinh bởi configMapGenerator có đuôi hash?
+Đáp: Nội dung đổi thì tên đổi, template Deployment đổi theo nên Pod được thay tự động.
+
+Hỏi: Dùng Argo CD với selfHeal, rollback bản lỗi thế nào?
+Đáp: Revert commit trong Git. rollout undo bằng tay sẽ bị đưa ngược lại.
+
+Hỏi: Role và ClusterRole khác nhau thế nào?
+Đáp: Role chỉ có hiệu lực trong một namespace; ClusterRole cho cả cluster hoặc cho object không có namespace (node, PV).
+
+Hỏi: Làm sao biết ServiceAccount api trong namespace shop có đọc được Secret không?
+Đáp: kubectl auth can-i get secrets -n shop --as=system:serviceaccount:shop:api
+
+Hỏi: Áp enforce=restricted cho namespace, Deployment báo created nhưng không có Pod nào. Xem lý do ở đâu?
+Đáp: kubectl describe replicaset của Deployment đó: Events có FailedCreate kèm “violates PodSecurity …” liệt kê các trường vi phạm.
+
+Hỏi: Prometheus kéo hay app đẩy metric?
+Đáp: Prometheus kéo: định kỳ gọi /metrics của từng target mà ServiceMonitor chỉ ra.
+
+Hỏi: ServiceMonitor đúng cú pháp nhưng target không hiện. Kiểm tra ba chỗ nào?
+Đáp: Nhãn release trên ServiceMonitor; nhãn của Service có khớp selector không; tên cổng trong Service có khớp endpoints.port không.
+
+Hỏi: Pod bị xóa hôm qua, muốn đọc log của nó. Cần gì?
+Đáp: Log tập trung: agent DaemonSet (Alloy, Fluent Bit) gửi log về Loki hoặc Elasticsearch.
+
+Hỏi: Vì sao mô hình pull an toàn hơn để CI chạy kubectl?
+Đáp: Quyền vào cluster chỉ nằm trong cluster, ở Argo CD. CI chỉ cần quyền ghi vào Git, nên lộ token CI không đồng nghĩa với mất production. Ngoài ra pull so sánh liên tục, nên sửa tay cũng bị phát hiện.
+
+Hỏi: Refresh và Sync khác nhau thế nào?
+Đáp: Refresh đọc lại Git và so sánh, không đụng gì tới cluster. Sync mới áp thay đổi lên cluster.
+
+Hỏi: App báo Synced nhưng Degraded. Argo CD hỏng hay app hỏng?
+Đáp: App hỏng. Argo CD đã làm đúng việc của nó: cluster giống hệt Git. Thứ được mô tả trong Git (image, probe, cấu hình) mới là chỗ có lỗi.
+
+Hỏi: Vòng lặp của Argo CD và vòng lặp của Deployment khác nhau ở đâu?
+Đáp: Argo CD so Git với object (Deployment ghi mấy replicas). Controller của Deployment so object với thực tế (đang có mấy Pod). Hai vòng nối tiếp nhau.
+
+Hỏi: Vì sao phải dùng --server-side khi cài?
+Đáp: Apply kiểu thường lưu cả file YAML vào annotation, mà CRD của ApplicationSet vượt giới hạn 256 KB của annotation. Server-side apply không cần annotation đó.
+
+Hỏi: Tắt argocd-server thì app đang chạy có sao không, có tự sync nữa không?
+Đáp: App không sao, và vẫn tự sync. Việc so sánh và sync do application-controller làm; argocd-server chỉ là giao diện và API.
+
+Hỏi: Vì sao ghim v3.6.7 thay vì stable?
+Đáp: stable thay đổi theo thời gian: cài lại tháng sau có thể ra bản khác, thậm chí bản không còn hỗ trợ Kubernetes của mình. Ghim phiên bản thì lần nào cài cũng như nhau, muốn nâng cấp thì chủ động đổi số.
+
+Hỏi: Không build được YAML từ Kustomize thì đọc log Pod nào?
+Đáp: argocd-repo-server, vì nó là chỗ kéo Git và chạy Kustomize/Helm.
+
+Hỏi: metadata.namespace và destination.namespace trong Application khác nhau thế nào?
+Đáp: metadata.namespace là nơi đặt tờ phiếu Application, luôn là argocd. destination.namespace là nơi đặt app.
+
+Hỏi: Vừa git push mà Application vẫn báo Synced. Có lỗi không?
+Đáp: Không. Argo CD hỏi Git 2–3 phút một lần, nên nó chưa biết có commit mới. Bấm REFRESH hoặc chờ.
+
+Hỏi: Sync xong mà app vẫn OutOfSync, kèm chữ requires pruning. Nghĩa là gì?
+Đáp: Trên cluster còn object mà Git đã bỏ. Argo CD không tự xóa khi chưa được phép. Sync với --prune, hoặc bật prune tự động ở bài 19.
+
+Hỏi: Tạo tay một ConfigMap trong namespace shop-dev, Argo CD có xóa nó không?
+Đáp: Không. Nó không có tem tracking-id của Application nào nên Argo CD không coi là của mình.
+
+Hỏi: Chỉ khai automated: {} thì sửa tay trên cluster có bị đưa về không?
+Đáp: Không. App sẽ báo OutOfSync nhưng để nguyên. Muốn tự đưa về phải có selfHeal: true.
+
+Hỏi: Vì sao app lỗi image lại hiện Synced và Progressing chứ không phải Degraded ngay?
+Đáp: Synced vì cluster giống Git. Progressing vì Kubernetes còn chờ Pod mới; chỉ khi quá progressDeadlineSeconds (mặc định 10 phút) rollout mới bị coi là thất bại.
+
+Hỏi: Vì sao Argo CD chặn rollback khi auto-sync đang bật?
+Đáp: Git vẫn ghi bản lỗi nên auto-sync sẽ áp lại ngay. Phải sửa nguồn sự thật, tức là git revert.
+
+Hỏi: Dùng HPA với Argo CD cần làm gì?
+Đáp: Bỏ replicas khỏi Git (base và overlay), hoặc dùng ignoreDifferences cho /spec/replicas kèm RespectIgnoreDifferences=true.
+
+Hỏi: Vì sao không build lại image khi đưa lên prod?
+Đáp: Build lại có thể ra image khác (thư viện mới, base image mới), tức là chạy thứ chưa ai thử. Dùng đúng image đã chạy ở dev thì cái mình thử chính là cái mình deploy.
+
+Hỏi: Vì sao mỗi môi trường nên là một thư mục thay vì một nhánh?
+Đáp: Các nhánh dễ lệch nhau và merge xung đột. Thư mục trên cùng một nhánh cho thấy ngay hai môi trường khác nhau chỗ nào, và PR promotion chỉ một dòng.
+
+Hỏi: Đồng nghiệp đổi tên thư mục overlays/prod thành overlays/production. Chuyện gì xảy ra với ApplicationSet ở trên?
+Đáp: Application shop-api-prod bị xóa kéo theo app đang chạy, rồi sinh ra shop-api-production. Trừ khi có preserveResourcesOnDeletion, đây là một lần downtime.
+
+Hỏi: Cài Traefik bằng Argo CD xong, helm ls không thấy gì. Vì sao?
+Đáp: Argo CD chỉ dùng helm template để sinh YAML rồi tự áp, không tạo release của Helm.
+
+Hỏi: CI cần những quyền gì trong mô hình này?
+Đáp: Push image lên registry và ghi vào repo cấu hình. Không cần quyền nào trên cluster.
+
+Hỏi: Vì sao tag image là latest thì Argo CD không deploy bản mới?
+Đáp: Argo CD so YAML trong Git với cluster. Tag vẫn là latest thì YAML không đổi, không có gì khác biệt để sync, dù image phía sau đã khác.
+
+Hỏi: Commit một Secret Kubernetes vào repo private có an toàn không?
+Đáp: Không. Giá trị chỉ được base64, ai đọc được repo là đọc được mật khẩu, và nó nằm mãi trong lịch sử Git. Dùng Sealed Secrets hoặc External Secrets.
+
+Hỏi: PreSync hook thất bại thì app đang chạy có bị ảnh hưởng không?
+Đáp: Không. Sync dừng trước khi áp phần chính, nên bản cũ vẫn chạy.
+
+Hỏi: App báo Unknown nhưng Health vẫn Healthy. Có cần lo không?
+Đáp: Có. App đang chạy thì chưa sao, nhưng Argo CD không đọc được Git nữa nên mọi thay đổi, kể cả bản vá gấp, đều không lên được.
+
+Hỏi: Ingress kẹt Progressing trên kind dù curl vào vẫn được. Vì sao?
+Đáp: Argo CD chờ status của Ingress có địa chỉ. kind không có load balancer để điền vào đó. Cấu hình ingress controller tự điền một địa chỉ.
+
+Hỏi: Xóa một Application, làm sao biết app có bị xóa theo không?
+Đáp: Xem finalizer: có resources-finalizer.argocd.argoproj.io thì xóa cả app. Application do ApplicationSet sinh ra mặc định có.
+
+Hỏi: Sync báo field is immutable. Vì sao Argo CD không tự giải quyết?
+Đáp: Kubernetes không cho sửa trường đó trên object đang tồn tại. Cách duy nhất là xóa rồi tạo lại, tức là có downtime, nên phải do người quyết định.
+
+Hỏi: Áp một file root.yaml mà ra cả hệ thống. Chuỗi sự kiện là gì?
+Đáp: root đọc thư mục argocd/, tạo ApplicationSet và Application traefik. ApplicationSet đọc các thư mục overlay, sinh shop-api-dev và shop-api-prod. Mỗi Application lại áp Deployment, Service, Ingress của nó.
+
+Hỏi: Những gì không khôi phục được từ Git khi mất cluster?
+Đáp: Dữ liệu trong database và volume, cùng với secret tạo tay. Cần backup dữ liệu và một kho secret bên ngoài.
+
+Hỏi: Thêm một app mới tên shop-web vào hệ thống này cần làm gì?
+Đáp: Tạo shop-web/base và shop-web/overlays/dev, prod rồi push. ApplicationSet tự sinh shop-web-dev và shop-web-prod.
+
+Hỏi: Giải thích State, Node, Edge bằng lời của bạn.
+Đáp: State là dữ liệu chung đi qua graph (phiếu công việc); Node là một hàm đọc state và trả về phần cần cập nhật (một bàn làm việc); Edge là quy định node nào chạy tiếp theo (mũi tên).
+
+Hỏi: Vì sao agent cần vòng lặp chứ không phải một chuỗi bước cố định?
+Đáp: Vì không biết trước cần bao nhiêu lần gọi tool. LLM xem kết quả rồi tự quyết gọi thêm tool hay trả lời luôn.
+
+Hỏi: LangGraph có chứa LLM không?
+Đáp: Không. Nó là code điều phối; LLM chỉ được gọi bên trong những node mình viết.
+
+Hỏi: Vì sao nên dùng môi trường ảo riêng cho mỗi project?
+Đáp: Để phiên bản thư viện của project này không xung đột với project khác hay với Python của hệ thống.
+
+Hỏi: Muốn đổi sang model khác thì sửa ở đâu?
+Đáp: Chuỗi trong init_chat_model, ví dụ "anthropic:claude-sonnet-5-5". Phần còn lại của code giữ nguyên.
+
+Hỏi: llm.invoke() trả về chuỗi hay gì?
+Đáp: Một message (AIMessage). Lấy chữ bằng .text; ngoài ra còn thông tin như usage_metadata, tool_calls.
+
+Hỏi: Node trả về {"loi_chao": "..."} thì ô ten trong state ra sao?
+Đáp: Giữ nguyên. Node chỉ cập nhật các key nó trả về; LangGraph gộp vào state hiện tại.
+
+Hỏi: invoke và stream khác nhau thế nào?
+Đáp: invoke chạy hết rồi trả về state cuối; stream trả về từng mẩu (mặc định theo stream_mode) ngay khi mỗi bước xong.
+
+Hỏi: Quên add_edge(START, ...) thì sao?
+Đáp: compile() báo lỗi vì graph không có điểm vào.
+
+Hỏi: Hai node cùng trả về {"nhat_ky": [...]}, ô nhat_ky không có reducer. Kết quả cuối là gì?
+Đáp: Chỉ còn giá trị của node chạy sau — ghi đè.
+
+Hỏi: add_messages khác operator.add ở điểm nào?
+Đáp: add_messages thay tin nhắn có cùng id thay vì nối trùng, và tự đổi dict sang message. operator.add chỉ nối hai list.
+
+Hỏi: Node trong chatbot nên trả về cả danh sách tin nhắn hay chỉ tin mới?
+Đáp: Chỉ tin mới. Trả về cả danh sách sẽ làm tin nhắn bị nhân đôi vì reducer nối thêm.
+
+Hỏi: Vì sao không lưu SystemMessage vào state?
+Đáp: Không cần: ghép lúc gọi là đủ, state gọn hơn và sửa system prompt có hiệu lực ngay. Lưu vào state thì mỗi lượt có thể bị nhân đôi nếu ghép sai.
+
+Hỏi: Model “nhớ” câu trước bằng cách nào?
+Đáp: Nó không nhớ gì giữa các lần gọi. Mình gửi lại toàn bộ danh sách tin nhắn mỗi lần, nên nó đọc được ngữ cảnh.
+
+Hỏi: stream_mode="messages" trả về gì mỗi lần lặp?
+Đáp: Một cặp (mẩu tin nhắn, metadata) — mẩu chứa vài token vừa sinh.
+
+Hỏi: Hàm chọn trả về gì, và có được sửa state không?
+Đáp: Trả về tên node chạy tiếp (hoặc END). Không sửa state — việc đó là của node.
+
+Hỏi: Vì sao nên khai kiểu Literal[...] cho hàm chọn?
+Đáp: Để LangGraph biết các đích có thể có, vẽ sơ đồ đúng và phát hiện sớm tên node sai.
+
+Hỏi: Graph lặp mãi không dừng thì chuyện gì xảy ra?
+Đáp: Tới recursion_limit (mặc định khoảng 10.000 ở bản 1.2) thì dừng và báo GraphRecursionError. Nên tự đặt recursion_limit thấp, ví dụ 25, cho agent.
+
+Hỏi: Ai thực sự chạy hàm tra_cuu_don_hang: LLM hay code của mình?
+Đáp: Code của mình (ToolNode). LLM chỉ trả về yêu cầu gọi hàm kèm tham số.
+
+Hỏi: LLM dựa vào đâu để chọn tool và tham số?
+Đáp: Tên hàm, docstring và kiểu tham số mà tool đọc ra và gửi kèm mỗi lần gọi.
+
+Hỏi: Bỏ dòng add_edge("tools", "agent") thì sao?
+Đáp: Chạy tool xong không quay lại LLM, nên không có câu trả lời cuối cho khách — vòng lặp bị cắt.
+
+Hỏi: Có checkpointer rồi, mỗi lượt nên gửi gì vào invoke?
+Đáp: Chỉ tin nhắn mới, kèm config có thread_id. Lịch sử được nạp tự động.
+
+Hỏi: Hai khách dùng chung một graph, làm sao không lẫn hội thoại?
+Đáp: Mỗi khách (mỗi cuộc trò chuyện) một thread_id riêng.
+
+Hỏi: snap.next bằng () nghĩa là gì?
+Đáp: Thread đó đã chạy xong, không còn node nào chờ chạy.
+
+Hỏi: Vì sao interrupt bắt buộc phải có checkpointer?
+Đáp: Graph phải lưu state lúc dừng để lần resume (có thể ở request khác, lúc khác) nạp lại và chạy tiếp.
+
+Hỏi: Resume thì node chứa interrupt chạy tiếp từ giữa hay từ đầu?
+Đáp: Từ đầu node. Lần này interrupt trả về giá trị resume thay vì dừng.
+
+Hỏi: Một node gửi email thông báo rồi mới gọi interrupt xin duyệt. Lỗi gì sẽ xảy ra?
+Đáp: Email bị gửi hai lần: một lần lúc chạy tới interrupt, một lần khi node chạy lại lúc resume. Nên gửi sau interrupt hoặc tách node.
+
+Hỏi: Graph bài 6 (phân loại bằng LLM rồi rẽ nhánh) là workflow hay agent? Vì sao?
+Đáp: Workflow: LLM chỉ phân loại, còn đường đi do hàm chon_nhanh mình viết quyết định.
+
+Hỏi: ReAct là gì, và trong LangGraph nó trông như thế nào?
+Đáp: Reason + Act: LLM lặp suy nghĩ → gọi tool → đọc kết quả tới khi trả lời được. Trong LangGraph là vòng agent  tools nối bằng tools_condition (bài 7), hoặc create_agent.
+
+Hỏi: Khi nào chọn plan-and-execute thay vì ReAct?
+Đáp: Khi việc dài nhiều bước, cần thấy hoặc duyệt kế hoạch trước, hoặc muốn tách model lập kế hoạch và model thực thi.
+
+Hỏi: Vì sao vòng reflection phải có giới hạn số vòng?
+Đáp: Bước chấm có thể không bao giờ hài lòng; không giới hạn thì lặp mãi và tốn tiền API.
+
+Hỏi: create_agent tạo ra graph gì? Khác graph tự dựng ở bài 7 ở đâu?
+Đáp: Vòng model  tools (ReAct), cộng các node của middleware kiểu before/after_model. Cơ chế giống bài 7; khác là tự lo bind_tools, system prompt, và node LLM tên là model.
+
+Hỏi: HumanInTheLoopMiddleware dừng ở đâu so với interrupt trong tool ở bài 10?
+Đáp: Ở node HumanInTheLoopMiddleware.after_model, sau khi model đề xuất tool call và trước khi tool chạy. Tool không cần biết gì về chuyện duyệt.
+
+Hỏi: Reject khác edit thế nào về việc tool có chạy hay không?
+Đáp: Edit: tool chạy với tham số đã sửa. Reject: tool không chạy, LLM nhận ToolMessage lỗi kèm lý do từ chối.
+
+Hỏi: Khách dặn địa chỉ giao hàng ở cuộc trò chuyện hôm qua. Lưu bằng checkpointer hay Store?
+Đáp: Store. Checkpointer chỉ gắn với một thread; cuộc trò chuyện mới là thread mới nên không thấy. Store dùng chung cho mọi thread theo namespace.
+
+Hỏi: Vì sao sau khi khởi động lại, Command(resume="dong_y") vẫn chạy tiếp được với PostgresSaver?
+Đáp: State lúc dừng (kể cả next và interrupt đang chờ) được lưu trong Postgres theo thread_id, nên tiến trình mới nạp lại được.
+
+Hỏi: Vì sao mã khách đưa qua context thay vì để LLM truyền vào tool ghi_nho?
+Đáp: Để LLM không thể ghi/đọc nhầm hồ sơ khách khác. Context do code đưa vào, LLM không sửa được.
+
+Hỏi: Muốn hiện chữ chạy và đồng thời biết khi nào graph dừng chờ duyệt, dùng stream_mode nào?
+Đáp: stream_mode=["messages", "updates"]: messages cho từng mẩu chữ, updates cho kết quả node và khóa __interrupt__.
+
+Hỏi: Vì sao /duyet phải kiểm tra snap.interrupts trước khi resume?
+Đáp: Command(resume=...) trên thread không chờ gì vẫn chạy: thread đã xong thì không làm gì, thread mới tinh thì graph chạy từ START với state rỗng. Kiểm tra trước và trả 409 tránh chạy nhầm.
+
+Hỏi: Vì sao lọc meta["langgraph_node"] == "agent" ở chế độ messages?
+Đáp: Chế độ messages trả tin nhắn từ mọi node, gồm cả ToolMessage của node tools. Chỉ chữ của LLM ở node agent mới là chữ chạy cho khách.
+
+Hỏi: Ba node mất 1s, 1,5s và 0,5s chạy song song. Node gộp chạy sau bao lâu?
+Đáp: Khoảng 1,5s — bằng nhánh chậm nhất, vì cả ba cùng một superstep và node gộp đợi đủ.
+
+Hỏi: Khi nào dùng Send thay vì nối edge cố định?
+Đáp: Khi số nhánh phụ thuộc dữ liệu lúc chạy (danh sách dài ngắn tùy lúc), hoặc mỗi nhánh cần dữ liệu đầu vào riêng.
+
+Hỏi: Vì sao nên đặt max_concurrency khi mỗi nhánh gọi LLM?
+Đáp: Để không bắn quá nhiều request cùng lúc và bị rate limit (429) hoặc tốn chi phí đột biến.
+
+Hỏi: Node trả Command(goto="agent_ky_thuat") khác gì so với conditional edge ở bài 6?
+Đáp: Cùng là routing. Command gộp quyết định và chuyển hướng vào trong node (có thể kèm update state); conditional edge tách việc chọn đường ra một hàm riêng gắn trên edge.
+
+Hỏi: Tool hoan_tien gọi interrupt bên trong agent con. Resume ở đâu?
+Đáp: Ở graph cha: graph.invoke(Command(resume=...), config) với cùng thread_id. Agent con dùng checkpointer của graph cha.
+
+Hỏi: Khi nào nên chia thành nhiều agent?
+Đáp: Khi một agent có quá nhiều tool bắt đầu chọn nhầm, hoặc các nghiệp vụ tách bạch cần prompt riêng. Nếu một agent với tool tốt đã đủ thì đừng chia: thêm agent là thêm lần gọi LLM, chậm và khó debug hơn.
+
+Hỏi: Test với model giả kiểm tra được gì, không kiểm tra được gì?
+Đáp: Kiểm tra được cơ chế graph: tool nào chạy, có dừng chờ duyệt không, resume xử lý đúng không. Không kiểm tra được chất lượng câu trả lời hay LLM có chọn đúng tool không — phần đó cần eval với model thật (vd trên LangSmith).
+
+Hỏi: Vì sao langgraph dev báo lỗi khi graph có checkpointer riêng?
+Đáp: Server LangGraph tự quản lý persistence cho mọi thread; checkpointer riêng sẽ bị bỏ qua khi deploy nên bản dev báo lỗi sớm để mình gỡ ra.
+
+Hỏi: Vì sao LIKE '%...%' chậm còn Elasticsearch nhanh?
+Đáp: LIKE với % ở đầu không dùng được index nên phải đọc từng dòng. ES tra inverted index — mục lục từ → tài liệu — nên gần như tức thì.
+
+Hỏi: Có nên dùng ES làm database chính không?
+Đáp: Thường là không. Database giữ dữ liệu gốc (giao dịch, ràng buộc); ES giữ bản sao tối ưu cho tìm kiếm.
+
+Hỏi: Cluster báo yellow trên máy một node, có đáng lo không?
+Đáp: Không. Bản sao không được đặt cùng node với bản chính nên không có chỗ. Đặt number_of_replicas: 0 là xanh.
+
+Hỏi: Lệnh xem nhanh danh sách index và số document?
+Đáp: curl 'localhost:9200/_cat/indices?v'
+
+Hỏi: Vì sao không được tắt security trên production?
+Đáp: Ai gọi được cổng 9200 sẽ đọc, sửa, xóa được toàn bộ dữ liệu — rất nhiều vụ lộ dữ liệu đến từ ES mở không mật khẩu.
+
+Hỏi: PUT idx/_doc/1 với body chỉ có {"gia": 100} vào tài liệu đang có 4 field. Kết quả?
+Đáp: Tài liệu bị ghi đè chỉ còn field gia. Muốn sửa một phần phải dùng _update với {"doc": {...}}.
+
+Hỏi: Nạp 10.000 tài liệu nên dùng gì?
+Đáp: _bulk, chia thành các lô vài nghìn tài liệu (hoặc vài MB) mỗi request.
+
+Hỏi: Vừa thêm tài liệu, GET theo id thấy nhưng _search không thấy. Vì sao?
+Đáp: Tìm kiếm là near real-time: chờ lần refresh tiếp theo (mặc định 1 giây) hoặc ghi với ?refresh=wait_for.
+
+Hỏi: Field email nên là text hay keyword?
+Đáp: keyword — mình lọc chính xác theo email, không tìm từng từ trong đó.
+
+Hỏi: Truy vấn term trên field text trả về 0 kết quả. Sửa thế nào?
+Đáp: Dùng field keyword (vd danh_muc.keyword) cho term, hoặc dùng match nếu thật sự muốn tìm theo từ.
+
+Hỏi: Muốn đổi kiểu một field đã có dữ liệu thì làm gì?
+Đáp: Tạo index mới với mapping đúng, _reindex dữ liệu sang, đổi alias trỏ sang index mới.
+
+Hỏi: Analyzer gồm những phần nào?
+Đáp: Một tokenizer (cắt chuỗi thành token) và không hoặc nhiều token filter (biến đổi từng token). Có thể thêm character filter chạy trước tokenizer.
+
+Hỏi: Tìm không ra kết quả mà chắc chắn dữ liệu có. Công cụ đầu tiên nên dùng?
+Đáp: _analyze: so token của dữ liệu và của câu tìm kiếm xem có giống nhau không.
+
+Hỏi: Vì sao analyzer phải áp dụng cả lúc lưu lẫn lúc tìm?
+Đáp: Vì khớp xảy ra giữa token với token; hai bên phải được biến đổi giống nhau mới so được.
+
+Hỏi: match "ao thun trang" mặc định là AND hay OR?
+Đáp: OR — khớp bất kỳ từ nào; tài liệu khớp nhiều từ được điểm cao hơn. Dùng operator: and hoặc minimum_should_match để chặt hơn.
+
+Hỏi: Vì sao từ “ao” đóng góp rất ít điểm?
+Đáp: IDF thấp: “ao” xuất hiện ở hơn nửa số sản phẩm nên gần như không giúp phân biệt.
+
+Hỏi: "fields": ["ten3", "mo_ta"] nghĩa là gì?
+Đáp: Tìm trên cả hai field, điểm khớp ở ten được nhân 3.
+
+Hỏi: Bộ lọc giá nên đặt trong must hay filter? Vì sao?
+Đáp: filter: không cần tính điểm, nhanh hơn và kết quả được cache.
+
+Hỏi: term {"thuong_hieu": "urban"} (chữ thường) có khớp "Urban" không?
+Đáp: Không — keyword giữ nguyên chuỗi, phân biệt hoa thường.
+
+Hỏi: Muốn hiện mọi kết quả nhưng ưu tiên hàng giảm giá, dùng ngăn nào?
+Đáp: should — khớp thì được cộng điểm, không khớp vẫn được trả về.
+
+Hỏi: Aggregation tính trên toàn index hay trên kết quả tìm kiếm?
+Đáp: Trên tập tài liệu khớp query của chính request đó.
+
+Hỏi: Làm bộ lọc “Màu sắc (số lượng)” dùng aggregation nào, trên field kiểu gì?
+Đáp: terms trên field mau kiểu keyword.
+
+Hỏi: Bật fuzziness làm tăng precision hay recall?
+Đáp: Tăng recall (ra nhiều hơn), thường làm giảm precision (thêm kết quả nhiễu).
+
+Hỏi: Khách gõ “đồ đi mưa” muốn ra áo khoác chống nước. Lexical hay semantic giỏi hơn?
+Đáp: Semantic — hai cụm không chung từ nào nhưng gần nghĩa. Hybrid để vẫn giữ được khớp từ chính xác.
+
+Hỏi: Vì sao dữ liệu trong ES thường được denormalize?
+Đáp: ES không có JOIN giữa các index như SQL, nên gộp sẵn thông tin liên quan vào mỗi document để tìm và lọc trực tiếp.
+
+Hỏi: Shop 2.000 sản phẩm, đang dùng PostgreSQL. Có nên thêm Elasticsearch ngay?
+Đáp: Chưa chắc. Thử full-text search của Postgres trước; thêm ES khi cần relevance tốt hơn, nhiều bộ lọc kèm số đếm, hoặc dữ liệu lớn dần.
+
+Hỏi: Vì sao ES không cho đổi normalizer của thuong_hieu tại chỗ?
+Đáp: Giá trị trong index đã tạo theo quy tắc cũ lúc ghi. Đổi quy tắc mà không xây lại thì dữ liệu cũ và câu tìm mới không khớp nhau — phải tạo index mới và reindex.
+
+Hỏi: Đổi alias bằng hai request riêng (remove rồi add) có vấn đề gì?
+Đáp: Giữa hai request alias không trỏ index nào, app nhận lỗi. Đặt cả hai action trong một lệnh _aliases thì được áp nguyên tử.
+
+Hỏi: Sửa index template có đổi mapping của san_pham_v2 đang chạy không?
+Đáp: Không. Template chỉ áp lúc tạo index mới có tên khớp mẫu.
+
+Hỏi: Vì sao filter synonym_graph nên đứng sau lowercase và asciifolding?
+Đáp: Các filter đứng trước được áp lên cả luật lẫn câu tìm, nên một luật “mũ, nón” khớp mọi kiểu gõ “Nón”, “non”, “nón”. Đặt trước thì chỉ khớp đúng chuỗi viết trong luật.
+
+Hỏi: Sửa danh sách đồng nghĩa có cần reindex không?
+Đáp: Không, nếu đồng nghĩa nằm ở search_analyzer với filter updateable dùng synonyms_set: cập nhật qua Synonyms API là analyzer tự nạp lại.
+
+Hỏi: Gợi ý khi gõ “giay ch” ra cả áo thun in chữ. Sửa thế nào?
+Đáp: Thêm "operator": "and" vào multi_match bool_prefix để mọi từ (và tiền tố cuối) đều phải khớp.
+
+Hỏi: Vì sao không nên cộng thẳng điểm BM25 và điểm kNN với boost bằng nhau?
+Đáp: Hai thang điểm khác nhau: BM25 không có trần (ở đây tới 2.84), kNN cosine nằm trong 0–1. Cộng thô thì BM25 lấn át; phải chỉnh boost và đo, hoặc dùng RRF (trộn theo thứ hạng).
+
+Hỏi: Đổi sang embedding model mới thì phải làm gì với dữ liệu?
+Đáp: Tạo lại vector cho mọi tài liệu bằng model mới (thường là index mới + alias, bài 11). Vector của hai model khác nhau không so với nhau được.
+
+Hỏi: Khách tìm mã “SP007”. Lexical hay semantic tốt hơn?
+Đáp: Lexical. Mã, tên riêng, từ hiếm là điểm mạnh của BM25 và điểm yếu của vector — lý do hybrid thường thắng.
+
+Hỏi: Vì sao outbox không mất sự kiện còn dual write thì có thể?
+Đáp: Outbox ghi dữ liệu và dòng sự kiện trong cùng một transaction của DB: cả hai cùng có hoặc cùng không. Dual write có hai bước ở hai hệ thống, bước hai lỗi là lệch.
+
+Hỏi: Vì sao worker nên đọc bản mới nhất trong DB thay vì gửi nội dung có sẵn trong sự kiện?
+Đáp: Để gửi lại hay gửi trùng vẫn ra đúng trạng thái cuối (idempotent), và thứ tự sự kiện không còn quan trọng; dòng đã xóa thì gửi lệnh delete.
+
+Hỏi: version_type=external dùng số phiên bản lấy từ đâu và giải quyết vấn đề gì?
+Đáp: Từ nguồn sự thật, ví dụ cột updated_at hoặc số phiên bản trong DB. Nó chặn bản cũ đến muộn đè lên bản mới khi nhiều worker chạy song song.
+
+Hỏi: Data stream khác index thường ở những điểm nào?
+Đáp: Phía sau là chuỗi backing index ẩn do ES quản lý; chỉ nhận ghi create; bắt buộc có timestamp; ghi luôn vào backing index mới nhất, tìm thì đọc tất cả.
+
+Hỏi: Muốn giữ log 30 ngày rồi tự xóa, sửa gì?
+Đáp: Trong chính sách ILM, đổi min_age của pha delete thành 30d (PUT lại _ilm/policy). Index đang gắn chính sách sẽ dùng bản mới khi bước sang pha tiếp theo.
+
+Hỏi: Vì sao level, service nên là keyword còn message là text?
+Đáp: level, service dùng để lọc và đếm chính xác (term, terms aggregation); message là câu chữ cần tìm theo từ (match).
+
+Hỏi: Cluster có 1 replica cho mọi index. Có cần snapshot nữa không?
+Đáp: Có. Replica chỉ chống mất node; xóa nhầm, ghi sai dữ liệu thì replica sao chép luôn cái sai. Snapshot ra ngoài cluster mới khôi phục được về thời điểm trước.
+
+Hỏi: Vì sao khôi phục sang tên khác thay vì đè lên index đang chạy?
+Đáp: Đè lên thì mất mọi thay đổi sau giờ chụp; khôi phục sang tên khác (rename_pattern) để nhặt lại đúng tài liệu cần, kèm include_aliases: false để không làm alias trỏ hai index.
+
+Hỏi: Đặt number_of_replicas: 1 trên cluster một node thì sao?
+Đáp: Cluster vàng: replica không được đặt cùng node với primary nên nằm UNASSIGNED; _cluster/allocation/explain giải thích lý do.
+

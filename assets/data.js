@@ -65,6 +65,18 @@ window.LEARNING = {
       updated: "2026-12-20"
     },
     {
+      id: "ml-thuat-toan",
+      title: "Machine Learning: thuật toán cốt lõi",
+      category: "AI/ML",
+      status: "learning",
+      desc: "Mỗi bài một thuật toán: ý nghĩa, hình minh họa, tự viết bằng numpy, cách dùng thư viện, điểm mạnh yếu và khi nào dùng. Linear Regression, Ridge/Lasso, KNN, Naive Bayes, boosting, XGBoost/LightGBM; nâng cao: DBSCAN, Isolation Forest, hệ gợi ý, neural network. Ví dụ xuyên suốt là một shop online.",
+      file: "topics/ml-thuat-toan.html",
+      lessons: 12,
+      done: 0,
+      estimate: "≈ 9 giờ",
+      updated: "2026-12-24"
+    },
+    {
       id: "ml-xung-dot-toan-cau",
       title: "Machine Learning 2: xung đột toàn cầu",
       category: "AI/ML",
@@ -75,6 +87,30 @@ window.LEARNING = {
       done: 0,
       estimate: "≈ 24 giờ",
       updated: "2026-12-23"
+    },
+    {
+      id: "deep-learning",
+      title: "Deep Learning cơ bản",
+      category: "AI/ML",
+      status: "learning",
+      desc: "Từ một neuron tới mini GPT, viết theo lối bàn luận: vì sao cần activation, network học thế nào, PyTorch, overfitting; rồi CNN, transfer learning, embedding, attention, Transformer, cách LLM được train và fine-tune. Cuối mỗi phần có quiz.",
+      file: "topics/deep-learning.html",
+      lessons: 12,
+      done: 0,
+      estimate: "≈ 9 giờ",
+      updated: "2026-12-24"
+    },
+    {
+      id: "oauth-keycloak",
+      title: "Authentication & SSO: OAuth 2.0, Keycloak, Entra ID",
+      category: "Security",
+      status: "learning",
+      desc: "Từ bức tranh chung tới công cụ cụ thể: authentication khác authorization thế nào, session và token, SSO, OAuth 2.0 và các flow, OpenID Connect, phân quyền; rồi tự dựng Keycloak bảo vệ một web app, một API và một job; cuối cùng là Microsoft Entra ID (O365) và cách đặt Keycloak làm broker.",
+      file: "topics/oauth-keycloak.html",
+      lessons: 17,
+      done: 0,
+      estimate: "≈ 14 giờ",
+      updated: "2026-12-24"
     }
   ]
 };

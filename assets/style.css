@@ -235,6 +235,16 @@ div.topic-card .title { color: var(--text); }
 .hljs-title, .hljs-function, .hljs-name { color: var(--c-fn); }
 .hljs-deletion { color: #D1242F; }
 
+/* công thức toán: MathML có sẵn trong trình duyệt, không cần thư viện. <div class="math"><math display="block">…</math></div> */
+.math { display: flex; flex-wrap: wrap; justify-content: safe center; align-items: center; gap: 14px 44px; margin: 4px 0 18px; padding: 14px 16px; overflow-x: auto; background: var(--alt); border: 1px solid var(--line); border-radius: 10px; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.06em; }
+.math math { font-size: 1.18em; }
+.math math { margin: 0; }
+math mtext { font-family: var(--font); font-size: .86em; }
+math .mhl { color: var(--accent); }
+.nw { white-space: nowrap; }
+@media (max-width: 640px) { .math { padding: 12px; } .math math { font-size: 1em; } }
+
 /* sơ đồ SVG vẽ tay, đổi màu theo theme: <figure class="diagram"><svg class="dg">…</svg><figcaption>…</figcaption></figure> */
 .diagram { margin: 8px 0 22px; padding: 16px 16px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
 .diagram svg { display: block; width: 100%; height: auto; }
